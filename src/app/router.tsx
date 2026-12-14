@@ -11,6 +11,7 @@ import NotFoundPage from '@/pages/NotFound'
 import PrivacyPage from '@/pages/Privacy'
 import TermsPage from '@/pages/Terms'
 import PaginaWebPage from '@/pages/PaginaWeb'
+import AutomatizacionPage from '@/pages/Automatizacion'
 
 export const router = createBrowserRouter([
     // La landing trae su propio header/footer y su propio sistema visual:
@@ -18,6 +19,10 @@ export const router = createBrowserRouter([
     {
         path: '/pagina-web',
         element: <PaginaWebPage />,
+    },
+    {
+        path: '/automatizacion',
+        element: <AutomatizacionPage />,
     },
     {
         path: '/',

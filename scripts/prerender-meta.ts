@@ -179,6 +179,46 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
             },
         ],
     },
+    '/automatizacion': {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Service',
+                '@id': `${BASE_URL}/automatizacion#service`,
+                name: 'Automatización para pymes en Chile',
+                serviceType: 'Automatización de procesos para pymes',
+                description:
+                    'Conectamos tienda, boleta electrónica vía proveedor autorizado, bodega y WhatsApp en un solo flujo. Diagnóstico, 1 a 3 flujos, integración con los sistemas actuales, documentación y handover.',
+                provider: { '@id': `${BASE_URL}/#organization` },
+                areaServed: { '@type': 'Country', name: 'Chile' },
+                offers: {
+                    '@type': 'AggregateOffer',
+                    lowPrice: '200000',
+                    highPrice: '400000',
+                    priceCurrency: 'CLP',
+                    url: `${BASE_URL}/automatizacion`,
+                },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${BASE_URL}/automatizacion#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Inicio',
+                        item: `${BASE_URL}/`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Automatización',
+                        item: `${BASE_URL}/automatizacion`,
+                    },
+                ],
+            },
+        ],
+    },
 }
 
 /**
@@ -195,6 +235,7 @@ const SITEMAP_PRIORITY: Record<string, string> = {
     '/': '1.0',
     '/servicios': '0.9',
     '/pagina-web': '0.9',
+    '/automatizacion': '0.9',
     '/proyectos': '0.8',
     '/sobre-mi': '0.8',
     '/contacto': '0.8',

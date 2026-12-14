@@ -41,6 +41,12 @@ export const STATIC_SEO: SeoEntry[] = [
             'Landing de una página o sitio corto de hasta 5 secciones. $200.000, 2 jornadas + 1 reunión. Medición, WhatsApp y el código en tus manos. Sin suscripciones.',
     },
     {
+        path: '/automatizacion',
+        title: 'Automatización para pymes en Chile | desde $200.000 | Buzzness',
+        description:
+            'Conectamos Shopify, boleta, bodega y WhatsApp en un solo flujo. Desde $200.000, alcance por escrito. Ejemplo ilustrativo paso a paso.',
+    },
+    {
         path: '/proyectos',
         title: 'Proyectos — Buzzness',
         description:

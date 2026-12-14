@@ -10,6 +10,7 @@ interface LandingFooterProps {
     whatsappSource: string
     serviceSlug?: string
     onWhatsAppClick?: () => void
+    ctaLabel?: string
 }
 
 const LEGAL_LINKS = [
@@ -33,6 +34,7 @@ export function LandingFooter({
     whatsappSource,
     serviceSlug,
     onWhatsAppClick,
+    ctaLabel = 'Quiero mi web',
 }: LandingFooterProps) {
     const handleClick = () => {
         trackWhatsApp(whatsappSource, serviceSlug)
@@ -52,7 +54,7 @@ export function LandingFooter({
                     <WhatsAppIcon /> Escribinos por WhatsApp
                 </span>
                 <span className="lnd-footer__cta-main">
-                    Quiero mi web
+                    {ctaLabel}
                     <span className="lnd-footer__cta-arrow" aria-hidden="true">
                         <ArrowIcon size={152} />
                     </span>
