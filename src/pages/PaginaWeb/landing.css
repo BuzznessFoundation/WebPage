@@ -1,0 +1,1711 @@
+/* =========================================================
+   Buzzness · /pagina-web
+   Una página, cinco pieles. La piel activa vive en .pagina-web[data-skin]
+   y todas las superficies leen sus variables (transición 550 ms).
+   Todo el archivo está scopeado bajo .pagina-web: no toca :root, body
+   ni clases genéricas del resto del sitio.
+   ========================================================= */
+
+.pagina-web {
+    --ink: #0a0a0a;
+    --paper: #f0ead6;
+    --paper-alt: #f5f1e8;
+    --graphite: #2c2c2a;
+    --muted: #888780;
+    --amber: #d4820a;
+    --amber-h: #e08f0f;
+    --amber-p: #b36e08;
+
+    --f-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+    --f-body: 'Darker Grotesque', 'Arial', sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --f-anime: 'Dela Gothic One', 'Anton', sans-serif;
+
+    --manga-ink: #111111;
+    --manga-paper: #f7f4ee;
+    --manga-red: #e5262e;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+
+    --pad: clamp(20px, 4.4vw, 64px);
+    --header-h: 72px;
+    --max: 1312px;
+    --skin-dur: 550ms;
+    --skin-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --out: cubic-bezier(0.2, 0.9, 0.1, 1);
+
+    /* piel del chrome (header + CTA sticky) — default Buzzness */
+    --hdr-bg: var(--paper);
+    --hdr-fg: var(--ink);
+    --hdr-line: var(--ink);
+    --hdr-line-w: 2px;
+    --hdr-blur: none;
+    --chip-radius: var(--radius-sm);
+    --cta-bg: var(--amber);
+    --cta-fg: var(--ink);
+    --cta-line: var(--ink);
+    --cta-radius: var(--radius);
+    --cta-shadow: 6px 6px 0 var(--ink);
+    --cta-font: var(--f-body);
+    --progress-color: var(--amber);
+}
+
+.pagina-web[data-skin='glass'] {
+    --hdr-bg: rgba(11, 16, 32, 0.45);
+    --hdr-fg: #ffffff;
+    --hdr-line: rgba(255, 255, 255, 0.14);
+    --hdr-line-w: 1px;
+    --hdr-blur: blur(20px) saturate(140%);
+    --chip-radius: 999px;
+    --cta-bg: rgba(255, 255, 255, 0.12);
+    --cta-fg: #ffffff;
+    --cta-line: rgba(255, 255, 255, 0.32);
+    --cta-radius: 999px;
+    --cta-shadow: 0 10px 30px rgba(3, 6, 20, 0.35);
+    --progress-color: #9db4ff;
+}
+.pagina-web[data-skin='anime'] {
+    --hdr-bg: var(--manga-paper);
+    --hdr-fg: var(--manga-ink);
+    --hdr-line: var(--manga-ink);
+    --hdr-line-w: 3px;
+    --hdr-blur: none;
+    --chip-radius: 0px;
+    --cta-bg: var(--manga-red);
+    --cta-fg: #ffffff;
+    --cta-line: var(--manga-ink);
+    --cta-radius: 0px;
+    --cta-shadow: 4px 4px 0 var(--manga-ink);
+    --cta-font: var(--f-anime);
+    --progress-color: var(--manga-red);
+}
+.pagina-web[data-skin='saas'] {
+    --hdr-bg: rgba(255, 255, 255, 0.96);
+    --hdr-fg: #1e1b4b;
+    --hdr-line: rgba(30, 27, 75, 0.08);
+    --hdr-line-w: 1px;
+    --hdr-blur: blur(12px);
+    --chip-radius: 999px;
+    --cta-bg: #4f46e5;
+    --cta-fg: #ffffff;
+    --cta-line: #4f46e5;
+    --cta-radius: 12px;
+    --cta-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
+    --progress-color: #8b5cf6;
+}
+.pagina-web {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.pagina-web *,
+.pagina-web *::before,
+.pagina-web *::after {
+    box-sizing: border-box;
+}
+.pagina-web img,
+.pagina-web svg {
+    display: block;
+    max-width: 100%;
+}
+.pagina-web a {
+    color: inherit;
+    text-decoration: none;
+}
+.pagina-web section[id] {
+    scroll-margin-top: calc(var(--header-h) - 1px);
+}
+.pagina-web :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+}
+.pagina-web h1,
+.pagina-web h2,
+.pagina-web h3 {
+    text-wrap: balance;
+}
+
+.pagina-web .skip-link {
+    position: fixed;
+    left: 16px;
+    top: -80px;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+}
+.pagina-web .skip-link:focus {
+    top: 16px;
+}
+
+/* ---------- Stage: fondos fijos que hacen crossfade ---------- */
+
+.pagina-web .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.pagina-web .stage-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity var(--skin-dur) var(--skin-ease);
+}
+.pagina-web .layer-buzz {
+    opacity: 1;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(rgba(180, 110, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 110, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(180, 110, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 110, 0, 0.04) 1px, transparent 1px);
+    background-size:
+        40px 40px,
+        40px 40px,
+        8px 8px,
+        8px 8px;
+}
+.pagina-web[data-skin='glass'] .layer-glass,
+.pagina-web[data-skin='anime'] .layer-anime,
+.pagina-web[data-skin='saas'] .layer-saas {
+    opacity: 1;
+}
+.pagina-web .layer-glass {
+    background: linear-gradient(160deg, #0b1020 0%, #1b2a4a 100%);
+}
+.pagina-web .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+    animation: pw-drift 14s ease-in-out infinite alternate paused;
+}
+.pagina-web .orb-a {
+    width: 46vw;
+    height: 46vw;
+    right: -6vw;
+    top: 4vh;
+    background: #3451c7;
+}
+.pagina-web .orb-b {
+    width: 32vw;
+    height: 32vw;
+    left: -4vw;
+    bottom: -8vh;
+    background: #6a3fd1;
+    animation-delay: -6s;
+}
+.pagina-web[data-skin='glass'] .orb {
+    animation-play-state: running;
+}
+.pagina-web .layer-anime {
+    background-color: var(--manga-paper);
+    background-image: radial-gradient(rgba(17, 17, 17, 0.13) 1.2px, transparent 1.5px);
+    background-size: 10px 10px;
+}
+.pagina-web .layer-anime::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(17, 17, 17, 0.07) 0deg 0.6deg,
+        transparent 0.6deg 7deg
+    );
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0 35%, #000 75%);
+    mask-image: radial-gradient(circle at 50% 50%, transparent 0 35%, #000 75%);
+}
+.pagina-web .layer-saas {
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.28), transparent 55%),
+        linear-gradient(135deg, #4338ca 0%, #6d28d9 60%, #7c3aed 100%);
+}
+
+/* ---------- Header ---------- */
+
+.pagina-web .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 0 var(--pad);
+    color: var(--hdr-fg);
+    background-color: var(--hdr-bg);
+    border-bottom: var(--hdr-line-w) solid var(--hdr-line);
+    -webkit-backdrop-filter: var(--hdr-blur);
+    backdrop-filter: var(--hdr-blur);
+    transition:
+        background-color var(--skin-dur) var(--skin-ease),
+        color var(--skin-dur) var(--skin-ease),
+        border-color var(--skin-dur) var(--skin-ease);
+}
+.pagina-web .site-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--hdr-line-w) * -1);
+    height: 2px;
+    width: 100%;
+    background: var(--progress-color);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+    transition: background-color var(--skin-dur) var(--skin-ease);
+}
+.pagina-web .logo {
+    color: var(--hdr-fg);
+    font-family: var(--f-display);
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.pagina-web .page-label {
+    padding: 7px 10px;
+    font: 700 11px/1 var(--f-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    border-radius: var(--chip-radius);
+    opacity: 0.85;
+    transition: border-radius var(--skin-dur) var(--skin-ease);
+}
+.pagina-web .hdr-counter {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 12px/1 var(--f-mono);
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+    white-space: nowrap;
+}
+.pagina-web .hdr-counter::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.45;
+}
+.pagina-web .hdr-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    font: 700 14px/1 var(--cta-font);
+    color: var(--cta-fg);
+    background-color: var(--cta-bg);
+    border: 2px solid var(--cta-line);
+    border-radius: var(--cta-radius);
+    box-shadow: var(--cta-shadow);
+    transition:
+        background-color var(--skin-dur) var(--skin-ease),
+        color var(--skin-dur) var(--skin-ease),
+        border-color var(--skin-dur) var(--skin-ease),
+        border-radius var(--skin-dur) var(--skin-ease),
+        box-shadow var(--skin-dur) var(--skin-ease),
+        transform 160ms ease;
+}
+.pagina-web .hdr-cta:hover {
+    transform: translate(-2px, -2px);
+}
+
+/* ---------- Capítulos: estructura común ---------- */
+
+.pagina-web main,
+.pagina-web .site-footer {
+    position: relative;
+    z-index: 1;
+}
+.pagina-web .chapter {
+    position: relative;
+    min-height: 100svh;
+    padding: calc(var(--header-h) + clamp(32px, 7vh, 80px)) var(--pad) clamp(72px, 10vh, 112px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.pagina-web .block {
+    position: relative;
+    padding: clamp(64px, 10vh, 120px) var(--pad);
+}
+.pagina-web .chapter-inner {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    transition:
+        opacity var(--skin-dur) var(--skin-ease),
+        transform var(--skin-dur) var(--skin-ease);
+}
+/* crossfade de contenido: lo que no pertenece a la piel activa se apaga */
+.pagina-web [data-chapter]:not(.is-active) > .chapter-inner {
+    opacity: 0.08;
+    transform: translateY(16px);
+}
+.pagina-web .chapter-mantra {
+    position: absolute;
+    left: var(--pad);
+    bottom: 28px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    transition: opacity var(--skin-dur) var(--skin-ease);
+}
+.pagina-web .chapter:not(.is-active) .chapter-mantra {
+    opacity: 0;
+}
+.pagina-web .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+}
+.pagina-web .body {
+    max-width: 560px;
+    font-size: clamp(17px, 1.3vw, 19px);
+    line-height: 1.6;
+}
+.pagina-web .mono-label {
+    font: 500 11px/1 var(--f-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.pagina-web [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 600ms var(--out) var(--d, 0ms),
+        transform 600ms var(--out) var(--d, 0ms);
+}
+.pagina-web [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* =========================================================
+   SKIN · BUZZNESS (hero + capítulo 04 + cierre)
+   ========================================================= */
+
+.pagina-web .s-buzz {
+    color: var(--ink);
+}
+.pagina-web .bz-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 700 12px/1 var(--f-body);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.pagina-web .bz-eyebrow::before {
+    content: '';
+    width: 2px;
+    height: 14px;
+    background: var(--ink);
+}
+.pagina-web .offset {
+    background: var(--paper-alt);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.pagina-web .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 24px;
+    font: 700 15px/1 var(--f-body);
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+.pagina-web .btn-primary {
+    background: var(--amber);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.pagina-web .btn-primary:hover {
+    background: var(--amber-h);
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--ink);
+}
+.pagina-web .btn-primary:active {
+    background: var(--amber-p);
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--ink);
+}
+.pagina-web .btn-secondary {
+    background: var(--paper-alt);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.pagina-web .btn-secondary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--ink);
+}
+.pagina-web .btn-secondary:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--ink);
+}
+.pagina-web .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 20px;
+}
+.pagina-web .lead {
+    max-width: 600px;
+    font-size: clamp(18px, 1.45vw, 21px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--graphite);
+}
+
+/* Hero */
+.pagina-web .hero .chapter-inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 2.4vh, 28px);
+}
+.pagina-web .hero {
+    padding-top: calc(var(--header-h) + clamp(24px, 4vh, 48px));
+    padding-bottom: clamp(48px, 6vh, 72px);
+}
+.pagina-web .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.pagina-web .price-tag {
+    display: grid;
+    gap: 4px;
+    padding: 12px 18px;
+    text-align: right;
+    transform: none;
+}
+.pagina-web .price-tag strong {
+    font: 400 clamp(26px, 2.4vw, 32px) / 1 var(--f-display);
+    letter-spacing: 0.5px;
+}
+.pagina-web .price-tag span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.pagina-web .hero h1 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(34px, 5.2vw, 74px);
+    line-height: 1.04;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    max-width: 14ch;
+    text-wrap: balance;
+    animation: pw-rise 700ms var(--out) both;
+}
+.pagina-web .hero h1 mark {
+    color: var(--amber);
+    background: transparent;
+    padding: 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.pagina-web .hero-copy {
+    display: grid;
+    gap: 24px;
+}
+.pagina-web .scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--graphite);
+    border-bottom: 2px solid transparent;
+}
+.pagina-web .scroll-cue:hover {
+    border-color: var(--ink);
+}
+.pagina-web .scroll-cue span {
+    display: inline-flex;
+    animation: pw-nudge 1.6s ease-in-out infinite;
+}
+
+/* Contacto */
+.pagina-web .contact-inner {
+    display: grid;
+    gap: clamp(28px, 4vw, 44px);
+}
+.pagina-web .scope {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 40px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+}
+.pagina-web .scope-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 700 11px/1 var(--f-body);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+.pagina-web .scope-label::before {
+    content: '';
+    width: 2px;
+    height: 14px;
+    background: var(--ink);
+    flex: 0 0 auto;
+}
+.pagina-web .scope-text {
+    margin-top: 10px;
+    max-width: 60ch;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--graphite);
+}
+.pagina-web .scope-col:last-child .scope-text {
+    color: var(--ink);
+}
+.pagina-web .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 40px;
+    align-items: stretch;
+}
+.pagina-web .contact h2 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.02;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    max-width: 16ch;
+}
+.pagina-web .contact-form {
+    padding: clamp(24px, 3.4vw, 48px);
+}
+.pagina-web .contact-sub {
+    margin-top: 12px;
+    font-size: 17px;
+    color: var(--graphite);
+}
+.pagina-web .bz-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 28px 0 20px;
+}
+.pagina-web .field {
+    display: grid;
+    gap: 8px;
+}
+.pagina-web .field > span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.pagina-web .field input,
+.pagina-web .field select,
+.pagina-web .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+}
+.pagina-web .field select {
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+        linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) 50%,
+        calc(100% - 14px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+}
+.pagina-web .field textarea {
+    resize: vertical;
+    min-height: 112px;
+}
+.pagina-web .field input::placeholder,
+.pagina-web .field textarea::placeholder {
+    color: #6b6a64;
+}
+.pagina-web .field input:focus,
+.pagina-web .field select:focus,
+.pagina-web .field textarea:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    background: var(--paper-alt);
+}
+.pagina-web .field input:user-invalid {
+    border-color: var(--amber);
+}
+.pagina-web .pw-hp {
+    position: absolute !important;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+.pagina-web .full {
+    grid-column: 1 / -1;
+}
+.pagina-web .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+.pagina-web .check a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.pagina-web .check a:hover {
+    color: var(--amber);
+}
+.pagina-web .check input {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    accent-color: var(--amber);
+}
+.pagina-web .form-foot {
+    padding-top: 4px;
+}
+.pagina-web .form-error {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a3271b;
+}
+.pagina-web .form-error a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: var(--ink);
+}
+.pagina-web .form-success {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin: 32px 0 20px;
+    padding: 24px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+}
+.pagina-web .form-success strong {
+    font: 400 28px/1 var(--f-display);
+    text-transform: uppercase;
+}
+.pagina-web .form-success p {
+    font-size: 16px;
+    color: var(--graphite);
+}
+.pagina-web .micro {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--graphite);
+}
+.pagina-web .contact-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(24px, 3.4vw, 48px);
+    color: var(--paper);
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+}
+.pagina-web .contact-aside h2 {
+    line-height: 1.04;
+    max-width: 10ch;
+}
+.pagina-web .contact-aside > p:not(.micro) {
+    font-size: 17px;
+    line-height: 1.5;
+    opacity: 0.85;
+}
+.pagina-web .contact-aside .micro {
+    margin-top: auto;
+    color: var(--paper);
+    opacity: 0.7;
+}
+.pagina-web .aside-links {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+.pagina-web .aside-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px;
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid rgba(240, 234, 214, 0.35);
+    border-radius: var(--radius-sm);
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        border-color 160ms ease;
+}
+.pagina-web .aside-links a span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.pagina-web .aside-links a small {
+    font: 500 12px var(--f-mono);
+    opacity: 0.7;
+}
+.pagina-web .aside-links a:hover {
+    border-color: var(--paper);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--paper);
+}
+.pagina-web .aside-links a.is-wa {
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--paper);
+}
+
+/* Footer: solo el CTA */
+.pagina-web .site-footer {
+    padding: 0;
+    background: var(--ink);
+}
+.pagina-web .footer-cta {
+    display: grid;
+    gap: 16px;
+    padding: clamp(48px, 8vw, 112px) var(--pad);
+    color: var(--paper);
+    background: var(--ink);
+    transition:
+        background-color 220ms ease,
+        color 220ms ease;
+}
+.pagina-web .footer-cta-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.pagina-web .footer-cta-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    font: 400 clamp(56px, 12vw, 200px)/0.86 var(--f-display);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.pagina-web .footer-cta-arrow {
+    display: inline-flex;
+    flex: 0 0 auto;
+    transition: transform 220ms var(--out);
+}
+.pagina-web .footer-cta-arrow svg {
+    width: clamp(48px, 9vw, 152px);
+    height: auto;
+}
+.pagina-web .footer-cta:hover {
+    color: var(--ink);
+    background: var(--amber);
+}
+.pagina-web .footer-cta:hover .footer-cta-arrow {
+    transform: translate(8px, -8px);
+}
+.pagina-web .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    padding: 18px var(--pad) 32px;
+    font: 500 12px/1.5 var(--f-body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(240, 234, 214, 0.72);
+    background: var(--ink);
+    border-top: 1px solid rgba(240, 234, 214, 0.18);
+}
+.pagina-web .footer-meta a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+.pagina-web .footer-meta a:hover {
+    color: var(--amber);
+}
+.pagina-web .footer-meta span[aria-hidden='true'] {
+    color: var(--amber);
+}
+
+/* =========================================================
+   SKIN · GLASSMORPHISM (capítulo 01)
+   ========================================================= */
+
+.pagina-web .s-glass {
+    color: #ffffff;
+}
+.pagina-web .s-glass .copy {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+}
+.pagina-web .glass-eyebrow {
+    padding: 8px 14px;
+    font: 600 12px/1 var(--f-body);
+    letter-spacing: 0.12em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+.pagina-web .s-glass h2 {
+    font-size: clamp(40px, 5.2vw, 76px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    background: linear-gradient(180deg, #ffffff 35%, #b4c3ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.pagina-web .s-glass .body {
+    color: rgba(255, 255, 255, 0.78);
+}
+.pagina-web .glass-line {
+    padding-left: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+}
+.pagina-web .glass-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(3, 6, 20, 0.35);
+    transition:
+        background-color 200ms,
+        transform 200ms;
+}
+.pagina-web .glass-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+.pagina-web .glass-stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    perspective: 1000px;
+}
+.pagina-web .glass-blob {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: -20px;
+    right: 6%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5b8cff, #a35cff);
+    opacity: 0.85;
+    animation: pw-drift 10s ease-in-out infinite alternate;
+}
+.pagina-web .glass-card {
+    position: relative;
+    width: min(100%, 460px);
+    padding: 28px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 30px 80px rgba(3, 6, 20, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 300ms ease-out;
+}
+.pagina-web .gc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+.pagina-web .gc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+}
+.pagina-web .gc-chip i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7ee0b5;
+}
+.pagina-web .glass-card dl {
+    margin: 20px 0 8px;
+}
+.pagina-web .glass-card dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.pagina-web .glass-card dt {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.85);
+}
+.pagina-web .glass-card dd {
+    font-size: 32px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+}
+.pagina-web .gc-spark {
+    width: 100%;
+    height: 48px;
+    margin-top: 8px;
+}
+.pagina-web .gc-spark path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.35);
+    stroke-width: 2;
+    stroke-dasharray: 6 8;
+}
+.pagina-web .glass-caption {
+    position: relative;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   SKIN · ANIME / MANGA (capítulo 02)
+   ========================================================= */
+
+.pagina-web .s-anime {
+    color: var(--manga-ink);
+}
+.pagina-web .manga-page {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: 14px;
+}
+.pagina-web .panel {
+    position: relative;
+    margin: 0;
+    background: #fffdf8;
+    border: 4px solid var(--manga-ink);
+    overflow: hidden;
+}
+.pagina-web .panel-title {
+    grid-column: 1 / 9;
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 20px;
+    min-height: clamp(300px, 40vh, 400px);
+    padding: clamp(24px, 3vw, 44px);
+}
+.pagina-web .speedlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-conic-gradient(
+        from 0deg at 88% 18%,
+        var(--manga-ink) 0deg 0.5deg,
+        transparent 0.5deg 4.5deg
+    );
+    -webkit-mask-image: radial-gradient(circle at 88% 18%, transparent 0 14%, #000 70%);
+    mask-image: radial-gradient(circle at 88% 18%, transparent 0 14%, #000 70%);
+    opacity: 0.16;
+}
+.pagina-web .anime-eyebrow {
+    position: relative;
+    padding: 8px 12px;
+    font: 400 12px/1 var(--f-anime);
+    letter-spacing: 0.08em;
+    color: #fffdf8;
+    background: var(--manga-ink);
+    transform: skewX(-10deg);
+}
+.pagina-web .s-anime h2 {
+    position: relative;
+    font: 400 clamp(32px, 4.3vw, 66px)/1.1 var(--f-anime);
+    letter-spacing: -0.01em;
+}
+.pagina-web .s-anime h2 span {
+    display: block;
+    margin-top: 8px;
+    color: var(--manga-red);
+    -webkit-text-stroke: 2px var(--manga-ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--manga-ink);
+}
+.pagina-web .sfx {
+    position: absolute;
+    font-family: var(--f-anime);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+.pagina-web .sfx-hype {
+    top: 20px;
+    right: 24px;
+    font-size: clamp(48px, 6vw, 96px);
+    color: transparent;
+    -webkit-text-stroke: 2px var(--manga-ink);
+    transform: rotate(8deg);
+}
+.pagina-web .panel-art {
+    grid-column: 9 / 13;
+    grid-row: 1 / 3;
+    min-height: 100%;
+}
+.pagina-web .panel-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transition: transform 600ms var(--out);
+}
+.pagina-web .panel-art:hover img {
+    transform: scale(1.04);
+}
+.pagina-web .sfx-don {
+    left: 16px;
+    bottom: 12px;
+    font-size: clamp(44px, 4.6vw, 72px);
+    color: var(--manga-red);
+    -webkit-text-stroke: 2px var(--manga-ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--manga-ink);
+    transform: rotate(-10deg);
+}
+.pagina-web .panel-body {
+    grid-column: 1 / 5;
+    display: grid;
+    align-content: space-between;
+    justify-items: start;
+    gap: 24px;
+    padding: 24px;
+}
+.pagina-web .s-anime .body {
+    font-size: 17px;
+    font-weight: 500;
+}
+.pagina-web .anime-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 22px;
+    font: 400 15px/1 var(--f-anime);
+    color: #ffffff;
+    background: var(--manga-red);
+    border: 3px solid var(--manga-ink);
+    box-shadow: 5px 5px 0 var(--manga-ink);
+    transform: skewX(-8deg);
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease;
+}
+.pagina-web .anime-btn:hover {
+    transform: skewX(-8deg) translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--manga-ink);
+}
+.pagina-web .anime-btn:active {
+    transform: skewX(-8deg) translate(5px, 5px);
+    box-shadow: 0 0 0 var(--manga-ink);
+}
+.pagina-web .panel-stats {
+    grid-column: 5 / 9;
+    display: grid;
+    gap: 24px;
+    padding: 24px;
+    color: var(--manga-paper);
+    background: var(--manga-ink);
+    overflow: visible;
+}
+.pagina-web .panel-stats.is-in {
+    transform: rotate(-1.2deg);
+}
+.pagina-web .stats-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(247, 244, 238, 0.25);
+}
+.pagina-web .stats-head span {
+    font: 500 11px/1 var(--f-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+.pagina-web .stats-head strong {
+    margin-left: auto;
+    font: 400 20px/1 var(--f-anime);
+}
+.pagina-web .stats-head em {
+    font: 400 14px/1 var(--f-anime);
+    font-style: normal;
+    padding: 4px 6px;
+    color: var(--manga-ink);
+    background: var(--manga-paper);
+}
+.pagina-web .stat {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+}
+.pagina-web .stat-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font: 400 14px/1 var(--f-anime);
+}
+.pagina-web .stat-label strong {
+    font-size: clamp(36px, 3.6vw, 52px);
+    font-weight: 400;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+}
+.pagina-web .stat-bar {
+    height: 14px;
+    border: 2px solid var(--manga-paper);
+    transform: skewX(-20deg);
+}
+.pagina-web .stat-bar i {
+    display: block;
+    height: 100%;
+    background: var(--manga-red);
+}
+.pagina-web .stat.is-zero strong {
+    color: var(--manga-red);
+    animation: pw-flicker 2.4s steps(1) infinite;
+}
+.pagina-web .bubble {
+    position: relative;
+    justify-self: start;
+    padding: 14px 22px;
+    font: 400 16px/1.2 var(--f-anime);
+    color: var(--manga-ink);
+    background: #fffdf8;
+    border: 3px solid var(--manga-ink);
+    border-radius: 999px;
+}
+.pagina-web .bubble::before,
+.pagina-web .bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    border-style: solid;
+    border-color: transparent;
+}
+.pagina-web .bubble::before {
+    left: 30px;
+    border-width: 22px 18px 0 0;
+    border-top-color: var(--manga-ink);
+}
+.pagina-web .bubble::after {
+    left: 34px;
+    border-width: 13px 11px 0 0;
+    border-top-color: #fffdf8;
+}
+.pagina-web .s-anime .chapter-mantra {
+    font-family: var(--f-anime);
+    opacity: 0.75;
+}
+
+/* =========================================================
+   SKIN · SAAS GENÉRICO (capítulo 03)
+   ========================================================= */
+
+.pagina-web .s-saas {
+    color: #ffffff;
+}
+.pagina-web .s-saas .chapter-inner {
+    display: grid;
+    gap: clamp(40px, 6vh, 64px);
+}
+.pagina-web .saas-fakenav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 12px 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.pagina-web .saas-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+.pagina-web .saas-logo i {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #a5b4fc, #f0abfc);
+}
+.pagina-web .saas-links {
+    opacity: 0.8;
+}
+.pagina-web .saas-try {
+    padding: 8px 14px;
+    font-weight: 600;
+    color: #4338ca;
+    background: #ffffff;
+    border-radius: 10px;
+}
+.pagina-web .saas-hero {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    max-width: 820px;
+    margin-inline: auto;
+    text-align: center;
+}
+.pagina-web .saas-badge {
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.pagina-web .s-saas h2 {
+    font-size: clamp(44px, 6.4vw, 96px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+.pagina-web .s-saas .body {
+    color: rgba(255, 255, 255, 0.82);
+}
+.pagina-web .saas-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    margin-top: 4px;
+    padding: 0 24px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #4338ca;
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(17, 12, 46, 0.25);
+    transition: transform 200ms;
+}
+.pagina-web .saas-btn:hover {
+    transform: translateY(-2px);
+}
+.pagina-web .saas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.pagina-web .saas-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 24px;
+    color: #1e1b4b;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(17, 12, 46, 0.18);
+}
+.pagina-web .saas-card.is-in:hover {
+    transform: translateY(-4px);
+}
+.pagina-web .saas-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+.pagina-web .saas-card h3 {
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.pagina-web .saas-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #6b7280;
+}
+/* la voz de Buzzness se cuela en la plantilla */
+.pagina-web .saas-note {
+    margin-top: auto;
+    padding: 6px 8px;
+    font: 500 12px/1 var(--f-mono);
+    color: var(--paper);
+    background: var(--ink);
+    transform: rotate(-2deg);
+}
+.pagina-web .saas-price {
+    justify-content: center;
+    background: #1e1b4b;
+    color: #ffffff;
+}
+.pagina-web .saas-plan {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+.pagina-web .saas-price del {
+    font-size: clamp(36px, 3.4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration-thickness: 4px;
+    text-decoration-color: var(--paper);
+}
+.pagina-web .saas-price p {
+    color: rgba(255, 255, 255, 0.8);
+}
+.pagina-web .s-saas .chapter-mantra {
+    font-weight: 600;
+}
+
+/* ---------- CTA sticky (después del hero) ---------- */
+
+.pagina-web .sticky-cta {
+    position: fixed;
+    right: var(--pad);
+    bottom: 24px;
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 20px;
+    font: 700 15px/1 var(--cta-font);
+    color: var(--cta-fg);
+    background-color: var(--cta-bg);
+    border: 2px solid var(--cta-line);
+    border-radius: var(--cta-radius);
+    box-shadow: var(--cta-shadow);
+    -webkit-backdrop-filter: var(--hdr-blur);
+    backdrop-filter: var(--hdr-blur);
+    opacity: 0;
+    transform: translateY(140%);
+    pointer-events: none;
+    transition:
+        opacity 400ms var(--out),
+        transform 400ms var(--out),
+        background-color var(--skin-dur) var(--skin-ease),
+        color var(--skin-dur) var(--skin-ease),
+        border-color var(--skin-dur) var(--skin-ease),
+        border-radius var(--skin-dur) var(--skin-ease),
+        box-shadow var(--skin-dur) var(--skin-ease);
+}
+.pagina-web .sticky-cta.is-on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+.pagina-web[data-skin='glass'] .sticky-cta {
+    background-color: rgba(5, 5, 7, 0.75);
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes pw-drift {
+    to {
+        transform: translate(-40px, 30px) scale(1.08);
+    }
+}
+@keyframes pw-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes pw-flicker {
+    0%,
+    70% {
+        opacity: 1;
+    }
+    71%,
+    100% {
+        opacity: 0.35;
+    }
+}
+@keyframes pw-nudge {
+    50% {
+        transform: translateY(4px);
+    }
+}
+@keyframes pw-rise {
+    from {
+        opacity: 0.001;
+        transform: translateY(20px);
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+/* El cierre en dos columnas necesita más aire: por debajo de 1100 se apila. */
+@media (max-width: 1099px) {
+    .pagina-web .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* tablet (768) */
+@media (max-width: 1023px) {
+    .pagina-web .split {
+        grid-template-columns: 1fr;
+    }
+    .pagina-web .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .pagina-web .glass-stage {
+        justify-items: start;
+    }
+    .pagina-web .glass-blob {
+        right: auto;
+        left: 160px;
+    }
+    .pagina-web .panel-title {
+        grid-column: 1 / -1;
+    }
+    .pagina-web .panel-art {
+        grid-column: 1 / 8;
+        grid-row: auto;
+        min-height: 420px;
+    }
+    .pagina-web .panel-stats {
+        grid-column: 8 / -1;
+    }
+    .pagina-web .panel-body {
+        grid-column: 1 / -1;
+    }
+    .pagina-web .saas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* mobile (390) */
+@media (max-width: 640px) {
+    .pagina-web {
+        --header-h: 64px;
+    }
+    .pagina-web .logo {
+        font-size: 22px;
+    }
+    .pagina-web .page-label {
+        display: none;
+    }
+    .pagina-web .hdr-counter {
+        font-size: 11px;
+    }
+    .pagina-web .hdr-counter::before {
+        display: none;
+    }
+    .pagina-web .hdr-cta {
+        min-height: 40px;
+        padding: 0 14px;
+        font-size: 13px;
+    }
+    .pagina-web .hero-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .pagina-web .scope {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .pagina-web .price-tag {
+        text-align: left;
+        transform: none;
+    }
+    .pagina-web .price-tag strong {
+        font-size: 28px;
+    }
+    .pagina-web .hero h1 {
+        font-size: clamp(34px, 8.5vw, 48px);
+        letter-spacing: 2px;
+        max-width: 14ch;
+    }
+    .pagina-web .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .pagina-web .actions .btn {
+        width: calc(100% - 8px);
+    }
+    .pagina-web .chapter-mantra {
+        bottom: 88px;
+    }
+    .pagina-web .chapter {
+        padding-bottom: 136px;
+    }
+    .pagina-web .footer-cta-main {
+        font-size: clamp(32px, 10vw, 52px);
+        line-height: 0.94;
+        flex-wrap: nowrap;
+    }
+    .pagina-web .footer-meta {
+        padding-bottom: 32px;
+    }
+    .pagina-web .glass-card {
+        padding: 22px;
+    }
+    .pagina-web .glass-blob {
+        width: 220px;
+        height: 220px;
+        left: auto;
+        right: 0;
+    }
+    .pagina-web .manga-page {
+        grid-template-columns: 1fr;
+    }
+    .pagina-web .panel-title,
+    .pagina-web .panel-art,
+    .pagina-web .panel-stats,
+    .pagina-web .panel-body {
+        grid-column: 1;
+    }
+    .pagina-web .panel-art {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+        max-height: 480px;
+    }
+    .pagina-web .panel-stats.is-in {
+        transform: rotate(-0.8deg);
+    }
+    .pagina-web .saas-links {
+        display: none;
+    }
+    .pagina-web .saas-grid {
+        grid-template-columns: 1fr;
+    }
+    .pagina-web .bz-form {
+        grid-template-columns: 1fr;
+    }
+    .pagina-web .form-foot .btn {
+        width: calc(100% - 8px);
+    }
+    .pagina-web .sticky-cta {
+        left: 16px;
+        right: 16px;
+        bottom: 12px;
+    }
+}
+
+/* 320px: el header pierde el contador para no empujar el CTA fuera del viewport. */
+@media (max-width: 359px) {
+    .pagina-web .hdr-counter {
+        display: none;
+    }
+    .pagina-web .logo {
+        font-size: 20px;
+    }
+    .pagina-web .hdr-cta {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-web {
+        scroll-behavior: auto;
+    }
+    .pagina-web *,
+    .pagina-web *::before,
+    .pagina-web *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+    .pagina-web [data-reveal],
+    .pagina-web [data-chapter]:not(.is-active) > .chapter-inner {
+        transform: none !important;
+    }
+    .pagina-web [data-reveal] {
+        transition: opacity 200ms linear;
+    }
+    .pagina-web .glass-card {
+        transform: none;
+    }
+}

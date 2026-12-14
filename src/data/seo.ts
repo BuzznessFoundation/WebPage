@@ -35,6 +35,12 @@ export const STATIC_SEO: SeoEntry[] = [
             'Desarrollo web y móvil, Meta y Google Ads, auditorías de protección de datos y ciberseguridad, e implementación de herramientas. Precios desde, en Chile.',
     },
     {
+        path: '/pagina-web',
+        title: 'Página web para pymes en Chile | $200.000, 2 jornadas | Buzzness',
+        description:
+            'Landing de una página o sitio corto de hasta 5 secciones. $200.000, 2 jornadas + 1 reunión. Medición, WhatsApp y el código en tus manos. Sin suscripciones.',
+    },
+    {
         path: '/proyectos',
         title: 'Proyectos — Buzzness',
         description:

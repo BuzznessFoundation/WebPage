@@ -60,9 +60,7 @@ const SAFE_PATH = /^\/(?:[a-z0-9-]+\/?)*$/
  */
 function assertSafePath(path: string): void {
     if (!SAFE_PATH.test(path)) {
-        throw new Error(
-            `prerender: ruta insegura "${sanitizeLog(path)}" (no cumple ${SAFE_PATH})`,
-        )
+        throw new Error(`prerender: ruta insegura "${sanitizeLog(path)}" (no cumple ${SAFE_PATH})`)
     }
 }
 
@@ -137,11 +135,57 @@ const structuredData = {
 }
 
 /**
+ * Datos estructurados propios de una ruta. Se suman al `@graph` global solo
+ * en el HTML de esa ruta, para no repetir Offer/Service en todo el sitio.
+ */
+const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
+    '/pagina-web': {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Service',
+                '@id': `${BASE_URL}/pagina-web#service`,
+                name: 'Página web para pymes en Chile',
+                serviceType: 'Diseño y desarrollo de página web',
+                description:
+                    'Landing de una página o sitio corto de hasta 5 secciones (Inicio, Nosotros, Servicios, Blog, Contacto), responsive, con SEO on-page, medición, CTA de WhatsApp y formulario.',
+                provider: { '@id': `${BASE_URL}/#organization` },
+                areaServed: { '@type': 'Country', name: 'Chile' },
+                offers: {
+                    '@type': 'Offer',
+                    price: '200000',
+                    priceCurrency: 'CLP',
+                    availability: 'https://schema.org/InStock',
+                    url: `${BASE_URL}/pagina-web`,
+                },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${BASE_URL}/pagina-web#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Inicio',
+                        item: `${BASE_URL}/`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Página web',
+                        item: `${BASE_URL}/pagina-web`,
+                    },
+                ],
+            },
+        ],
+    },
+}
+
+/**
  * Serializa JSON para incrustar en un `<script>`: escapa `<` para que un
  * título con `</script>` no pueda cerrar el bloque antes de tiempo.
  */
-const serializeJsonLd = (value: unknown): string =>
-    JSON.stringify(value).replace(/</g, '\\u003c')
+const serializeJsonLd = (value: unknown): string => JSON.stringify(value).replace(/</g, '\\u003c')
 
 const escapeAttr = (value: string): string =>
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -150,6 +194,7 @@ const escapeAttr = (value: string): string =>
 const SITEMAP_PRIORITY: Record<string, string> = {
     '/': '1.0',
     '/servicios': '0.9',
+    '/pagina-web': '0.9',
     '/proyectos': '0.8',
     '/sobre-mi': '0.8',
     '/contacto': '0.8',
@@ -218,6 +263,7 @@ function buildSitemap(entries: SeoEntry[]): string {
 
 function buildHead({ path, title, description, noindex, type }: SeoEntry) {
     const url = `${BASE_URL}${path === '/' ? '/' : path}`
+    const pageData = PAGE_STRUCTURED_DATA[path]
     return [
         `<title data-seo="prerender">${escapeAttr(title)}</title>`,
         `<meta name="description" content="${escapeAttr(description)}" data-seo="prerender" />`,
@@ -237,6 +283,11 @@ function buildHead({ path, title, description, noindex, type }: SeoEntry) {
         `<meta name="twitter:image" content="${OG_IMAGE}" data-seo="prerender" />`,
         `<link rel="canonical" href="${escapeAttr(url)}" data-seo="prerender" />`,
         `<script type="application/ld+json" data-seo="prerender">${serializeJsonLd(structuredData)}</script>`,
+        ...(pageData
+            ? [
+                  `<script type="application/ld+json" data-seo="prerender">${serializeJsonLd(pageData)}</script>`,
+              ]
+            : []),
     ].join('\n        ')
 }
 

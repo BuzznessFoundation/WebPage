@@ -10,8 +10,15 @@ import PortfolioPage from '@/pages/Portfolio'
 import NotFoundPage from '@/pages/NotFound'
 import PrivacyPage from '@/pages/Privacy'
 import TermsPage from '@/pages/Terms'
+import PaginaWebPage from '@/pages/PaginaWeb'
 
 export const router = createBrowserRouter([
+    // La landing trae su propio header/footer y su propio sistema visual:
+    // se monta FUERA del layout del sitio (sin Header/Footer globales).
+    {
+        path: '/pagina-web',
+        element: <PaginaWebPage />,
+    },
     {
         path: '/',
         element: <App />,
