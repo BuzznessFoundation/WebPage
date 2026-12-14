@@ -113,3 +113,10 @@ Contentful responde 409 y la función responde `ok` sin duplicar.
   `.env.local`. No se ejecuta en el build.
 - Consentimiento: el cliente envía `consentVersion` (`PRIVACY_VERSION`) y
   `consentAt`; el backend los valida y los persiste con el lead.
+
+## Retención de leads
+
+- Dry-run: `npm run leads:cleanup`
+- Anonimizar: `npm run leads:cleanup -- --apply`
+- Borrar: `npm run leads:cleanup -- --apply --delete --yes`
+- Programar mensual con `scripts/cleanup-cron.sh` en el NAS/VPS; requiere `CONTENTFUL_MANAGEMENT_ACCESS_TOKEN` y `CONTENTFUL_SPACE_ID`.

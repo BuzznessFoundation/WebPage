@@ -122,6 +122,7 @@ export async function anonymizeEntry(
     entry.fields.nombre = { [cfg.locale]: REDACTED }
     entry.fields.correo = { [cfg.locale]: REDACTED_EMAIL }
     entry.fields.mensaje = { [cfg.locale]: REDACTED }
+    entry.fields.estado = { [cfg.locale]: 'anonymized' }
 
     for (const field of PII_FIELDS) {
         delete entry.fields[field]

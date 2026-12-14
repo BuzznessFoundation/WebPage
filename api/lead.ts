@@ -204,26 +204,29 @@ function isAllowedOrigin(origin: string): boolean {
         const { hostname } = new URL(origin)
         const vercelUrl = (process.env.VERCEL_URL ?? '').trim().toLowerCase()
         if (vercelUrl && hostname.toLowerCase() === vercelUrl) return true
-        // URLs de preview/deploy de Vercel (solo fuera de producción).
-        return hostname.endsWith('.vercel.app')
+        const branchUrl = (process.env.VERCEL_BRANCH_URL ?? '').trim().toLowerCase()
+        if (branchUrl && hostname.toLowerCase() === branchUrl) return true
+        return false
     } catch {
         return false
     }
 }
 
 /**
- * IP del cliente para el rate limit. En Vercel el edge setea
- * `x-forwarded-for`; el primer valor es el cliente. Es best-effort: un
- * cliente que controla XFF puede rotarlo, pero eso no evita el honeypot,
- * la validación ni el límite de payload.
+ * IP del cliente para el rate limit. En Vercel el edge setea `x-real-ip`
+ * (no controlado por el cliente); `x-forwarded-for` queda como fallback.
+ * Es best-effort: un cliente que controla XFF puede rotarlo, pero eso no
+ * evita el honeypot, la validación ni el límite de payload.
  */
 function clientIp(req: ApiRequest): string {
+    const realIp = headerValue(req.headers, 'x-real-ip')
+    if (realIp) return realIp
     const forwarded = headerValue(req.headers, 'x-forwarded-for')
     if (forwarded) {
         const first = forwarded.split(',')[0]?.trim()
         if (first) return first
     }
-    return headerValue(req.headers, 'x-real-ip') ?? 'unknown'
+    return 'unknown'
 }
 
 const rateBuckets = new Map<string, { count: number; resetAt: number }>()
