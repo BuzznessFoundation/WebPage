@@ -13,9 +13,37 @@ import { allContactServices, allServices, auditServices } from '@/data/serviceCa
  * Un solo init por herramienta (idempotente) y un solo PageView por ruta.
  * No se envía ningún dato personal: solo ruta, slug de servicio y superficie
  * del CTA. Nunca nombre, email, teléfono ni mensaje.
+ *
+ * El píxel de Meta se elige por host: producción usa el píxel real y cualquier
+ * otro host (localhost, 127.0.0.1, previews) usa un píxel de desarrollo
+ * opcional (`VITE_META_PIXEL_ID_DEV`) o no mide nada, para no ensuciar el
+ * dataset de producción.
  */
 
-const META_PIXEL_ID = '1329519219229088'
+const META_PIXEL_ID_PROD = '1329519219229088'
+const META_PIXEL_ID_DEV = (import.meta.env.VITE_META_PIXEL_ID_DEV as string | undefined)?.trim()
+const PROD_HOSTNAMES = new Set(['buzzness.cl', 'www.buzzness.cl'])
+
+/** ID del píxel activo en esta sesión. null = no se mide con Meta. */
+let activePixelId: string | null = null
+
+/**
+ * Resuelve qué píxel usar según el host.
+ * - Producción → píxel de producción.
+ * - Cualquier otro host (localhost, 127.0.0.1, previews) → píxel de desarrollo
+ *   si está configurado (`VITE_META_PIXEL_ID_DEV`); si no, no se mide.
+ * Un píxel de desarrollo evita que las pruebas ensucien el dataset de producción.
+ * Un ID dev igual al de producción se ignora: sería una misconfiguración que
+ * ensuciaría el mismo dataset que se quiere proteger.
+ */
+function resolvePixelId(): string | null {
+    if (typeof window === 'undefined') return null
+    if (PROD_HOSTNAMES.has(window.location.hostname)) return META_PIXEL_ID_PROD
+    const devPixelId = META_PIXEL_ID_DEV
+    if (devPixelId && devPixelId !== META_PIXEL_ID_PROD) return devPixelId
+    return null
+}
+
 const GA4_ID = import.meta.env.VITE_GA4_ID as string | undefined
 
 const PAGE_VIEW_DEDUP_MS = 500
@@ -46,6 +74,10 @@ function loadMetaPixel(): void {
     if (typeof window === 'undefined') return
     if (window.__bzPixelInit) return
 
+    const pixelId = resolvePixelId()
+    if (!pixelId) return
+    activePixelId = pixelId
+
     let fbq = window.fbq
 
     if (!fbq) {
@@ -73,14 +105,14 @@ function loadMetaPixel(): void {
     // NO el Advanced Matching. Automatic Advanced Matching se configura en
     // Meta Events Manager (dataset → Settings) y debe estar OFF para no enviar
     // PII de formularios. Solo se envían los eventos manuales de este módulo.
-    fbq('set', 'autoConfig', false, META_PIXEL_ID)
+    fbq('set', 'autoConfig', false, pixelId)
 
     // React Router hace pushState en cada navegación. Sin esto Meta dispara
     // un PageView automático extra que además no respeta la revocación.
     // Nosotros disparamos el PageView manual por ruta en trackPageView.
     fbq.disablePushState = true
 
-    fbq('init', META_PIXEL_ID)
+    fbq('init', pixelId)
     window.__bzPixelInit = true
 }
 
@@ -223,11 +255,7 @@ export function sanitizeTrackingUrl(): string {
     // (p. ej. un email) no se filtra a Meta/Google vía URL. Se validan TODAS
     // las ocurrencias: si una sola es inválida, se elimina el param completo.
     const servicios = url.searchParams.getAll('servicio')
-    if (
-        servicios.some(
-            (servicio) => !allContactServices.some((item) => item.slug === servicio),
-        )
-    ) {
+    if (servicios.some((servicio) => !allContactServices.some((item) => item.slug === servicio))) {
         url.searchParams.delete('servicio')
         changed = true
     }
@@ -247,11 +275,7 @@ export function sanitizeTrackingUrl(): string {
     }
 
     if (changed) {
-        window.history.replaceState(
-            window.history.state,
-            '',
-            url.pathname + url.search + url.hash,
-        )
+        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
     }
 
     return url.origin + url.pathname + url.search
@@ -285,8 +309,8 @@ export function trackPageView(path: string): void {
     // `track` deduplica PageView después del primero (el listener automático
     // está apagado con disablePushState), así que para navegaciones SPA se usa
     // `trackSingle`, que emite un request por ruta.
-    if (hasMeta && hasConsent('marketing')) {
-        window.fbq!('trackSingle', META_PIXEL_ID, 'PageView')
+    if (hasMeta && activePixelId && hasConsent('marketing')) {
+        window.fbq!('trackSingle', activePixelId, 'PageView')
     }
     if (hasGa) {
         gaTrack('page_view', {
