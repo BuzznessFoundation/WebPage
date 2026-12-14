@@ -10,6 +10,9 @@ import {
 import { Link } from 'react-router-dom'
 import { ConsentBanner } from '@/components/ui/ConsentBanner'
 import { SeoMeta } from '@/components/ui/SeoMeta'
+import { LandingFooter } from '@/components/landing/LandingFooter'
+import { LandingHeader } from '@/components/landing/LandingHeader'
+import { HeroSection } from './HeroSection'
 import { trackFormSubmit, trackWhatsApp, usePageTracking } from '@/lib/analytics'
 import { submitLead } from '@/lib/leads'
 import { PRIVACY_VERSION } from '@/lib/privacy'
@@ -28,7 +31,6 @@ import './landing.css'
 const WHATSAPP_NUMBER = '56937662776'
 const WA_MESSAGE = 'Hola, quiero una web de $200.000'
 const WA = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`
-const YEAR = new Date().getFullYear()
 
 type Skin = 'buzz' | 'glass' | 'anime' | 'saas' | 'return'
 
@@ -527,70 +529,15 @@ export default function PaginaWebPage() {
                 Saltar al contenido
             </a>
 
-            <header className="site-header">
-                <a className="logo" href="#inicio" aria-label="Buzzness, volver al inicio">
-                    Buzzness
-                </a>
-                <span className="page-label">Página web</span>
-                <span className="hdr-counter" aria-label={`Capítulo ${active} de 4`}>
-                    {String(active).padStart(2, '0')}/04
-                </span>
-                <a
-                    className="hdr-cta"
-                    href={WA}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackWhatsApp('pagina-web-header')}
-                >
-                    <IconWhatsApp />
-                    Hablemos
-                </a>
-            </header>
+            <LandingHeader
+                whatsappHref={WA}
+                whatsappSource="pagina-web-header"
+                serviceSlug="desarrollo-web"
+            />
 
             <main id="contenido" tabIndex={-1}>
                 {/* 1 · HERO — Buzzness */}
-                <section id="inicio" data-chapter="0" className={sec(0, 'chapter s-buzz hero')}>
-                    <div className="chapter-inner">
-                        <div className="hero-top">
-                            <p className="bz-eyebrow">PÁGINA WEB · PYME CHILENA</p>
-                            <p className="price-tag offset">
-                                <strong>$200.000</strong>
-                                <span>CLP · precio cerrado</span>
-                            </p>
-                        </div>
-                        <h1>
-                            Página web para pymes en Chile: tu próxima web{' '}
-                            <mark>no es una plantilla.</mark>
-                        </h1>
-                        <div className="hero-copy" data-reveal>
-                            <p className="lead">
-                                Landing de una página o sitio corto de hasta 5 secciones. La
-                                construimos en 2 jornadas + 1 reunión. Con medición, WhatsApp y el
-                                código en tus manos.
-                            </p>
-                            <div className="actions">
-                                <a
-                                    className="btn btn-primary"
-                                    href={WA}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => trackWhatsApp('pagina-web-hero')}
-                                >
-                                    <IconWhatsApp /> Quiero mi web
-                                </a>
-                                <a className="btn btn-secondary" href="#contacto">
-                                    Dejar mis datos <IconArrow dir="down" />
-                                </a>
-                            </div>
-                        </div>
-                        <a className="scroll-cue" href="#capitulo-01">
-                            Seguí scrolleando. La página va a cambiar de piel.
-                            <span aria-hidden="true">
-                                <IconArrow dir="down" />
-                            </span>
-                        </a>
-                    </div>
-                </section>
+                <HeroSection whatsappHref={WA} active={active === 0} />
 
                 {/* 2 · CAPÍTULO 01 — Glassmorphism */}
                 <section id="capitulo-01" data-chapter="1" className={sec(1, 'chapter s-glass')}>
@@ -852,53 +799,11 @@ export default function PaginaWebPage() {
                 </section>
             </main>
 
-            <footer className="site-footer">
-                <a
-                    className="footer-cta"
-                    href={WA}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackWhatsApp('pagina-web-footer')}
-                >
-                    <span className="footer-cta-label">
-                        <IconWhatsApp /> Escribinos por WhatsApp
-                    </span>
-                    <span className="footer-cta-main">
-                        Quiero mi web
-                        <span className="footer-cta-arrow" aria-hidden="true">
-                            <IconArrow />
-                        </span>
-                    </span>
-                </a>
-                <div className="footer-meta">
-                    <span>© {YEAR} Buzzness · Chile</span>
-                    <span aria-hidden="true">◆</span>
-                    <Link to="/privacidad">Privacidad</Link>
-                    <Link to="/terminos">Términos</Link>
-                    <Link to="/contacto">Contacto</Link>
-                    <a
-                        href="https://instagram.com/buzzness.cl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Instagram
-                    </a>
-                    <a
-                        href="https://www.linkedin.com/in/crisalva1414"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        LinkedIn
-                    </a>
-                    <a
-                        href="https://github.com/CrisAlva1414"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        GitHub
-                    </a>
-                </div>
-            </footer>
+            <LandingFooter
+                whatsappHref={WA}
+                whatsappSource="pagina-web-footer"
+                serviceSlug="desarrollo-web"
+            />
 
             <a
                 className={`sticky-cta ${stickyOn ? 'is-on' : ''}`}
