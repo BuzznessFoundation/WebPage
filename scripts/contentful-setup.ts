@@ -6,6 +6,7 @@
 import { createClient } from 'contentful-management'
 import { config } from 'dotenv'
 import { resolve } from 'path'
+import { type FieldDef, upsertContentType } from './lib/contentful-upsert'
 
 config({ path: resolve('.env.local') })
 
@@ -18,110 +19,179 @@ const opts = { spaceId: SPACE_ID, environmentId: ENV }
 
 // ─── Content Types ────────────────────────────────────────────────────────────
 
-interface FieldDef {
-    id: string
-    name: string
-    type: string
-    required: boolean
-    localized: boolean
-    items?: { type: string }
-}
-
+/**
+ * Upsert idempotente (implementado en scripts/lib/contentful-upsert.ts, con
+ * smoke test sin red). Todos los campos se declaran `localized: false`.
+ */
 async function ct(name: string, id: string, displayField: string, fields: FieldDef[]) {
-    const contentType = await client.contentType.createWithId(
-        { ...opts, contentTypeId: id },
-        {
-            name,
-            displayField,
-            fields: fields.map((f) => ({
-                id: f.id,
-                name: f.name,
-                type: f.type,
-                required: f.required,
-                localized: f.localized,
-                ...(f.items ? { items: f.items } : {}),
-            })),
-        },
-    )
-    // Activar (publish) el content type
-    await client.contentType.publish(
-        { ...opts, contentTypeId: id, version: contentType.sys.version },
-        contentType,
-    )
+    return upsertContentType(client, opts, { name, id, displayField, fields })
 }
 
 async function setupContentTypes() {
-    console.log('Creating content types...')
+    console.log('Upserting content types...')
 
-    await ct('Service', 'service', 'title', [
-        { id: 'eyebrow', name: 'Eyebrow', type: 'Symbol', required: true, localized: false },
-        { id: 'title', name: 'Title', type: 'Symbol', required: true, localized: false },
-        { id: 'description', name: 'Description', type: 'Text', required: true, localized: false },
-        {
-            id: 'tags',
-            name: 'Tags',
-            type: 'Array',
-            required: true,
-            localized: false,
-            items: { type: 'Symbol' },
-        },
-        { id: 'order', name: 'Order', type: 'Integer', required: true, localized: false },
-    ])
-    console.log('  ✓ service')
+    console.log(
+        `  ✓ service (${await ct('Service', 'service', 'title', [
+            { id: 'eyebrow', name: 'Eyebrow', type: 'Symbol', required: true, localized: false },
+            { id: 'title', name: 'Title', type: 'Symbol', required: true, localized: false },
+            {
+                id: 'description',
+                name: 'Description',
+                type: 'Text',
+                required: true,
+                localized: false,
+            },
+            {
+                id: 'tags',
+                name: 'Tags',
+                type: 'Array',
+                required: true,
+                localized: false,
+                items: { type: 'Symbol' },
+            },
+            { id: 'order', name: 'Order', type: 'Integer', required: true, localized: false },
+        ])})`,
+    )
 
-    await ct('Project', 'project', 'title', [
-        { id: 'title', name: 'Title', type: 'Symbol', required: true, localized: false },
-        { id: 'category', name: 'Category', type: 'Symbol', required: true, localized: false },
-        { id: 'description', name: 'Description', type: 'Text', required: true, localized: false },
-        {
-            id: 'stack',
-            name: 'Stack',
-            type: 'Array',
-            required: true,
-            localized: false,
-            items: { type: 'Symbol' },
-        },
-        { id: 'status', name: 'Status', type: 'Symbol', required: true, localized: false },
-        { id: 'repoUrl', name: 'Repo URL', type: 'Symbol', required: false, localized: false },
-        { id: 'order', name: 'Order', type: 'Integer', required: false, localized: false },
-    ])
-    console.log('  ✓ project')
+    console.log(
+        `  ✓ project (${await ct('Project', 'project', 'title', [
+            { id: 'title', name: 'Title', type: 'Symbol', required: true, localized: false },
+            { id: 'category', name: 'Category', type: 'Symbol', required: true, localized: false },
+            {
+                id: 'description',
+                name: 'Description',
+                type: 'Text',
+                required: true,
+                localized: false,
+            },
+            {
+                id: 'stack',
+                name: 'Stack',
+                type: 'Array',
+                required: true,
+                localized: false,
+                items: { type: 'Symbol' },
+            },
+            { id: 'status', name: 'Status', type: 'Symbol', required: true, localized: false },
+            { id: 'repoUrl', name: 'Repo URL', type: 'Symbol', required: false, localized: false },
+            { id: 'order', name: 'Order', type: 'Integer', required: false, localized: false },
+        ])})`,
+    )
 
-    await ct('Stat', 'stat', 'label', [
-        { id: 'value', name: 'Value', type: 'Symbol', required: true, localized: false },
-        { id: 'label', name: 'Label', type: 'Symbol', required: true, localized: false },
-        { id: 'order', name: 'Order', type: 'Integer', required: true, localized: false },
-    ])
-    console.log('  ✓ stat')
+    console.log(
+        `  ✓ stat (${await ct('Stat', 'stat', 'label', [
+            { id: 'value', name: 'Value', type: 'Symbol', required: true, localized: false },
+            { id: 'label', name: 'Label', type: 'Symbol', required: true, localized: false },
+            { id: 'order', name: 'Order', type: 'Integer', required: true, localized: false },
+        ])})`,
+    )
 
-    await ct('Blog Post', 'blogPost', 'title', [
-        { id: 'title', name: 'Title', type: 'Symbol', required: true, localized: false },
-        { id: 'slug', name: 'Slug', type: 'Symbol', required: true, localized: false },
-        { id: 'excerpt', name: 'Excerpt', type: 'Text', required: true, localized: false },
-        { id: 'body', name: 'Body', type: 'Text', required: true, localized: false },
-        { id: 'publishedAt', name: 'Published At', type: 'Date', required: true, localized: false },
-        {
-            id: 'tags',
-            name: 'Tags',
-            type: 'Array',
-            required: false,
-            localized: false,
-            items: { type: 'Symbol' },
-        },
-    ])
-    console.log('  ✓ blogPost')
+    console.log(
+        `  ✓ blogPost (${await ct('Blog Post', 'blogPost', 'title', [
+            { id: 'title', name: 'Title', type: 'Symbol', required: true, localized: false },
+            { id: 'slug', name: 'Slug', type: 'Symbol', required: true, localized: false },
+            { id: 'excerpt', name: 'Excerpt', type: 'Text', required: true, localized: false },
+            { id: 'body', name: 'Body', type: 'Text', required: true, localized: false },
+            {
+                id: 'publishedAt',
+                name: 'Published At',
+                type: 'Date',
+                required: true,
+                localized: false,
+            },
+            {
+                id: 'tags',
+                name: 'Tags',
+                type: 'Array',
+                required: false,
+                localized: false,
+                items: { type: 'Symbol' },
+            },
+        ])})`,
+    )
 
-    console.log('Content types created.\n')
+    // Lead del formulario. El content type ya existe en el espacio (v3); esto
+    // solo agrega campos faltantes si se corre en un espacio nuevo.
+    // Los leads se guardan como borrador: no se publican.
+    console.log(
+        `  ✓ lead (${await ct('Lead', 'lead', 'nombre', [
+            { id: 'nombre', name: 'Nombre', type: 'Symbol', required: true, localized: false },
+            { id: 'correo', name: 'Correo', type: 'Symbol', required: true, localized: false },
+            { id: 'whatsapp', name: 'WhatsApp', type: 'Symbol', required: false, localized: false },
+            { id: 'servicio', name: 'Servicio', type: 'Symbol', required: false, localized: false },
+            { id: 'mensaje', name: 'Mensaje', type: 'Text', required: true, localized: false },
+            {
+                id: 'consentimiento',
+                name: 'Consentimiento',
+                type: 'Boolean',
+                required: true,
+                localized: false,
+            },
+            {
+                id: 'consentVersion',
+                name: 'Consent Version',
+                type: 'Symbol',
+                required: false,
+                localized: false,
+            },
+            {
+                id: 'consentAt',
+                name: 'Consent At',
+                type: 'Date',
+                required: false,
+                localized: false,
+            },
+            {
+                id: 'utmSource',
+                name: 'UTM Source',
+                type: 'Symbol',
+                required: false,
+                localized: false,
+            },
+            {
+                id: 'utmMedium',
+                name: 'UTM Medium',
+                type: 'Symbol',
+                required: false,
+                localized: false,
+            },
+            {
+                id: 'utmCampaign',
+                name: 'UTM Campaign',
+                type: 'Symbol',
+                required: false,
+                localized: false,
+            },
+            {
+                id: 'utmContent',
+                name: 'UTM Content',
+                type: 'Symbol',
+                required: false,
+                localized: false,
+            },
+            { id: 'pagina', name: 'Página', type: 'Symbol', required: false, localized: false },
+            { id: 'referrer', name: 'Referrer', type: 'Symbol', required: false, localized: false },
+            { id: 'estado', name: 'Estado', type: 'Symbol', required: true, localized: false },
+            { id: 'createdAt', name: 'Created At', type: 'Date', required: true, localized: false },
+            { id: 'syncedAt', name: 'Synced At', type: 'Date', required: false, localized: false },
+            {
+                id: 'idempotencyKey',
+                name: 'Idempotency Key',
+                type: 'Symbol',
+                required: true,
+                localized: false,
+            },
+        ])})`,
+    )
+
+    console.log('Content types ready.\n')
 }
 
 // ─── Entries ──────────────────────────────────────────────────────────────────
 
 async function createEntry(ctId: string, fields: Record<string, unknown>) {
     const entry = await client.entry.create({ ...opts, contentTypeId: ctId }, { fields })
-    await client.entry.publish(
-        { ...opts, entryId: entry.sys.id, version: entry.sys.version },
-        entry,
-    )
+    await client.entry.publish({ ...opts, entryId: entry.sys.id }, entry)
     return entry
 }
 

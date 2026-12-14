@@ -10,6 +10,8 @@
         "preview": "vite preview",
         "contentful:pull": "tsx scripts/contentful-pull.ts",
         "contentful:setup": "tsx scripts/contentful-setup.ts",
+        "leads:cleanup": "tsx scripts/cleanup-leads.ts",
+        "smoke": "tsx scripts/smoke/contentful-smoke.ts",
         "format": "prettier --write ."
     },
     "dependencies": {

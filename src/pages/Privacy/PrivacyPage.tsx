@@ -3,6 +3,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel'
 import { SeoMeta } from '@/components/ui/SeoMeta'
 import { Button } from '@/components/ui/Button'
 import { CONSENT_KEY } from '@/lib/consent'
+import { LEAD_RETENTION_MONTHS, PRIVACY_VERSION } from '@/lib/privacy'
 
 /** Cookies de Meta y Google que se intentan expirar al revocar (best effort). */
 const TRACKING_COOKIE_PATTERNS = [/^_fbp$/, /^_fbc$/, /^_ga$/, /^_ga_.+$/, /^_gid$/]
@@ -60,12 +61,12 @@ export default function PrivacyPage() {
                     <div className="flex flex-col gap-bz-md font-body text-bz-sm text-bz-grafito leading-[1.65]">
                         <p>
                             Esta política se rige por la{' '}
-                            <strong>Ley 19.628 sobre Protección de la Vida Privada</strong> y,
-                            desde su entrada en vigencia el 1 de diciembre de 2026, por la{' '}
+                            <strong>Ley 19.628 sobre Protección de la Vida Privada</strong> y, desde
+                            su entrada en vigencia el 1 de diciembre de 2026, por la{' '}
                             <strong>Ley 21.719 sobre Protección de Datos Personales</strong> de
-                            Chile (publicada el 13 de diciembre de 2024). Al usar nuestro
-                            formulario de contacto y al navegar este sitio, aceptás las
-                            condiciones aquí descritas.
+                            Chile (publicada el 13 de diciembre de 2024). Al usar nuestro formulario
+                            de contacto y al navegar este sitio, aceptás las condiciones aquí
+                            descritas.
                         </p>
 
                         <h2 className="font-display uppercase text-bz-negro text-bz-lg tracking-[-0.5px] mt-bz-sm">
@@ -83,16 +84,51 @@ export default function PrivacyPage() {
                         </p>
 
                         <h2 className="font-display uppercase text-bz-negro text-bz-lg tracking-[-0.5px] mt-bz-sm">
+                            Encargados del tratamiento
+                        </h2>
+                        <p>
+                            Para operar el sitio y responder consultas usamos proveedores que tratan
+                            datos por cuenta nuestra (encargados):
+                        </p>
+                        <ul className="list-disc pl-bz-md space-y-[6px]">
+                            <li>
+                                <strong>Contentful GmbH</strong> (Alemania): CMS donde se almacenan
+                                los leads del formulario (nombre, correo, WhatsApp opcional y
+                                mensaje).
+                            </li>
+                            <li>
+                                <strong>Vercel Inc.</strong> (Estados Unidos): hosting del sitio y
+                                ejecución de la función serverless que recibe el formulario.
+                            </li>
+                            <li>
+                                <strong>Chatwoot self-hosted</strong>: sistema de atención de
+                                conversaciones sobre infraestructura propia (NAS), sin dependencia
+                                de un servicio externo para el historial de mensajes.
+                            </li>
+                            <li>
+                                <strong>Google Ireland Ltd. y Meta Platforms Ireland Ltd.</strong>:
+                                solo si otorgás consentimiento para analytics o publicidad (ver
+                                «Analytics y cookies»).
+                            </li>
+                        </ul>
+                        <p>
+                            Contentful y Vercel implican una{' '}
+                            <strong>transferencia internacional</strong> de datos a Alemania y
+                            Estados Unidos respectivamente. Esos proveedores aplican sus propios
+                            estándares de seguridad y cláusulas contractuales de tratamiento de
+                            datos.
+                        </p>
+
+                        <h2 className="font-display uppercase text-bz-negro text-bz-lg tracking-[-0.5px] mt-bz-sm">
                             Datos que recopilamos
                         </h2>
                         <p>
-                            Solo recopilamos los datos que vos nos entregás voluntariamente al
-                            usar nuestro formulario de contacto: nombre, dirección de correo
-                            electrónico y el contenido de tu mensaje. Además, al navegar el sitio
-                            se recogen datos técnicos de navegación (IP, user-agent y páginas
-                            vistas) y, si otorgás tu consentimiento, medimos el uso del sitio con
-                            herramientas de analytics y publicidad (ver «Analytics y cookies»). No
-                            recopilamos datos sensibles.
+                            Del formulario recopilamos tu nombre, correo electrónico, WhatsApp
+                            (opcional), el servicio de interés y el mensaje. Además registramos
+                            parámetros de atribución (UTM), la página donde enviaste el formulario,
+                            el hostname del sitio de origen (referrer, sin ruta ni parámetros) y la
+                            versión de esta política con la fecha en que otorgaste el
+                            consentimiento. No recopilamos datos sensibles.
                         </p>
                         <p>
                             Al cargar cualquier página se solicitan tipografías de Google Fonts e
@@ -117,13 +153,13 @@ export default function PrivacyPage() {
                             enviamos tu nombre, correo electrónico, teléfono ni el mensaje que
                             escribís en el formulario: solo datos de navegación, el slug del
                             servicio o la superficie del botón, el título e identificador del
-                            contenido que ves (servicio, artículo o proyecto), la categoría/tier
-                            del servicio (<code>content_category</code>) y, cuando hay precio de
-                            entrada publicado, su <code>value</code> y <code>currency</code>.
-                            También se conservan la URL con parámetros UTM y click IDs de
-                            atribución (<code>fbclid</code>, <code>gclid</code>,{' '}
-                            <code>msclkid</code>). Los datos que ingresás en el formulario
-                            (nombre, email, mensaje) no se envían a Meta ni a Google.
+                            contenido que ves (servicio, artículo o proyecto), la categoría/tier del
+                            servicio (<code>content_category</code>) y, cuando hay precio de entrada
+                            publicado, su <code>value</code> y <code>currency</code>. También se
+                            conservan la URL con parámetros UTM y click IDs de atribución (
+                            <code>fbclid</code>, <code>gclid</code>, <code>msclkid</code>). Los
+                            datos que ingresás en el formulario (nombre, email, mensaje) no se
+                            envían a Meta ni a Google.
                         </p>
                         <p>
                             Podés revocar el consentimiento en cualquier momento con el botón de
@@ -165,9 +201,11 @@ export default function PrivacyPage() {
                         <p>
                             El tratamiento de tus datos se fundamenta en tu{' '}
                             <strong>consentimiento libre, informado y específico</strong> (artículo
-                            12 de la Ley 21.719). Al enviar el formulario de contacto, otorgás
-                            dicho consentimiento. Podés revocarlo en cualquier momento sin que
-                            ello afecte la legalidad del tratamiento previo.
+                            12 de la Ley 21.719). Al enviar el formulario de contacto, otorgás dicho
+                            consentimiento. Con cada lead registramos la versión del texto aceptado
+                            y la fecha del consentimiento como evidencia. Podés revocarlo en
+                            cualquier momento sin que ello afecte la legalidad del tratamiento
+                            previo.
                         </p>
 
                         <h2 className="font-display uppercase text-bz-negro text-bz-lg tracking-[-0.5px] mt-bz-sm">
@@ -175,34 +213,36 @@ export default function PrivacyPage() {
                         </h2>
                         <p>
                             Buzzness no vende tus datos personales. Con tu consentimiento,
-                            compartimos datos de navegación (como IP, identificadores del
-                            navegador y páginas vistas) con Meta Platforms y Google para fines de
-                            analytics y publicidad; esto implica una{' '}
+                            compartimos datos de navegación (como IP, identificadores del navegador
+                            y páginas vistas) con Meta Platforms y Google para fines de analytics y
+                            publicidad; esto implica una{' '}
                             <strong>transferencia internacional</strong> de esos datos a dichos
                             proveedores. Los datos que enviás por el formulario (nombre, correo
-                            electrónico y mensaje) no se comparten con esas plataformas. Fuera de
-                            ese consentimiento, no cedemos tus datos a terceros salvo obligación
-                            legal expresa o requerimiento de autoridad competente en el marco de la
-                            ley chilena.
+                            electrónico, WhatsApp y mensaje) se almacenan en Contentful y se
+                            procesan por Vercel como encargados, que no los usan para fines propios,
+                            y no se comparten con Meta ni Google. Fuera de eso, no cedemos tus datos
+                            a terceros salvo obligación legal expresa o requerimiento de autoridad
+                            competente en el marco de la ley chilena.
                         </p>
 
                         <h2 className="font-display uppercase text-bz-negro text-bz-lg tracking-[-0.5px] mt-bz-sm">
                             Conservación de los datos
                         </h2>
                         <p>
-                            Los mensajes se reciben directamente en nuestro correo corporativo. Se
-                            conservan únicamente durante el tiempo necesario para atender tu
-                            consulta y, si se inicia una relación comercial, durante la vigencia
-                            de dicha relación y los plazos legales aplicables. Cumplido ese plazo,
-                            se eliminan de forma segura.
+                            Los datos del formulario se almacenan en Contentful y se conservan{' '}
+                            <strong>{LEAD_RETENTION_MONTHS} meses</strong> desde su recepción.
+                            Cumplido ese plazo, un proceso programado los elimina o anonimiza: se
+                            borran nombre, correo, WhatsApp, mensaje y datos de navegación, y se
+                            conserva únicamente la evidencia mínima del consentimiento (versión y
+                            fecha) cuando corresponde rendir cuenta de él. Si en ese período se
+                            inicia una relación comercial, los datos necesarios para esa relación se
+                            conservan mientras dure y por los plazos legales aplicables.
                         </p>
 
                         <h2 className="font-display uppercase text-bz-negro text-bz-lg tracking-[-0.5px] mt-bz-sm">
                             Tus derechos (ARCO+D)
                         </h2>
-                        <p>
-                            De acuerdo con la Ley 21.719, tenés derecho a:
-                        </p>
+                        <p>De acuerdo con la Ley 21.719, tenés derecho a:</p>
                         <ul className="list-disc pl-bz-md space-y-[6px]">
                             <li>
                                 <strong>Acceso:</strong> saber qué datos tuyos tenemos y cómo los
@@ -241,19 +281,19 @@ export default function PrivacyPage() {
                             Seguridad
                         </h2>
                         <p>
-                            Adoptamos medidas técnicas y organizativas razonables para proteger
-                            tus datos contra acceso no autorizado, pérdida, divulgación o
-                            alteración. Sin embargo, ningún sistema es infalible: si detectás
-                            alguna vulnerabilidad, te agradecemos que nos lo comuniques.
+                            Adoptamos medidas técnicas y organizativas razonables para proteger tus
+                            datos contra acceso no autorizado, pérdida, divulgación o alteración.
+                            Sin embargo, ningún sistema es infalible: si detectás alguna
+                            vulnerabilidad, te agradecemos que nos lo comuniques.
                         </p>
 
                         <h2 className="font-display uppercase text-bz-negro text-bz-lg tracking-[-0.5px] mt-bz-sm">
                             Modificaciones
                         </h2>
                         <p>
-                            Esta política puede actualizarse para reflejar cambios legales o
-                            mejoras en nuestras prácticas. La versión vigente estará siempre
-                            disponible en esta página. Te recomendamos revisarla periódicamente.
+                            Esta política puede actualizarse para reflejar cambios legales o mejoras
+                            en nuestras prácticas. La versión vigente estará siempre disponible en
+                            esta página. Te recomendamos revisarla periódicamente.
                         </p>
 
                         <h2 className="font-display uppercase text-bz-negro text-bz-lg tracking-[-0.5px] mt-bz-sm">
@@ -262,13 +302,12 @@ export default function PrivacyPage() {
                         <p>
                             Si considerás que tus derechos han sido vulnerados, tenés derecho a
                             presentar un reclamo ante la{' '}
-                            <strong>Agencia de Protección de Datos Personales</strong>, el
-                            organismo fiscalizador creado por la Ley 21.719, una vez que entre en
-                            funciones.
+                            <strong>Agencia de Protección de Datos Personales</strong>, el organismo
+                            fiscalizador creado por la Ley 21.719, una vez que entre en funciones.
                         </p>
 
                         <p className="text-bz-muted text-bz-xs mt-bz-md">
-                            Última actualización: Noviembre 2026
+                            Última actualización: Diciembre 2026 · versión {PRIVACY_VERSION}
                         </p>
                     </div>
                 </Container>

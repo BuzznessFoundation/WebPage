@@ -89,3 +89,27 @@ Maggie, pero con una frase que ya es tuya — no copy inventado — y respeta
   `04-composition.md`.
 
 <!-- Vercel rebuild trigger: restore original version -->
+
+## Lead del formulario (Contentful)
+
+El formulario de contacto (página `/contacto` y sección de Home/About) hace
+`POST /api/lead`, una Vercel Node Function del mismo origen. La función valida
+con límites por campo, aplica honeypot (`website`) y `startedAt`, un rate limit
+best-effort por IP (10 envíos / 10 min en memoria; se resetea en cold start) y
+crea la entry `lead` como **borrador** en Contentful — no la publica, así la
+Delivery API no sirve PII. El ID es determinístico
+(`lead-<sha256(idempotencyKey)[:24]>`) y se escribe con `PUT`: si ya existe,
+Contentful responde 409 y la función responde `ok` sin duplicar.
+
+- Variables (Vercel → Environment Variables): `CONTENTFUL_MANAGEMENT_TOKEN`
+  (fallback aceptado: `CONTENTFUL_MANAGEMENT_ACCESS_TOKEN`),
+  `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT`, `CONTENTFUL_CONTENT_TYPE`,
+  `CONTENTFUL_LOCALE`. El token es solo server-side.
+- Desarrollo local: `npx vercel dev` (escucha en `:3000`) y `npm run dev`; Vite
+  proxya `/api/*` a `:3000`. Con solo `vite dev` la función no existe.
+- Retención: 12 meses (`LEAD_RETENTION_MONTHS` en `src/lib/privacy.ts`).
+  `npm run leads:cleanup` hace dry-run; `-- --apply` anonimiza y
+  `-- --apply --delete` borra la entry. Requiere la Management API en
+  `.env.local`. No se ejecuta en el build.
+- Consentimiento: el cliente envía `consentVersion` (`PRIVACY_VERSION`) y
+  `consentAt`; el backend los valida y los persiste con el lead.

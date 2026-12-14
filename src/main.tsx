@@ -4,6 +4,7 @@ import { RouterProvider } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { router } from './app/router'
 import { initAnalytics, sanitizeTrackingUrl } from './lib/analytics'
+import { captureUtms } from './lib/utm'
 import { CONSENT_KEY } from './lib/consent'
 import './index.css'
 
@@ -16,6 +17,8 @@ const updateFavicon = () => {
     }
 }
 
+// Captura inicial de atribución: debe correr antes de sanitizar la URL.
+captureUtms()
 sanitizeTrackingUrl()
 initAnalytics()
 
