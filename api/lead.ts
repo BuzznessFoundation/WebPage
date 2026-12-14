@@ -430,11 +430,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     }
 
     // Solo el nombre server-side documentado; sin fallback a otros nombres.
-    const token = (process.env.LEADS_CONTENTFUL_MANAGEMENT_TOKEN ?? process.env.CONTENTFUL_MANAGEMENT_TOKEN ?? '').trim()
-    const spaceId = (process.env.LEADS_CONTENTFUL_SPACE_ID ?? DEFAULT_SPACE_ID).trim()
-    const environment = (process.env.LEADS_CONTENTFUL_ENVIRONMENT ?? DEFAULT_ENVIRONMENT).trim()
-    const contentType = (process.env.LEADS_CONTENTFUL_CONTENT_TYPE ?? DEFAULT_CONTENT_TYPE).trim()
-    const locale = (process.env.LEADS_CONTENTFUL_LOCALE ?? DEFAULT_LOCALE).trim()
+    const readEnv = (name: string): string | undefined => {
+        const value = process.env[name]?.trim()
+        return value ? value : undefined
+    }
+    const token = (readEnv('LEADS_CONTENTFUL_MANAGEMENT_TOKEN') ?? readEnv('CONTENTFUL_MANAGEMENT_TOKEN') ?? '').trim()
+    const spaceId = readEnv('LEADS_CONTENTFUL_SPACE_ID') ?? DEFAULT_SPACE_ID
+    const environment = readEnv('LEADS_CONTENTFUL_ENVIRONMENT') ?? DEFAULT_ENVIRONMENT
+    const contentType = readEnv('LEADS_CONTENTFUL_CONTENT_TYPE') ?? DEFAULT_CONTENT_TYPE
+    const locale = readEnv('LEADS_CONTENTFUL_LOCALE') ?? DEFAULT_LOCALE
 
     if (!token || !spaceId || !environment || !contentType || !locale) {
         console.error('lead: contentful environment is not configured')
