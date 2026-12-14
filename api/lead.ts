@@ -474,13 +474,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
         }
 
         if (created.status < 200 || created.status >= 300) {
-            const message =
-                created.data && typeof created.data === 'object' && 'message' in created.data
-                    ? String((created.data as { message?: unknown }).message ?? '')
-                    : ''
-            const diag = `${created.status} ${message} space=${spaceId} env=${environment} type=${contentType}`.trim()
-            console.error('lead: contentful entry write failed', diag.slice(0, 200))
-            res.setHeader('X-Bz-Diag', diag.slice(0, 200))
+            console.error('lead: contentful entry write failed', created.status)
             res.status(502).json({ ok: false, error: GENERIC_ERROR })
             return
         }
