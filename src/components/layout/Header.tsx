@@ -76,8 +76,8 @@ export function Header() {
                                     cn(
                                         'font-body text-bz-label font-bold tracking-[2px] transition-colors',
                                         isActive
-                                            ? 'text-bz-ambar'
-                                            : 'text-bz-negro hover:text-bz-ambar',
+                                            ? 'text-bz-negro underline decoration-bz-ambar decoration-2 underline-offset-4'
+                                            : 'text-bz-negro hover:text-bz-grafito hover:underline hover:decoration-bz-ambar hover:decoration-2 hover:underline-offset-4',
                                     )
                                 }
                             >
@@ -129,7 +129,9 @@ export function Header() {
                                     className={({ isActive }) =>
                                         cn(
                                             'font-body text-bz-md font-bold tracking-[1px] border-b border-bz-negro/10 pb-bz-sm',
-                                            isActive ? 'text-bz-ambar' : 'text-bz-negro',
+                                            isActive
+                                                ? 'text-bz-negro underline decoration-bz-ambar decoration-2 underline-offset-4'
+                                                : 'text-bz-negro',
                                         )
                                     }
                                 >

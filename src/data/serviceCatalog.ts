@@ -262,12 +262,25 @@ export function getServiceTier(slug: string): string | undefined {
 }
 
 /**
- * Servicios + auditorías como lista plana para el selector de `/contacto`.
- * Solo expone lo mínimo (slug/title) para pintar el chip y prefijar el mensaje.
+ * Líneas con landing propia (`/pagina-web`-style) que se pueden preseleccionar
+ * en `/contacto?servicio=`. Se mantienen fuera de `allServices` para no
+ * mezclarlas con el catálogo histórico de SKU.
+ */
+export const landingContactServices: Array<{ slug: string; title: string }> = [
+    { slug: 'crm-chatwoot', title: 'Chatwoot · desde $250.000' },
+    { slug: 'ia-para-pymes', title: 'IA para pymes · desde $350.000' },
+    { slug: 'infraestructura', title: 'Infraestructura · desde $250.000' },
+]
+
+/**
+ * Servicios + auditorías + líneas con landing como lista plana para el
+ * selector de `/contacto`. Solo expone lo mínimo (slug/title) para pintar el
+ * chip y prefijar el mensaje.
  */
 export const allContactServices: Array<{ slug: string; title: string }> = [
     ...allServices,
     ...auditServices,
+    ...landingContactServices,
 ].map(({ slug, title }) => ({ slug, title }))
 
 export interface ProcessStep {
@@ -306,7 +319,8 @@ export const faqs: Faq[] = [
         answer: 'No. Todos los precios publicados son netos, en pesos chilenos, y el IVA va aparte. Si preferís ver el total, se multiplica por 1,19 y te lo dejamos en la propuesta.',
     },
     {
-        question: '¿Por qué una app móvil cuesta desde $800.000 y otras agencias cobran varios millones?',
+        question:
+            '¿Por qué una app móvil cuesta desde $800.000 y otras agencias cobran varios millones?',
         answer: 'Porque no es lo mismo. Ese precio es una app sin backend: pantallas, navegación y contenido ya definido, sin panel, sin base de datos propia y sin pagos dentro de la app. Cuando el proyecto necesita backend, usuarios, administrador o integración con tus sistemas, cambia de categoría y se cotiza aparte.',
     },
     {

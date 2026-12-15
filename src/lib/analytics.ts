@@ -342,6 +342,9 @@ const SERVICE_VALUE_CLP: Record<string, number> = {
     'correo-transaccional-y-dominio': 60000,
     'optimizacion-para-ia': 100000,
     'copywriting-web': 80000,
+    'crm-chatwoot': 250000,
+    'ia-para-pymes': 350000,
+    infraestructura: 250000,
 }
 
 /** Valor del servicio si tiene precio publicado; undefined si no. */

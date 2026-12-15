@@ -1,0 +1,1129 @@
+/* =========================================================
+   Buzzness · /ia-para-pymes
+   Money page de IA para pymes. Todo scopeado bajo
+   .pagina-ia-pymes (sin :root/body ni clases globales).
+   ========================================================= */
+
+.pagina-ia-pymes {
+    --ink: #0a0a0a;
+    --paper: #f0ead6;
+    --paper-alt: #f5f1e8;
+    --graphite: #2c2c2a;
+    --muted: #5c5b55;
+    --amber: #d4820a;
+    --amber-h: #e08f0f;
+    --amber-p: #b36e08;
+    --f-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+    --f-body: 'Darker Grotesque', 'Arial', sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --pad: clamp(20px, 4.4vw, 64px);
+    --header-h: 72px;
+    --max: 1312px;
+    --out: cubic-bezier(0.2, 0.9, 0.1, 1);
+
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(rgba(180, 110, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 110, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(180, 110, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 110, 0, 0.04) 1px, transparent 1px);
+    background-size:
+        40px 40px,
+        40px 40px,
+        8px 8px,
+        8px 8px;
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.pagina-ia-pymes *,
+.pagina-ia-pymes *::before,
+.pagina-ia-pymes *::after {
+    box-sizing: border-box;
+}
+
+.pagina-ia-pymes img,
+.pagina-ia-pymes svg {
+    display: block;
+    max-width: 100%;
+}
+
+.pagina-ia-pymes a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pagina-ia-pymes h1,
+.pagina-ia-pymes h2,
+.pagina-ia-pymes h3,
+.pagina-ia-pymes p {
+    margin: 0;
+}
+
+.pagina-ia-pymes h1,
+.pagina-ia-pymes h2,
+.pagina-ia-pymes h3 {
+    text-wrap: balance;
+}
+
+.pagina-ia-pymes main {
+    position: relative;
+    z-index: 1;
+}
+
+.pagina-ia-pymes .lnd-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.pagina-ia-pymes :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+}
+
+.pagina-ia-pymes .iap-skip-link {
+    position: fixed;
+    left: 16px;
+    top: -80px;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+}
+
+.pagina-ia-pymes .iap-skip-link:focus {
+    top: 16px;
+}
+
+.pagina-ia-pymes .iap-wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+}
+
+.pagina-ia-pymes .offset {
+    background: var(--paper-alt);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pagina-ia-pymes .iap-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font: 700 12px/1.2 var(--f-body);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.pagina-ia-pymes .iap-eyebrow::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 2px;
+    height: 14px;
+    background: currentColor;
+}
+
+.pagina-ia-pymes .iap-eyebrow--light {
+    color: var(--paper);
+}
+
+.pagina-ia-pymes .iap-eyebrow--light::before {
+    background: var(--amber);
+}
+
+/* ---------- Botones ---------- */
+
+.pagina-ia-pymes .iap-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 12px 24px;
+    font: 700 15px/1.15 var(--f-body);
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+.pagina-ia-pymes .iap-btn svg {
+    flex: 0 0 auto;
+}
+
+.pagina-ia-pymes .iap-btn--primary {
+    background: var(--amber);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pagina-ia-pymes .iap-btn--primary:hover {
+    background: var(--amber-h);
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+.pagina-ia-pymes .iap-btn--primary:active {
+    background: var(--amber-p);
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.pagina-ia-pymes .iap-btn:disabled {
+    cursor: wait;
+    opacity: 0.72;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.pagina-ia-pymes .iap-hero {
+    position: relative;
+    padding: calc(var(--header-h) + clamp(36px, 6vh, 72px)) var(--pad) clamp(48px, 7vh, 80px);
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.pagina-ia-pymes .iap-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+}
+
+.pagina-ia-pymes .iap-hero__copy {
+    min-width: 0;
+}
+
+.pagina-ia-pymes .iap-hero__title {
+    max-width: 22ch;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 0.98;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--paper);
+}
+
+.pagina-ia-pymes .iap-hero__title mark {
+    padding: 0;
+    color: var(--amber);
+    background: transparent;
+}
+
+.pagina-ia-pymes .iap-hero__sub {
+    max-width: 62ch;
+    margin-top: 18px;
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--paper);
+}
+
+.pagina-ia-pymes .iap-hero__price {
+    margin-top: 14px;
+    font-family: var(--f-display);
+    font-size: clamp(17px, 1.5vw, 21px);
+    line-height: 1.15;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--amber);
+}
+
+.pagina-ia-pymes .iap-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.pagina-ia-pymes .iap-hero__micro {
+    max-width: 60ch;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--paper);
+}
+
+.pagina-ia-pymes .iap-hero__demo {
+    min-width: 0;
+}
+
+/* ---------- Conversación de ejemplo ---------- */
+
+.pagina-ia-pymes .iap-conv {
+    margin: 0;
+    padding: clamp(18px, 2.4vw, 26px);
+    color: var(--ink);
+    background: var(--paper-alt);
+    border: 2px solid var(--paper);
+    border-radius: var(--radius);
+    box-shadow: 6px 6px 0 var(--amber);
+}
+
+.pagina-ia-pymes .iap-conv__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+}
+
+.pagina-ia-pymes .iap-conv__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    font: 700 10px/1.2 var(--f-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--amber);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+}
+
+.pagina-ia-pymes .iap-conv__meta {
+    font: 600 12px/1.3 var(--f-mono);
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-conv__turns {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-ia-pymes .iap-msg {
+    max-width: 92%;
+    padding: 10px 12px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+    animation: iap-msg-in 360ms var(--out) both;
+}
+
+.pagina-ia-pymes .iap-msg:nth-child(2) {
+    animation-delay: 120ms;
+}
+
+.pagina-ia-pymes .iap-msg:nth-child(3) {
+    animation-delay: 240ms;
+}
+
+.pagina-ia-pymes .iap-msg--owner {
+    justify-self: end;
+    background: var(--paper);
+}
+
+.pagina-ia-pymes .iap-msg--bot {
+    justify-self: start;
+    background: var(--paper-alt);
+    border-left: 6px solid var(--amber);
+}
+
+.pagina-ia-pymes .iap-msg--cite {
+    justify-self: start;
+    padding: 6px 10px;
+    font-family: var(--f-mono);
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+}
+
+.pagina-ia-pymes .iap-msg__who {
+    display: block;
+    margin-bottom: 3px;
+    font: 700 10px/1.2 var(--f-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-msg--cite .iap-msg__who {
+    color: var(--amber);
+}
+
+.pagina-ia-pymes .iap-msg p {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.pagina-ia-pymes .iap-msg--cite p {
+    font: 500 12px/1.5 var(--f-mono);
+}
+
+.pagina-ia-pymes .iap-conv__note {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--graphite);
+}
+
+/* =========================================================
+   SECCIONES
+   ========================================================= */
+
+.pagina-ia-pymes .iap-section {
+    position: relative;
+    padding: clamp(56px, 9vh, 104px) var(--pad);
+}
+
+.pagina-ia-pymes .iap-section--alt {
+    background: rgba(245, 241, 232, 0.72);
+    border-block: 2px solid var(--ink);
+}
+
+.pagina-ia-pymes .iap-h2 {
+    max-width: 24ch;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* ---------- Toggle puede / no puede ---------- */
+
+.pagina-ia-pymes .iap-can {
+    margin-top: clamp(24px, 3.4vw, 40px);
+    max-width: 860px;
+}
+
+.pagina-ia-pymes .iap-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.pagina-ia-pymes .iap-switch__btn {
+    min-height: 48px;
+    padding: 10px 22px;
+    font: 700 15px/1.1 var(--f-body);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    background: var(--paper-alt);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink);
+    cursor: pointer;
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+.pagina-ia-pymes .iap-switch__btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pagina-ia-pymes .iap-switch__btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.pagina-ia-pymes .iap-switch__btn.is-active,
+.pagina-ia-pymes .iap-switch__btn[aria-pressed='true'] {
+    background: var(--amber);
+}
+
+.pagina-ia-pymes .iap-can__panel {
+    padding: clamp(20px, 2.8vw, 32px);
+    background: var(--paper-alt);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 6px 6px 0 var(--ink);
+    animation: iap-panel-in 240ms ease both;
+}
+
+.pagina-ia-pymes .iap-can__panel.is-no {
+    border-left: 8px solid var(--ink);
+}
+
+.pagina-ia-pymes .iap-can__panel.is-yes {
+    border-left: 8px solid var(--amber);
+}
+
+.pagina-ia-pymes .iap-can__label {
+    font: 700 12px/1.2 var(--f-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-can__list {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-ia-pymes .iap-can__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.pagina-ia-pymes .iap-can__mark {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    font: 700 13px/1 var(--f-body);
+    color: var(--ink);
+    background: var(--amber);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+}
+
+.pagina-ia-pymes .iap-can__panel.is-no .iap-can__mark {
+    color: var(--paper);
+    background: var(--ink);
+}
+
+/* ---------- Pasos + alcance ---------- */
+
+.pagina-ia-pymes .iap-steps {
+    display: grid;
+    gap: 16px;
+    margin: clamp(24px, 3.4vw, 40px) 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 900px;
+}
+
+.pagina-ia-pymes .iap-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--paper-alt);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+}
+
+.pagina-ia-pymes .iap-step__num {
+    flex: 0 0 auto;
+    font-family: var(--f-display);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--amber-p);
+}
+
+.pagina-ia-pymes .iap-step p {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.pagina-ia-pymes .iap-step strong {
+    font-weight: 800;
+}
+
+.pagina-ia-pymes .iap-scope {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-top: clamp(28px, 4vw, 48px);
+}
+
+.pagina-ia-pymes .iap-scope__card {
+    padding: clamp(20px, 2.8vw, 32px);
+}
+
+.pagina-ia-pymes .iap-scope__card--dark {
+    color: var(--paper);
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+}
+
+.pagina-ia-pymes .iap-scope__card h3 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.pagina-ia-pymes .iap-scope__card--dark h3 {
+    color: var(--amber);
+}
+
+.pagina-ia-pymes .iap-list {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-ia-pymes .iap-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.pagina-ia-pymes .iap-list li > span {
+    flex: 0 0 auto;
+    width: 1.1em;
+    font-weight: 800;
+}
+
+.pagina-ia-pymes .iap-list--yes li > span {
+    color: var(--ink);
+}
+
+.pagina-ia-pymes .iap-list--no li > span {
+    color: var(--amber);
+}
+
+/* ---------- Precio ---------- */
+
+.pagina-ia-pymes .iap-price {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px;
+    margin-top: clamp(24px, 3.4vw, 40px);
+    align-items: start;
+}
+
+.pagina-ia-pymes .iap-price__main {
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.pagina-ia-pymes .iap-price__line {
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.pagina-ia-pymes .iap-price__compare {
+    margin-top: 16px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-price__gloss {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-price__main .iap-btn {
+    margin-top: 22px;
+}
+
+.pagina-ia-pymes .iap-price__side {
+    display: grid;
+    gap: 20px;
+    padding: clamp(20px, 2.8vw, 32px);
+    color: var(--paper);
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+}
+
+.pagina-ia-pymes .iap-price__side h3 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.05;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--amber);
+}
+
+.pagina-ia-pymes .iap-price__side p {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--paper);
+}
+
+.pagina-ia-pymes .iap-proof {
+    padding-top: 20px;
+    border-top: 2px solid var(--amber);
+}
+
+.pagina-ia-pymes .iap-proof a[href],
+.pagina-ia-pymes .iap-proof p a {
+    color: var(--amber);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.pagina-ia-pymes .iap-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--amber);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================================================
+   CIERRE · FORMULARIO + ASIDE
+   ========================================================= */
+
+.pagina-ia-pymes .iap-contact {
+    padding-bottom: clamp(72px, 10vh, 120px);
+}
+
+.pagina-ia-pymes .iap-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 40px;
+    align-items: stretch;
+}
+
+.pagina-ia-pymes .iap-contact__form {
+    padding: clamp(24px, 3.4vw, 48px);
+    min-width: 0;
+}
+
+.pagina-ia-pymes .iap-contact__title {
+    max-width: 16ch;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(34px, 3.8vw, 52px);
+    line-height: 1.02;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pagina-ia-pymes .iap-contact__sub {
+    max-width: 54ch;
+    margin-top: 12px;
+    font-size: 17px;
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 26px 0 18px;
+}
+
+.pagina-ia-pymes .iap-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pagina-ia-pymes .iap-field > span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pagina-ia-pymes .iap-field input,
+.pagina-ia-pymes .iap-field select,
+.pagina-ia-pymes .iap-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+}
+
+.pagina-ia-pymes .iap-field select {
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+        linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) 50%,
+        calc(100% - 14px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+}
+
+.pagina-ia-pymes .iap-field textarea {
+    resize: vertical;
+    min-height: 112px;
+}
+
+.pagina-ia-pymes .iap-field input::placeholder,
+.pagina-ia-pymes .iap-field textarea::placeholder {
+    color: #6b6a64;
+}
+
+.pagina-ia-pymes .iap-field input:focus,
+.pagina-ia-pymes .iap-field select:focus,
+.pagina-ia-pymes .iap-field textarea:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    background: var(--paper-alt);
+}
+
+.pagina-ia-pymes .iap-field input:user-invalid {
+    border-color: var(--amber);
+}
+
+.pagina-ia-pymes .iap-hp {
+    position: absolute !important;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.pagina-ia-pymes .iap-full {
+    grid-column: 1 / -1;
+}
+
+.pagina-ia-pymes .iap-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.pagina-ia-pymes .iap-check a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.pagina-ia-pymes .iap-check a:hover {
+    color: var(--amber-p);
+}
+
+.pagina-ia-pymes .iap-check input {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    accent-color: var(--amber);
+}
+
+.pagina-ia-pymes .iap-form-foot {
+    padding-top: 4px;
+}
+
+.pagina-ia-pymes .iap-form-error {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a3271b;
+}
+
+.pagina-ia-pymes .iap-form-error a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: var(--ink);
+}
+
+.pagina-ia-pymes .iap-form-success {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin: 30px 0 18px;
+    padding: 24px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+}
+
+.pagina-ia-pymes .iap-form-success strong {
+    font: 400 28px/1 var(--f-display);
+    text-transform: uppercase;
+}
+
+.pagina-ia-pymes .iap-form-success p {
+    font-size: 16px;
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-micro {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-form-fallback {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--graphite);
+}
+
+.pagina-ia-pymes .iap-form-fallback a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: var(--ink);
+}
+
+.pagina-ia-pymes .iap-contact__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(24px, 3.4vw, 48px);
+    color: var(--paper);
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    min-width: 0;
+}
+
+.pagina-ia-pymes .iap-contact__aside h2 {
+    max-width: 11ch;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(34px, 3.8vw, 52px);
+    line-height: 1.04;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pagina-ia-pymes .iap-contact__aside > p:not(.iap-contact__micro) {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--paper);
+}
+
+.pagina-ia-pymes .iap-aside__links {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+
+.pagina-ia-pymes .iap-aside__links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px;
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid rgba(240, 234, 214, 0.45);
+    border-radius: var(--radius-sm);
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        border-color 160ms ease;
+}
+
+.pagina-ia-pymes .iap-aside__links a span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagina-ia-pymes .iap-aside__links a small {
+    font: 500 12px var(--f-mono);
+    color: var(--paper);
+}
+
+.pagina-ia-pymes .iap-aside__links a:hover {
+    border-color: var(--paper);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--paper);
+}
+
+.pagina-ia-pymes .iap-aside__links a.is-wa {
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--paper);
+}
+
+.pagina-ia-pymes .iap-contact__micro {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(240, 234, 214, 0.85);
+}
+
+.pagina-ia-pymes .lnd-footer__cta-main {
+    font-size: clamp(36px, 6.4vw, 116px);
+}
+
+/* =========================================================
+   KEYFRAMES
+   ========================================================= */
+
+@keyframes iap-msg-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes iap-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1023px) {
+    .pagina-ia-pymes .iap-hero__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagina-ia-pymes .iap-hero__title {
+        max-width: 24ch;
+    }
+
+    .pagina-ia-pymes .iap-price {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1099px) {
+    .pagina-ia-pymes .iap-contact__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .pagina-ia-pymes .iap-scope {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .pagina-ia-pymes {
+        --header-h: 64px;
+    }
+
+    .pagina-ia-pymes .offset {
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .pagina-ia-pymes .iap-hero__title {
+        font-size: clamp(30px, 8.4vw, 42px);
+    }
+
+    .pagina-ia-pymes .iap-hero__actions .iap-btn,
+    .pagina-ia-pymes .iap-price__main .iap-btn,
+    .pagina-ia-pymes .iap-form-foot .iap-btn {
+        width: 100%;
+        padding-inline: 16px;
+    }
+
+    .pagina-ia-pymes .iap-conv {
+        box-shadow: 4px 4px 0 var(--amber);
+    }
+
+    .pagina-ia-pymes .iap-msg {
+        max-width: 100%;
+    }
+
+    .pagina-ia-pymes .iap-switch__btn {
+        flex: 1 1 0;
+        padding-inline: 12px;
+    }
+
+    .pagina-ia-pymes .iap-step {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .pagina-ia-pymes .iap-step__num {
+        font-size: 26px;
+    }
+
+    .pagina-ia-pymes .iap-form {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-ia-pymes .iap-contact__title {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    .pagina-ia-pymes .lnd-footer__cta-main {
+        font-size: clamp(28px, 8.4vw, 46px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-ia-pymes .iap-msg,
+    .pagina-ia-pymes .iap-can__panel {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .pagina-ia-pymes .iap-btn,
+    .pagina-ia-pymes .iap-switch__btn,
+    .pagina-ia-pymes .iap-aside__links a {
+        transition: none;
+    }
+}

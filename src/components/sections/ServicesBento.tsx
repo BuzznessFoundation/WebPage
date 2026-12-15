@@ -1,21 +1,17 @@
 import { Link } from 'react-router-dom'
 import { Container } from '@/components/layout/Container'
 import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import {
     auditServices,
-    faqs,
     implementationServices,
     primaryServices,
-    processSteps,
-    serviceContactHref,
     specialistServices,
     whatsappHref,
 } from '@/data/serviceCatalog'
-import type { AuditService, CatalogService } from '@/data/serviceCatalog'
+import type { CatalogService, AuditService } from '@/data/serviceCatalog'
 import { cn } from '@/lib/utils'
-import { trackViewService, trackWhatsApp } from '@/lib/analytics'
+import { trackWhatsApp } from '@/lib/analytics'
 
 function Arrow({ className }: { className?: string }) {
     return (
@@ -25,471 +21,349 @@ function Arrow({ className }: { className?: string }) {
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
-            className={cn('h-4 w-4', className)}
+            className={cn('h-4 w-4 shrink-0', className)}
         >
             <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
     )
 }
 
-interface ServiceCardProps {
-    service: CatalogService
-    index: number
-    dark?: boolean
-    className?: string
+interface LineCard {
+    name: string
+    price: string
+    summary: string
+    href: string
+    tag: string
 }
 
-function ServiceCard({ service, index, dark = false, className }: ServiceCardProps) {
-    const isSpecialist = service.tier === 'specialist'
-    const actionLabel = isSpecialist ? 'SABER MÁS' : 'COTIZAR'
+const PRIMARY_LINES: LineCard[] = [
+    {
+        name: 'Página web',
+        price: 'desde $200.000',
+        summary: 'Landing o sitio corto con medición, WhatsApp y el código en tus manos.',
+        href: '/pagina-web',
+        tag: 'WEB',
+    },
+    {
+        name: 'Automatización',
+        price: 'desde $200.000 a $400.000',
+        summary: 'Flujos entre tienda, boleta, bodega y WhatsApp, con alcance por escrito.',
+        href: '/automatizacion',
+        tag: 'PROCESOS',
+    },
+    {
+        name: 'Continuidad',
+        price: 'desde $250.000 + $80.000/mes',
+        summary: 'Backups probados, monitoreo, accesos documentados y soporte de infraestructura.',
+        href: '/infraestructura',
+        tag: 'INFRAESTRUCTURA',
+    },
+]
 
+const SECONDARY_LINES: LineCard[] = [
+    {
+        name: 'CRM Chatwoot',
+        price: 'desde $250.000',
+        summary: 'WhatsApp, chat web e Instagram en una bandeja, instalado en tu servidor.',
+        href: '/crm-chatwoot',
+        tag: 'CRM',
+    },
+    {
+        name: 'IA acotada',
+        price: 'desde $350.000',
+        summary: 'Diagnóstico y un caso de uso concreto con tus datos, medido y documentado.',
+        href: '/ia-para-pymes',
+        tag: 'IA',
+    },
+]
+
+function PrimaryLineCard({ line, dark }: { line: LineCard; dark?: boolean }) {
     return (
-        <div className={cn('relative h-full', className)}>
+        <div className="relative h-full min-w-0">
             <span
                 aria-hidden="true"
                 className="absolute top-bz-shadow left-bz-shadow h-full w-full rounded-bz bg-bz-negro"
             />
             <Link
-                to={serviceContactHref(service.slug)}
-                onClick={() =>
-                    trackViewService(service.slug, service.title, service.tier, { once: true })
-                }
-                aria-label={`${service.title}: ${service.hook}`}
+                to={line.href}
                 className={cn(
-                    'bz-service-card group relative z-[1] flex h-full flex-col justify-between rounded-bz border-bz p-bz-md transition-transform',
-                    'hover:-translate-y-[2px] hover:scale-[1.02]',
-                    'motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100',
+                    'group relative z-[1] flex h-full flex-col justify-between rounded-bz border-bz p-bz-md transition-transform',
+                    'hover:-translate-y-[2px] hover:scale-[1.01] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100',
                     dark
-                        ? 'border-bz-beige/20 bg-bz-negro text-bz-beige'
+                        ? 'border-bz-beige bg-bz-negro text-bz-beige'
                         : 'border-bz-negro bg-bz-crema text-bz-negro',
                 )}
             >
-                <span
-                    className={cn(
-                        'flex items-center justify-between gap-bz-xs border-b pb-bz-xs font-mono text-bz-meta uppercase',
-                        dark ? 'border-bz-beige/20' : 'border-bz-negro/20',
-                    )}
-                >
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <span>{service.tag}</span>
-                </span>
-
-                <div className="mt-bz-sm flex flex-1 flex-col">
-                    <h3
+                <div>
+                    <div
                         className={cn(
-                            'font-display uppercase leading-tight',
-                            service.tier === 'primary' ? 'text-bz-lg' : 'text-bz-md',
+                            'flex items-center justify-between gap-bz-xs border-b pb-bz-xs font-mono text-bz-meta uppercase',
+                            dark ? 'border-bz-beige/30' : 'border-bz-negro/20',
                         )}
                     >
-                        {service.title}
-                    </h3>
+                        <span>{line.tag}</span>
+                        <span>LÍNEA</span>
+                    </div>
+                    <h2 className="mt-bz-sm font-display text-bz-lg uppercase leading-tight">
+                        {line.name}
+                    </h2>
                     <p
                         className={cn(
-                            'mt-bz-xs max-w-[480px] font-body text-bz-sm',
-                            dark ? 'text-bz-beige/70' : 'text-bz-grafito',
+                            'mt-bz-xs max-w-[420px] font-body text-bz-sm',
+                            dark ? 'text-bz-beige' : 'text-bz-grafito',
                         )}
                     >
-                        {service.hook}
+                        {line.summary}
                     </p>
-                    <ul className="mt-bz-sm space-y-1">
-                        {service.includes.map((item) => (
-                            <li
-                                key={item}
-                                className={cn(
-                                    'font-body text-bz-xs',
-                                    dark ? 'text-bz-beige/70' : 'text-bz-grafito',
-                                )}
-                            >
-                                <span aria-hidden="true" className="mr-bz-xs text-bz-ambar">
-                                    ▸
-                                </span>
-                                {item}
-                            </li>
-                        ))}
-                    </ul>
-                    {!isSpecialist && service.price && (
-                        <span className="mt-auto pt-bz-sm font-mono text-bz-xs">
-                            {service.price}
-                        </span>
-                    )}
                 </div>
-
                 <div
                     className={cn(
-                        'mt-bz-sm flex items-center justify-between gap-bz-xs border-t pt-bz-xs font-mono text-bz-meta uppercase',
-                        dark ? 'border-bz-beige/20' : 'border-bz-negro/20',
+                        'mt-bz-md flex flex-wrap items-center justify-between gap-bz-xs border-t pt-bz-xs',
+                        dark ? 'border-bz-beige/30' : 'border-bz-negro/20',
                     )}
                 >
-                    <span>{actionLabel}</span>
-                    <Arrow className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+                    <span className="font-mono text-bz-xs">{line.price}</span>
+                    <span className="flex items-center gap-bz-xs font-mono text-bz-meta uppercase">
+                        Ver línea
+                        <Arrow className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+                    </span>
                 </div>
             </Link>
         </div>
     )
 }
 
-interface BentoRowProps {
-    number: string
-    label: string
-    services: CatalogService[]
-    indexOffset: number
-    cardClassName: string
-    darkIndices?: number[]
-}
-
-function BentoRow({
-    number,
-    label,
-    services,
-    indexOffset,
-    cardClassName,
-    darkIndices = [],
-}: BentoRowProps) {
+function SecondaryLineCard({ line }: { line: LineCard }) {
     return (
-        <div className="grid grid-cols-1 gap-bz-sm md:grid-cols-[80px_minmax(0,1fr)]">
-            <div className="md:border-t md:border-bz-negro/20 md:pt-bz-sm">
-                <span className="font-mono text-bz-meta">{number}</span>
-                <p className="mt-bz-xs font-mono text-bz-meta tracking-[3px] md:[writing-mode:vertical-rl]">
-                    {label}
-                </p>
-            </div>
-            <div className="grid grid-cols-1 gap-bz-cards-gap sm:grid-cols-2 lg:grid-cols-12">
-                {services.map((service, index) => (
-                    <ServiceCard
-                        key={service.slug}
-                        service={service}
-                        index={indexOffset + index}
-                        dark={darkIndices.includes(index)}
-                        className={cardClassName}
-                    />
-                ))}
-            </div>
-        </div>
-    )
-}
-
-const AUDIT_TAGS: Record<string, string> = {
-    'auditoria-de-proteccion-de-datos': 'PROTECCIÓN DE DATOS',
-    'auditoria-de-ciberseguridad': 'CIBERSEGURIDAD',
-    'diagnostico-tecnico-web': 'DIAGNÓSTICO WEB',
-}
-
-const AUDIT_COLUMNS = ['lg:col-span-6', 'lg:col-span-6', 'lg:col-span-12']
-
-interface AuditCardProps {
-    audit: AuditService
-    index: number
-    className?: string
-}
-
-function AuditCard({ audit, index, className }: AuditCardProps) {
-    const tag = AUDIT_TAGS[audit.slug] ?? audit.slug.toUpperCase()
-
-    return (
-        <div className={cn('relative h-full', className)}>
+        <div className="relative h-full min-w-0">
             <span
                 aria-hidden="true"
                 className="absolute top-bz-shadow left-bz-shadow h-full w-full rounded-bz bg-bz-negro"
             />
-            <div className="relative z-[1] flex h-full flex-col rounded-bz border-bz border-bz-negro bg-bz-crema p-bz-md">
-                <div className="flex items-center justify-between gap-bz-xs border-b border-bz-negro/20 pb-bz-xs font-mono text-bz-meta uppercase">
-                    <span>AUDITORÍA · {String(index + 1).padStart(2, '0')}</span>
-                    <span>{tag}</span>
+            <Link
+                to={line.href}
+                className="group relative z-[1] flex h-full flex-col justify-between rounded-bz border-bz border-bz-negro bg-bz-beige p-bz-md transition-transform hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+                <div>
+                    <div className="flex items-center justify-between gap-bz-xs border-b border-bz-negro/20 pb-bz-xs font-mono text-bz-meta uppercase">
+                        <span>{line.tag}</span>
+                        <span>{line.price}</span>
+                    </div>
+                    <h3 className="mt-bz-sm font-display text-bz-md uppercase leading-tight">
+                        {line.name}
+                    </h3>
+                    <p className="mt-bz-xs font-body text-bz-sm text-bz-grafito">{line.summary}</p>
                 </div>
-
-                <h3 className="mt-bz-sm font-display text-bz-md uppercase leading-tight">
-                    {audit.title}
-                </h3>
-                <p className="mt-bz-xs font-body text-bz-sm text-bz-grafito">{audit.hook}</p>
-
-                <ul className="mt-bz-sm grid gap-x-bz-md gap-y-[6px] sm:grid-cols-2">
-                    {audit.includes.map((item) => (
-                        <li key={item} className="font-body text-bz-xs text-bz-grafito">
-                            <span aria-hidden="true" className="mr-bz-xs text-bz-ambar">
-                                ▸
-                            </span>
-                            {item}
-                        </li>
-                    ))}
-                </ul>
-
-                <div className="mt-bz-sm border-t border-bz-negro/20 pt-bz-sm">
-                    <p className="font-body text-bz-xs text-bz-grafito">{audit.detail}</p>
-                </div>
-
-                <div className="mt-bz-sm rounded-bz border border-bz-negro/20 bg-bz-beige p-bz-sm">
-                    <p className="font-mono text-bz-meta uppercase tracking-[2px] text-bz-negro">
-                        LIMITACIÓN HONESTA
-                    </p>
-                    <p className="mt-bz-xs font-body text-bz-xs text-bz-grafito">
-                        {audit.limitation}
-                    </p>
-                </div>
-
-                <Link
-                    to={serviceContactHref(audit.slug)}
-                    onClick={() =>
-                        trackViewService(audit.slug, audit.title, 'audit', { once: true })
-                    }
-                    className="mt-auto border-t border-bz-negro/20 pt-bz-sm font-body text-bz-label font-bold uppercase tracking-[2px] text-bz-negro transition-colors hover:text-bz-ambar"
-                >
-                    SABER MÁS →
-                </Link>
-            </div>
+                <span className="mt-bz-sm flex items-center gap-bz-xs border-t border-bz-negro/20 pt-bz-xs font-mono text-bz-meta uppercase">
+                    Ver línea
+                    <Arrow className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+                </span>
+            </Link>
         </div>
     )
 }
 
-function AuditsSection() {
-    return (
-        <section aria-labelledby="auditorias-title">
-            <SectionLabel>Auditorías</SectionLabel>
-
-            <div className="grid grid-cols-1 items-end gap-bz-sm lg:grid-cols-12">
-                <div className="lg:col-span-8">
-                    <h2
-                        id="auditorias-title"
-                        className="max-w-[820px] font-display text-bz-xl uppercase leading-[1.02] tracking-[-1px]"
-                    >
-                        Auditorías con alcance cerrado y entregable con tu nombre.
-                    </h2>
-                </div>
-                <p className="max-w-[480px] font-body text-bz-sm text-bz-grafito lg:col-span-4">
-                    La puerta de entrada más directa para saber dónde estás parado. Informe en PDF,
-                    plan priorizado y una sesión para revisarlo. No vendemos miedo: vendemos
-                    control.
-                </p>
-            </div>
-
-            <div className="mt-bz-md grid grid-cols-1 gap-bz-cards-gap lg:grid-cols-12">
-                {auditServices.map((audit, index) => (
-                    <AuditCard
-                        key={audit.slug}
-                        audit={audit}
-                        index={index}
-                        className={AUDIT_COLUMNS[index]}
-                    />
-                ))}
-            </div>
-
-            <p className="mt-bz-sm max-w-[720px] font-body text-bz-xs text-bz-grafito">
-                Los plazos se confirman en la propuesta. Esto no es asesoría legal ni reemplaza al
-                abogado.
-            </p>
-        </section>
-    )
+interface SkuGroup {
+    label: string
+    items: Array<Pick<CatalogService | AuditService, 'slug' | 'title'>>
 }
 
-function ProcessSection() {
-    return (
-        <section
-            className="border-y border-bz-negro/15 bg-bz-crema py-bz-2xl"
-            aria-labelledby="proceso-title"
-        >
-            <Container size="wide">
-                <SectionLabel>Proceso</SectionLabel>
+const SKU_GROUPS: SkuGroup[] = [
+    { label: 'Web, apps y captación', items: primaryServices },
+    { label: 'Implementación y sistemas', items: implementationServices },
+    { label: 'Infraestructura y software propio', items: specialistServices },
+    { label: 'Cumplimiento y diagnóstico', items: auditServices },
+]
 
-                <div className="grid grid-cols-1 items-end gap-bz-sm lg:grid-cols-12">
-                    <div className="lg:col-span-7">
-                        <h2
-                            id="proceso-title"
-                            className="max-w-[640px] font-display text-bz-xl uppercase leading-[1.02] tracking-[-1px]"
-                        >
-                            Diagnóstico, propuesta y ejecución.
-                        </h2>
-                    </div>
-                    <p className="max-w-[420px] font-body text-bz-sm text-bz-grafito lg:col-span-5">
-                        Sin sorpresas: primero entendemos, después cotizamos, después construimos.
-                    </p>
-                </div>
+const HUB_STEPS = [
+    {
+        title: 'Diagnóstico',
+        description: 'Una conversación corta para entender la operación y el problema real.',
+    },
+    {
+        title: 'Alcance por escrito',
+        description: 'Qué entra, qué no, precio cerrado y plazo antes de empezar.',
+    },
+    {
+        title: 'Entrega y handover',
+        description:
+            'Lo construido queda operativo, documentado y con el código y los datos tuyos.',
+    },
+]
 
-                <div className="mt-bz-lg grid grid-cols-1 gap-bz-cards-gap md:grid-cols-3">
-                    {processSteps.map((step, index) => (
-                        <Card key={step.title} variant="crema" className="flex flex-col">
-                            <span className="font-mono text-bz-md text-bz-ambar">
-                                {String(index + 1).padStart(2, '0')}
-                            </span>
-                            <h3 className="mt-bz-sm font-body text-bz-md font-bold">
-                                {step.title}
-                            </h3>
-                            <p className="mt-bz-xs font-body text-bz-sm text-bz-grafito">
-                                {step.description}
-                            </p>
-                        </Card>
-                    ))}
-                </div>
-            </Container>
-        </section>
-    )
-}
-
-function FaqSection() {
-    return (
-        <section className="py-bz-2xl" aria-labelledby="faq-title">
-            <Container size="narrow">
-                <SectionLabel>Preguntas frecuentes</SectionLabel>
-
-                <h2
-                    id="faq-title"
-                    className="font-display text-bz-xl uppercase leading-[1.02] tracking-[-1px]"
-                >
-                    Lo que suelen preguntar antes de escribir.
-                </h2>
-
-                <div className="mt-bz-md">
-                    {faqs.map((faq) => (
-                        <details
-                            key={faq.question}
-                            className="group border-b border-bz-negro/20 py-bz-sm"
-                        >
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-bz-sm font-body text-bz-md font-bold text-bz-negro [&::-webkit-details-marker]:hidden">
-                                {faq.question}
-                                <span
-                                    className="font-mono text-bz-lg text-bz-ambar transition-transform group-open:rotate-45"
-                                    aria-hidden="true"
-                                >
-                                    +
-                                </span>
-                            </summary>
-                            <p className="mt-bz-xs max-w-[720px] font-body text-bz-sm leading-[1.6] text-bz-grafito">
-                                {faq.answer}
-                            </p>
-                        </details>
-                    ))}
-                </div>
-            </Container>
-        </section>
-    )
-}
-
-function FinalCta() {
-    return (
-        <section className="border-t border-bz-negro/15 bg-bz-crema py-bz-2xl">
-            <Container size="narrow">
-                <div className="text-center">
-                    <h2 className="font-display text-bz-xl uppercase leading-[1.02] tracking-[-1px]">
-                        Contame tu problema en 3 líneas.
-                    </h2>
-                    <p className="mx-auto mt-bz-sm max-w-[520px] font-body text-bz-sm text-bz-grafito">
-                        Respondemos en menos de 24 h. Sin compromiso y sin propuesta genérica.
-                    </p>
-                    <div className="mt-bz-md flex flex-wrap justify-center gap-bz-sm">
-                        <Button
-                            href={whatsappHref(
-                                'Hola, vengo de buzzness.cl. Mi negocio es ___ y mi problema es ___.',
-                            )}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackWhatsApp('servicios-cierre')}
-                        >
-                            Hablar por WhatsApp
-                        </Button>
-                        <Button variant="ghost" href="/contacto">
-                            Ir al formulario
-                        </Button>
-                    </div>
-                </div>
-            </Container>
-        </section>
-    )
-}
-
-/**
- * Núcleo de /servicios: hero + bento de 16 servicios + auditorías,
- * proceso, FAQ y CTA final.
- */
 export function ServicesBento() {
+    const whatsapp = whatsappHref(
+        'Hola, vengo de /servicios. Quiero cotizar una implementación puntual.',
+    )
+
     return (
         <>
             <section className="pb-bz-md pt-bz-2xl" aria-labelledby="servicios-title">
                 <Container size="wide">
-                    <SectionLabel>Servicios — Santiago, Chile</SectionLabel>
+                    <SectionLabel>Servicios — Chile</SectionLabel>
 
-                    <div className="grid grid-cols-1 items-end gap-bz-sm lg:grid-cols-12">
-                        <div className="lg:col-span-8">
-                            <h1
-                                id="servicios-title"
-                                className="max-w-[920px] font-display text-[40px] uppercase leading-[1.15] tracking-[-1px] sm:text-bz-xl md:text-[56px]"
-                            >
-                                Software, publicidad e infraestructura para negocios que ya venden y
-                                quieren{' '}
-                                <span className="inline text-bz-negro underline decoration-bz-ambar decoration-[0.12em] underline-offset-[0.12em]">
-                                    dejar de improvisar.
-                                </span>
-                            </h1>
-                            <p className="mt-bz-sm max-w-2xl font-body text-bz-sm text-bz-grafito">
-                                Oficina chilena de desarrollo de software y publicidad digital.
-                                Trabajamos con pymes que ya facturan y quieren que su web, sus
-                                anuncios y sus sistemas dejen de ser un gasto que no se mide.
-                            </p>
-                            <div className="mt-bz-md flex flex-wrap gap-bz-sm">
-                                <Button
-                                    href={whatsappHref(
-                                        'Hola, vengo de buzzness.cl. Quiero conversar sobre mi negocio.',
-                                    )}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => trackWhatsApp('servicios-hero')}
-                                >
-                                    Hablar por WhatsApp
-                                </Button>
-                                <Button variant="ghost" href="#servicios">
-                                    Ver servicios
-                                </Button>
+                    <h1
+                        id="servicios-title"
+                        className="max-w-[900px] font-display text-[36px] uppercase leading-[1.1] tracking-[-1px] sm:text-bz-xl md:text-[52px]"
+                    >
+                        Automatización, web y continuidad para pymes en Chile
+                    </h1>
+
+                    <p className="mt-bz-sm max-w-[720px] font-body text-bz-sm text-bz-grafito">
+                        Buzzness construye y opera página web, automatización, CRM, IA acotada e
+                        infraestructura para pymes chilenas. Trabajamos con precio cerrado, alcance
+                        por escrito y el código y los datos siempre del cliente.
+                    </p>
+
+                    <div className="mt-bz-md grid gap-bz-section-gap">
+                        <div>
+                            <h2 className="sr-only">Líneas operadas</h2>
+                            <div className="grid grid-cols-1 gap-bz-cards-gap md:grid-cols-2 lg:grid-cols-3">
+                                {PRIMARY_LINES.map((line, index) => (
+                                    <PrimaryLineCard
+                                        key={line.href}
+                                        line={line}
+                                        dark={index === 0}
+                                    />
+                                ))}
                             </div>
                         </div>
 
-                        <aside className="border-t border-bz-negro/20 pt-bz-sm lg:col-span-4">
-                            <p className="font-mono text-bz-meta uppercase">
-                                16 SERVICIOS · 3 AUDITORÍAS
-                            </p>
-                            <p className="mt-bz-sm font-body text-bz-sm text-bz-grafito">
-                                Diseñamos, construimos y operamos tecnología que hace avanzar un
-                                negocio. Sin cajas negras.
-                            </p>
-                        </aside>
-                    </div>
-
-                    <p className="mt-bz-md max-w-[720px] font-body text-bz-xs text-bz-grafito">
-                        Precios de entrada, netos y en pesos chilenos, con IVA aparte. El
-                        presupuesto final depende del alcance y se entrega por escrito antes de
-                        empezar.
-                    </p>
-
-                    <div id="servicios" className="mt-bz-md grid gap-bz-section-gap">
-                        <h2 className="sr-only">Servicios</h2>
-
-                        <BentoRow
-                            number="01"
-                            label="MÁS SOLICITADOS"
-                            services={primaryServices}
-                            indexOffset={0}
-                            cardClassName="min-h-[320px] lg:col-span-6 lg:min-h-[360px]"
-                            darkIndices={[0, 3]}
-                        />
-                        <BentoRow
-                            number="02"
-                            label="IMPLEMENTACIÓN"
-                            services={implementationServices}
-                            indexOffset={primaryServices.length}
-                            cardClassName="min-h-[260px] lg:col-span-4"
-                        />
-                        <BentoRow
-                            number="03"
-                            label="ESPECIALIZADOS"
-                            services={specialistServices}
-                            indexOffset={primaryServices.length + implementationServices.length}
-                            cardClassName="min-h-[220px] lg:col-span-3"
-                        />
-
-                        <AuditsSection />
+                        <div>
+                            <h2 className="sr-only">Líneas complementarias</h2>
+                            <div className="grid grid-cols-1 gap-bz-cards-gap md:grid-cols-2">
+                                {SECONDARY_LINES.map((line) => (
+                                    <SecondaryLineCard key={line.href} line={line} />
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </Container>
             </section>
 
-            <ProcessSection />
-            <FaqSection />
-            <FinalCta />
+            <section
+                className="border-y border-bz-negro/15 bg-bz-crema py-bz-2xl"
+                aria-labelledby="otras-title"
+            >
+                <Container size="wide">
+                    <SectionLabel>Catálogo</SectionLabel>
+                    <div className="grid grid-cols-1 items-end gap-bz-sm lg:grid-cols-12">
+                        <div className="lg:col-span-8">
+                            <h2
+                                id="otras-title"
+                                className="max-w-[760px] font-display text-bz-xl uppercase leading-[1.02] tracking-[-1px]"
+                            >
+                                Otras implementaciones, a cotizar.
+                            </h2>
+                        </div>
+                        <p className="max-w-[420px] font-body text-bz-sm text-bz-grafito lg:col-span-4">
+                            Implementaciones puntuales sin precio de lista. El alcance y el valor se
+                            cierran por escrito después del diagnóstico.
+                        </p>
+                    </div>
+
+                    <div className="mt-bz-md grid grid-cols-1 gap-bz-md md:grid-cols-2">
+                        {SKU_GROUPS.map((group) => (
+                            <div
+                                key={group.label}
+                                className="min-w-0 rounded-bz border-bz border-bz-negro/20 bg-bz-beige p-bz-md"
+                            >
+                                <h3 className="font-mono text-bz-meta uppercase tracking-[2px] text-bz-negro">
+                                    {group.label}
+                                </h3>
+                                <ul className="mt-bz-sm space-y-[6px]">
+                                    {group.items.map((item) => (
+                                        <li
+                                            key={item.slug}
+                                            className="font-body text-bz-sm text-bz-grafito"
+                                        >
+                                            <span
+                                                aria-hidden="true"
+                                                className="mr-bz-xs text-bz-negro"
+                                            >
+                                                ▸
+                                            </span>
+                                            {item.title}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="mt-bz-md">
+                        <Button
+                            href={whatsapp}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => trackWhatsApp('servicios-catalogo')}
+                        >
+                            Cotizar por WhatsApp
+                        </Button>
+                    </div>
+                </Container>
+            </section>
+
+            <section className="py-bz-2xl" aria-labelledby="proceso-title">
+                <Container size="wide">
+                    <SectionLabel>Cómo trabajamos</SectionLabel>
+                    <h2
+                        id="proceso-title"
+                        className="max-w-[760px] font-display text-bz-xl uppercase leading-[1.02] tracking-[-1px]"
+                    >
+                        Diagnóstico, alcance por escrito y handover.
+                    </h2>
+
+                    <div className="mt-bz-lg grid grid-cols-1 gap-bz-cards-gap md:grid-cols-3">
+                        {HUB_STEPS.map((step, index) => (
+                            <div key={step.title} className="relative h-full min-w-0">
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute top-bz-shadow left-bz-shadow h-full w-full rounded-bz bg-bz-negro"
+                                />
+                                <div className="relative z-[1] h-full rounded-bz border-bz border-bz-negro bg-bz-crema p-bz-md">
+                                    <span className="font-mono text-bz-md text-bz-negro">
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                    <h3 className="mt-bz-sm font-body text-bz-md font-bold text-bz-negro">
+                                        {step.title}
+                                    </h3>
+                                    <p className="mt-bz-xs font-body text-bz-sm text-bz-grafito">
+                                        {step.description}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </Container>
+            </section>
+
+            <section className="border-t border-bz-negro/15 bg-bz-crema py-bz-2xl">
+                <Container size="narrow">
+                    <div className="text-center">
+                        <h2 className="font-display text-bz-xl uppercase leading-[1.02] tracking-[-1px]">
+                            Contame qué necesitás.
+                        </h2>
+                        <p className="mx-auto mt-bz-sm max-w-[520px] font-body text-bz-sm text-bz-grafito">
+                            Respondo directo con un diagnóstico concreto y una propuesta de alcance
+                            por escrito.
+                        </p>
+                        <div className="mt-bz-md flex flex-wrap justify-center gap-bz-sm">
+                            <Button
+                                href={whatsapp}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => trackWhatsApp('servicios-cierre')}
+                            >
+                                Contame qué necesitás
+                            </Button>
+                            <Button variant="ghost" href="/contacto">
+                                Ir a contacto
+                            </Button>
+                        </div>
+                    </div>
+                </Container>
+            </section>
         </>
     )
 }

@@ -12,6 +12,9 @@ import PrivacyPage from '@/pages/Privacy'
 import TermsPage from '@/pages/Terms'
 import PaginaWebPage from '@/pages/PaginaWeb'
 import AutomatizacionPage from '@/pages/Automatizacion'
+import CrmChatwootPage from '@/pages/CrmChatwoot'
+import IaPymesPage from '@/pages/IaPymes'
+import InfraestructuraPage from '@/pages/Infraestructura'
 
 export const router = createBrowserRouter([
     // La landing trae su propio header/footer y su propio sistema visual:
@@ -23,6 +26,18 @@ export const router = createBrowserRouter([
     {
         path: '/automatizacion',
         element: <AutomatizacionPage />,
+    },
+    {
+        path: '/crm-chatwoot',
+        element: <CrmChatwootPage />,
+    },
+    {
+        path: '/ia-para-pymes',
+        element: <IaPymesPage />,
+    },
+    {
+        path: '/infraestructura',
+        element: <InfraestructuraPage />,
     },
     {
         path: '/',

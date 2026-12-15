@@ -78,12 +78,12 @@ function outPathFor(path: string): string {
 }
 
 const services = [
+    'Página web para pymes',
     'Automatización de procesos',
-    'CRM y gestión de clientes',
-    'Desarrollo web que convierte',
+    'CRM Chatwoot',
+    'IA acotada para pymes',
+    'Infraestructura y continuidad',
     'Sistemas propios sin suscripciones',
-    'Meta & Google Ads con datos reales',
-    'Infraestructura y datos',
 ]
 
 const structuredData = {
@@ -219,6 +219,228 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
             },
         ],
     },
+    '/servicios': {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'ItemList',
+                '@id': `${BASE_URL}/servicios#lines`,
+                name: 'Líneas de servicio de Buzzness',
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        item: {
+                            '@type': 'Service',
+                            name: 'Página web',
+                            url: `${BASE_URL}/pagina-web`,
+                        },
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        item: {
+                            '@type': 'Service',
+                            name: 'Automatización',
+                            url: `${BASE_URL}/automatizacion`,
+                        },
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 3,
+                        item: {
+                            '@type': 'Service',
+                            name: 'Continuidad',
+                            url: `${BASE_URL}/infraestructura`,
+                        },
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 4,
+                        item: {
+                            '@type': 'Service',
+                            name: 'CRM Chatwoot',
+                            url: `${BASE_URL}/crm-chatwoot`,
+                        },
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 5,
+                        item: {
+                            '@type': 'Service',
+                            name: 'IA acotada',
+                            url: `${BASE_URL}/ia-para-pymes`,
+                        },
+                    },
+                ],
+            },
+            {
+                '@type': 'Service',
+                '@id': `${BASE_URL}/servicios#service`,
+                name: 'Automatización, web y continuidad para pymes en Chile',
+                serviceType: 'Página web, automatización, CRM, IA acotada y continuidad',
+                provider: { '@id': `${BASE_URL}/#organization` },
+                areaServed: { '@type': 'Country', name: 'Chile' },
+                url: `${BASE_URL}/servicios`,
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${BASE_URL}/servicios#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Inicio',
+                        item: `${BASE_URL}/`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Servicios',
+                        item: `${BASE_URL}/servicios`,
+                    },
+                ],
+            },
+        ],
+    },
+    '/crm-chatwoot': {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Service',
+                '@id': `${BASE_URL}/crm-chatwoot#service`,
+                name: 'Chatwoot en Chile para pymes',
+                serviceType: 'Implementación de CRM Chatwoot',
+                description:
+                    'Instalación de Chatwoot en tu servidor con WhatsApp, chat web e Instagram en una sola bandeja, etapas y etiquetas, hasta 5 usuarios, respaldo diario probado y capacitación.',
+                provider: { '@id': `${BASE_URL}/#organization` },
+                areaServed: { '@type': 'Country', name: 'Chile' },
+                offers: {
+                    '@type': 'Offer',
+                    price: '250000',
+                    priceCurrency: 'CLP',
+                    availability: 'https://schema.org/InStock',
+                    url: `${BASE_URL}/crm-chatwoot`,
+                },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${BASE_URL}/crm-chatwoot#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Inicio',
+                        item: `${BASE_URL}/`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Chatwoot',
+                        item: `${BASE_URL}/crm-chatwoot`,
+                    },
+                ],
+            },
+        ],
+    },
+    '/ia-para-pymes': {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Service',
+                '@id': `${BASE_URL}/ia-para-pymes#service`,
+                name: 'IA para pymes en Chile',
+                serviceType: 'Implementación de IA acotada para pymes',
+                description:
+                    'Diagnóstico (1 sesión) + implementación de 1 caso de uso acotado con tus datos, integración básica, prueba con casos reales, medición, documentación y handover.',
+                provider: { '@id': `${BASE_URL}/#organization` },
+                areaServed: { '@type': 'Country', name: 'Chile' },
+                offers: {
+                    '@type': 'Offer',
+                    price: '350000',
+                    priceCurrency: 'CLP',
+                    availability: 'https://schema.org/InStock',
+                    url: `${BASE_URL}/ia-para-pymes`,
+                },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${BASE_URL}/ia-para-pymes#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Inicio',
+                        item: `${BASE_URL}/`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'IA para pymes',
+                        item: `${BASE_URL}/ia-para-pymes`,
+                    },
+                ],
+            },
+        ],
+    },
+    '/infraestructura': {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Service',
+                '@id': `${BASE_URL}/infraestructura#service`,
+                name: 'Infraestructura y continuidad para pymes en Chile',
+                serviceType: 'Auditoría, respaldo, monitoreo y accesos documentados',
+                description:
+                    'Auditamos la infraestructura, dejamos respaldos que se puedan restaurar, monitoreo y accesos documentados. Auditoría y setup desde $250.000 CLP; continuidad desde $80.000 CLP/mes.',
+                provider: { '@id': `${BASE_URL}/#organization` },
+                areaServed: { '@type': 'Country', name: 'Chile' },
+                offers: [
+                    {
+                        '@type': 'Offer',
+                        name: 'Auditoría + setup',
+                        price: '250000',
+                        priceCurrency: 'CLP',
+                        availability: 'https://schema.org/InStock',
+                        url: `${BASE_URL}/infraestructura`,
+                    },
+                    {
+                        '@type': 'Offer',
+                        name: 'Continuidad mensual',
+                        price: '80000',
+                        priceCurrency: 'CLP',
+                        availability: 'https://schema.org/InStock',
+                        url: `${BASE_URL}/infraestructura`,
+                        priceSpecification: {
+                            '@type': 'UnitPriceSpecification',
+                            price: '80000',
+                            priceCurrency: 'CLP',
+                            unitCode: 'MON',
+                            unitText: 'mes',
+                        },
+                    },
+                ],
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${BASE_URL}/infraestructura#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Inicio',
+                        item: `${BASE_URL}/`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Infraestructura',
+                        item: `${BASE_URL}/infraestructura`,
+                    },
+                ],
+            },
+        ],
+    },
 }
 
 /**
@@ -236,6 +458,9 @@ const SITEMAP_PRIORITY: Record<string, string> = {
     '/servicios': '0.9',
     '/pagina-web': '0.9',
     '/automatizacion': '0.9',
+    '/crm-chatwoot': '0.9',
+    '/ia-para-pymes': '0.9',
+    '/infraestructura': '0.9',
     '/proyectos': '0.8',
     '/sobre-mi': '0.8',
     '/contacto': '0.8',

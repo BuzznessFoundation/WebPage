@@ -30,9 +30,9 @@ export const STATIC_SEO: SeoEntry[] = [
     },
     {
         path: '/servicios',
-        title: 'Servicios — desarrollo, publicidad, auditorías e infraestructura | Buzzness',
+        title: 'Automatización, web y continuidad para pymes en Chile | Buzzness',
         description:
-            'Desarrollo web y móvil, Meta y Google Ads, auditorías de protección de datos y ciberseguridad, e implementación de herramientas. Precios desde, en Chile.',
+            'Página web, automatización, CRM Chatwoot, IA acotada y continuidad para pymes chilenas. Precio de entrada y alcance por escrito en cada línea.',
     },
     {
         path: '/pagina-web',
@@ -45,6 +45,24 @@ export const STATIC_SEO: SeoEntry[] = [
         title: 'Automatización para pymes en Chile | desde $200.000 | Buzzness',
         description:
             'Conectamos Shopify, boleta, bodega y WhatsApp en un solo flujo. Desde $200.000, alcance por escrito. Ejemplo ilustrativo paso a paso.',
+    },
+    {
+        path: '/crm-chatwoot',
+        title: 'Chatwoot en Chile para pymes | desde $250.000 | Buzzness',
+        description:
+            'Instalamos Chatwoot en tu servidor: WhatsApp, chat web e Instagram en una bandeja, con etapas y respaldo. Desde $250.000 CLP, hasta 5 usuarios. n=1.',
+    },
+    {
+        path: '/ia-para-pymes',
+        title: 'IA para pymes en Chile: desde $350.000 | Buzzness',
+        description:
+            'Diagnóstico + un caso de IA acotado con tus datos. Desde $350.000 CLP, 1–2 semanas y alcance por escrito. Qué incluye, qué no y cómo se mide.',
+    },
+    {
+        path: '/infraestructura',
+        title: 'NAS, backups y monitoreo para pymes en Chile | Buzzness',
+        description:
+            'Auditoría, setup y monitoreo para pymes en Chile. Desde $250.000 y $80.000/mes. Backups probados, inventario y accesos documentados. n=1.',
     },
     {
         path: '/proyectos',

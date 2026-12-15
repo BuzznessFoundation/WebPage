@@ -212,7 +212,11 @@ function AnimeStats() {
 
 function readField(form: HTMLFormElement, name: string): string {
     const field = form.elements.namedItem(name)
-    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+    if (
+        field instanceof HTMLInputElement ||
+        field instanceof HTMLTextAreaElement ||
+        field instanceof HTMLSelectElement
+    ) {
         return field.value.trim()
     }
     return ''
@@ -291,7 +295,7 @@ function LeadForm() {
         }
 
         // Sin PII: solo el slug del servicio y la superficie del formulario.
-        trackFormSubmit('pagina-web')
+        trackFormSubmit(servicio)
         setSent(true)
     }
 

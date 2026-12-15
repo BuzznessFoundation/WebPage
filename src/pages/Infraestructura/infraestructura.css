@@ -1,0 +1,1036 @@
+/* =========================================================
+   Buzzness · /infraestructura
+   Landing de continuidad para pymes. Todo scopeado bajo
+   .pagina-infraestructura (sin :root/body ni clases globales).
+   ========================================================= */
+
+.pagina-infraestructura {
+    --ink: #0a0a0a;
+    --paper: #f0ead6;
+    --paper-alt: #f5f1e8;
+    --graphite: #2c2c2a;
+    --muted: #888780;
+    --amber: #d4820a;
+    --amber-h: #e08f0f;
+    --amber-p: #b36e08;
+    --f-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+    --f-body: 'Darker Grotesque', 'Arial', sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --pad: clamp(20px, 4.4vw, 64px);
+    --header-h: 72px;
+    --max: 1312px;
+
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(rgba(180, 110, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 110, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(180, 110, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 110, 0, 0.04) 1px, transparent 1px);
+    background-size:
+        40px 40px,
+        40px 40px,
+        8px 8px,
+        8px 8px;
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.pagina-infraestructura *,
+.pagina-infraestructura *::before,
+.pagina-infraestructura *::after {
+    box-sizing: border-box;
+}
+
+.pagina-infraestructura img,
+.pagina-infraestructura svg {
+    display: block;
+    max-width: 100%;
+}
+
+.pagina-infraestructura a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pagina-infraestructura h1,
+.pagina-infraestructura h2,
+.pagina-infraestructura h3,
+.pagina-infraestructura p {
+    margin: 0;
+}
+
+.pagina-infraestructura h1,
+.pagina-infraestructura h2,
+.pagina-infraestructura h3 {
+    text-wrap: balance;
+}
+
+.pagina-infraestructura main {
+    position: relative;
+    z-index: 1;
+}
+
+.pagina-infraestructura .lnd-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.pagina-infraestructura :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.pagina-infraestructura .infra-hero :where(a, button):focus-visible,
+.pagina-infraestructura .infra-n1 :where(a, button):focus-visible,
+.pagina-infraestructura .infra-contact__aside :where(a, button):focus-visible {
+    outline-color: var(--amber);
+}
+
+.pagina-infraestructura .infra-skip-link {
+    position: fixed;
+    left: 16px;
+    top: -80px;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+}
+
+.pagina-infraestructura .infra-skip-link:focus {
+    top: 16px;
+}
+
+.pagina-infraestructura .infra-wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+}
+
+.pagina-infraestructura .offset {
+    background: var(--paper-alt);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pagina-infraestructura .infra-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font: 700 12px/1.2 var(--f-body);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.pagina-infraestructura .infra-eyebrow::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 2px;
+    height: 14px;
+    background: var(--ink);
+}
+
+.pagina-infraestructura .infra-eyebrow--light {
+    color: var(--paper);
+}
+
+.pagina-infraestructura .infra-eyebrow--light::before {
+    background: var(--amber);
+}
+
+.pagina-infraestructura .infra-section {
+    position: relative;
+    padding: clamp(64px, 10vh, 112px) var(--pad);
+}
+
+.pagina-infraestructura .infra-h2 {
+    max-width: 24ch;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(32px, 4.6vw, 56px);
+    line-height: 0.98;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pagina-infraestructura .infra-lead {
+    max-width: 74ch;
+    margin-top: 20px;
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--graphite);
+}
+
+/* ---------- Botones ---------- */
+
+.pagina-infraestructura .infra-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 12px 24px;
+    font: 700 15px/1.15 var(--f-body);
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        background-color 160ms ease;
+}
+
+.pagina-infraestructura .infra-btn svg {
+    flex: 0 0 auto;
+}
+
+.pagina-infraestructura .infra-btn--primary {
+    background: var(--amber);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pagina-infraestructura .infra-btn--primary:hover {
+    background: var(--amber-h);
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+.pagina-infraestructura .infra-btn--primary:active {
+    background: var(--amber-p);
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.pagina-infraestructura .infra-btn--secondary {
+    background: var(--paper-alt);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pagina-infraestructura .infra-btn--secondary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+.pagina-infraestructura .infra-btn--secondary:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--ink);
+}
+
+.pagina-infraestructura .infra-btn:disabled {
+    cursor: wait;
+    opacity: 0.72;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.pagina-infraestructura .infra-hero {
+    position: relative;
+    padding: calc(var(--header-h) + clamp(56px, 9vh, 104px)) var(--pad) clamp(56px, 9vh, 104px);
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.pagina-infraestructura .infra-hero__inner {
+    position: relative;
+}
+
+.pagina-infraestructura .infra-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font: 700 12px/1.3 var(--f-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper);
+}
+
+.pagina-infraestructura .infra-hero__eyebrow::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 2px;
+    height: 14px;
+    background: var(--amber);
+}
+
+.pagina-infraestructura .infra-hero__title {
+    max-width: 21ch;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(36px, 5.6vw, 76px);
+    line-height: 0.94;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--paper);
+}
+
+.pagina-infraestructura .infra-hero__sub {
+    max-width: 64ch;
+    margin-top: 24px;
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--paper);
+}
+
+.pagina-infraestructura .infra-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.pagina-infraestructura .infra-hero .infra-btn--secondary {
+    color: var(--paper);
+    background: transparent;
+    border-color: var(--paper);
+    box-shadow: 6px 6px 0 rgba(240, 234, 214, 0.45);
+}
+
+.pagina-infraestructura .infra-hero .infra-btn--secondary:hover {
+    background: rgba(240, 234, 214, 0.1);
+    box-shadow: 8px 8px 0 rgba(240, 234, 214, 0.45);
+}
+
+.pagina-infraestructura .infra-hero__price {
+    margin-top: 28px;
+    font: 700 14px/1.4 var(--f-mono);
+    letter-spacing: 0.02em;
+    color: var(--amber);
+}
+
+.pagina-infraestructura .infra-hero__micro {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgba(240, 234, 214, 0.82);
+}
+
+/* =========================================================
+   BLOQUE 1 · SEÑALES
+   ========================================================= */
+
+.pagina-infraestructura .infra-signals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-infraestructura .infra-signal {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-height: 104px;
+    padding: 22px;
+}
+
+.pagina-infraestructura .infra-signal__num {
+    flex: 0 0 auto;
+    font: 400 26px/1 var(--f-display);
+    color: var(--ink);
+}
+
+.pagina-infraestructura .infra-signal p {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   CHECKLIST
+   ========================================================= */
+
+.pagina-infraestructura .infra-checklist {
+    padding-top: 0;
+}
+
+.pagina-infraestructura .infra-checklist__card {
+    padding: clamp(24px, 3.4vw, 48px);
+}
+
+.pagina-infraestructura .infra-checklist__intro {
+    max-width: 64ch;
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-checklist__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 28px;
+    margin-top: 26px;
+}
+
+.pagina-infraestructura .infra-q {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pagina-infraestructura .infra-q__legend {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+}
+
+.pagina-infraestructura .infra-q__num {
+    flex: 0 0 auto;
+    font: 500 12px/1.3 var(--f-mono);
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-q__options {
+    display: flex;
+    gap: 8px;
+}
+
+.pagina-infraestructura .infra-radio {
+    position: relative;
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.pagina-infraestructura .infra-radio input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--amber);
+    cursor: pointer;
+}
+
+.pagina-infraestructura .infra-radio:has(input:checked) {
+    background: var(--amber);
+}
+
+.pagina-infraestructura .infra-radio:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.pagina-infraestructura .infra-checklist__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 2px solid rgba(10, 10, 10, 0.18);
+}
+
+.pagina-infraestructura .infra-checklist__count {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-checklist__count strong {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+}
+
+/* =========================================================
+   BLOQUE 2 · ANTES → DESPUÉS
+   ========================================================= */
+
+.pagina-infraestructura .infra-compare {
+    display: grid;
+    gap: 0;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper-alt);
+    box-shadow: 6px 6px 0 var(--ink);
+    overflow: hidden;
+}
+
+.pagina-infraestructura .infra-compare__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) auto minmax(0, 1.15fr);
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    border-bottom: 2px solid rgba(10, 10, 10, 0.14);
+}
+
+.pagina-infraestructura .infra-compare__row:last-child {
+    border-bottom: 0;
+}
+
+.pagina-infraestructura .infra-compare__before {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-compare__arrow {
+    font: 400 22px/1 var(--f-display);
+    color: var(--amber-p);
+}
+
+.pagina-infraestructura .infra-compare__after {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+/* =========================================================
+   BLOQUE 3 · PRECIO
+   ========================================================= */
+
+.pagina-infraestructura .infra-price-section {
+    padding-top: 0;
+}
+
+.pagina-infraestructura .infra-price {
+    padding: clamp(24px, 3.4vw, 48px);
+}
+
+.pagina-infraestructura .infra-scope {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.pagina-infraestructura .infra-scope__col {
+    padding: 22px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+}
+
+.pagina-infraestructura .infra-scope__title {
+    margin-bottom: 14px;
+    font: 700 13px/1.2 var(--f-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.pagina-infraestructura .infra-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-infraestructura .infra-list li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.pagina-infraestructura .infra-list li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+}
+
+.pagina-infraestructura .infra-list--yes li::before {
+    content: '+';
+    color: var(--ink);
+}
+
+.pagina-infraestructura .infra-list--no li::before {
+    content: '−';
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-price__block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-top: 24px;
+    padding: 24px;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: var(--radius-sm);
+}
+
+.pagina-infraestructura .infra-price__headline {
+    flex: 1 1 420px;
+    max-width: 72ch;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--paper);
+}
+
+.pagina-infraestructura .infra-price__note {
+    max-width: 78ch;
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--graphite);
+}
+
+/* =========================================================
+   BLOQUE 4 · N=1
+   ========================================================= */
+
+.pagina-infraestructura .infra-n1 {
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.pagina-infraestructura .infra-n1 .infra-h2 {
+    color: var(--paper);
+}
+
+.pagina-infraestructura .infra-n1__text {
+    max-width: 68ch;
+    margin-top: 20px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--paper);
+}
+
+.pagina-infraestructura .infra-n1__links {
+    margin-top: 18px;
+}
+
+.pagina-infraestructura .infra-n1__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--amber);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pagina-infraestructura .infra-n1__links a:hover {
+    color: var(--amber-h);
+}
+
+.pagina-infraestructura .infra-n1__claim {
+    max-width: 38ch;
+    margin-top: 28px;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.04;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--amber);
+}
+
+/* =========================================================
+   CIERRE · FORMULARIO + ASIDE
+   ========================================================= */
+
+.pagina-infraestructura .infra-contact {
+    padding-bottom: clamp(72px, 10vh, 120px);
+}
+
+.pagina-infraestructura .infra-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 40px;
+    align-items: stretch;
+}
+
+.pagina-infraestructura .infra-contact__form {
+    padding: clamp(24px, 3.4vw, 48px);
+}
+
+.pagina-infraestructura .infra-contact__form h2 {
+    max-width: 16ch;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(34px, 3.8vw, 52px);
+    line-height: 1.02;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pagina-infraestructura .infra-contact__sub {
+    max-width: 56ch;
+    margin-top: 12px;
+    font-size: 17px;
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 26px 0 18px;
+}
+
+.pagina-infraestructura .infra-field {
+    display: grid;
+    gap: 8px;
+}
+
+.pagina-infraestructura .infra-field > span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pagina-infraestructura .infra-field input,
+.pagina-infraestructura .infra-field select,
+.pagina-infraestructura .infra-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+}
+
+.pagina-infraestructura .infra-field select {
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+        linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) 50%,
+        calc(100% - 14px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+}
+
+.pagina-infraestructura .infra-field textarea {
+    resize: vertical;
+    min-height: 112px;
+}
+
+.pagina-infraestructura .infra-field input::placeholder,
+.pagina-infraestructura .infra-field textarea::placeholder {
+    color: #6b6a64;
+}
+
+.pagina-infraestructura .infra-field input:focus,
+.pagina-infraestructura .infra-field select:focus,
+.pagina-infraestructura .infra-field textarea:focus {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    background: var(--paper-alt);
+}
+
+.pagina-infraestructura .infra-field input:user-invalid {
+    border-color: var(--amber);
+}
+
+.pagina-infraestructura .infra-hp {
+    position: absolute !important;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.pagina-infraestructura .infra-full {
+    grid-column: 1 / -1;
+}
+
+.pagina-infraestructura .infra-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.pagina-infraestructura .infra-check a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.pagina-infraestructura .infra-check a:hover {
+    color: var(--amber-p);
+}
+
+.pagina-infraestructura .infra-check input {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    accent-color: var(--amber);
+}
+
+.pagina-infraestructura .infra-form-foot {
+    padding-top: 4px;
+}
+
+.pagina-infraestructura .infra-form-error {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a3271b;
+}
+
+.pagina-infraestructura .infra-form-error a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: var(--ink);
+}
+
+.pagina-infraestructura .infra-form-success {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin: 30px 0 18px;
+    padding: 24px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+}
+
+.pagina-infraestructura .infra-form-success strong {
+    font: 400 28px/1 var(--f-display);
+    text-transform: uppercase;
+}
+
+.pagina-infraestructura .infra-form-success p {
+    font-size: 16px;
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-micro {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-form-fallback {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--graphite);
+}
+
+.pagina-infraestructura .infra-form-fallback a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: var(--ink);
+}
+
+.pagina-infraestructura .infra-contact__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(24px, 3.4vw, 48px);
+    color: var(--paper);
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+}
+
+.pagina-infraestructura .infra-contact__aside h2 {
+    max-width: 11ch;
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: clamp(34px, 3.8vw, 52px);
+    line-height: 1.04;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pagina-infraestructura .infra-contact__aside > p:not(.infra-contact__micro) {
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgba(240, 234, 214, 0.85);
+}
+
+.pagina-infraestructura .infra-aside__links {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+
+.pagina-infraestructura .infra-aside__links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px;
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid rgba(240, 234, 214, 0.35);
+    border-radius: var(--radius-sm);
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        border-color 160ms ease;
+}
+
+.pagina-infraestructura .infra-aside__links a span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagina-infraestructura .infra-aside__links a small {
+    font: 500 12px var(--f-mono);
+    opacity: 0.75;
+}
+
+.pagina-infraestructura .infra-aside__links a:hover {
+    border-color: var(--paper);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--paper);
+}
+
+.pagina-infraestructura .infra-aside__links a.is-wa {
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--paper);
+}
+
+.pagina-infraestructura .infra-contact__micro {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(240, 234, 214, 0.78);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1099px) {
+    .pagina-infraestructura .infra-contact__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    .pagina-infraestructura .infra-signals {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-infraestructura .infra-checklist__list {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-infraestructura .infra-scope {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .pagina-infraestructura {
+        --header-h: 64px;
+    }
+
+    .pagina-infraestructura .offset {
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .pagina-infraestructura .infra-compare {
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .pagina-infraestructura .infra-compare__row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 18px;
+    }
+
+    .pagina-infraestructura .infra-compare__arrow {
+        transform: rotate(90deg);
+        width: fit-content;
+    }
+
+    .pagina-infraestructura .infra-form {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-infraestructura .infra-form-foot .infra-btn,
+    .pagina-infraestructura .infra-checklist__foot .infra-btn,
+    .pagina-infraestructura .infra-hero__actions .infra-btn {
+        width: 100%;
+        padding-inline: 14px;
+    }
+
+    .pagina-infraestructura .infra-hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-infraestructura .infra-btn,
+    .pagina-infraestructura .infra-aside__links a {
+        transition: none;
+    }
+}
