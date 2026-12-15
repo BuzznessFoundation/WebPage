@@ -3,13 +3,12 @@ import { Container } from '@/components/layout/Container'
 import { Button } from '@/components/ui/Button'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import {
-    auditServices,
     implementationServices,
     primaryServices,
     specialistServices,
     whatsappHref,
 } from '@/data/serviceCatalog'
-import type { CatalogService, AuditService } from '@/data/serviceCatalog'
+import type { CatalogService } from '@/data/serviceCatalog'
 import { cn } from '@/lib/utils'
 import { trackWhatsApp } from '@/lib/analytics'
 
@@ -166,14 +165,20 @@ function SecondaryLineCard({ line }: { line: LineCard }) {
 
 interface SkuGroup {
     label: string
-    items: Array<Pick<CatalogService | AuditService, 'slug' | 'title'>>
+    items: Array<Pick<CatalogService, 'slug' | 'title'>>
 }
 
+// Fuera del hub: Ads y auditorías siguen en el catálogo para /contacto,
+// pero no se listan acá.
+const HIDDEN_HUB_SLUGS = new Set(['meta-ads', 'google-ads'])
+
 const SKU_GROUPS: SkuGroup[] = [
-    { label: 'Web, apps y captación', items: primaryServices },
+    {
+        label: 'Web y apps',
+        items: primaryServices.filter((item) => !HIDDEN_HUB_SLUGS.has(item.slug)),
+    },
     { label: 'Implementación y sistemas', items: implementationServices },
     { label: 'Infraestructura y software propio', items: specialistServices },
-    { label: 'Cumplimiento y diagnóstico', items: auditServices },
 ]
 
 const HUB_STEPS = [

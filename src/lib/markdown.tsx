@@ -10,7 +10,7 @@ import { Fragment, type ReactNode } from 'react'
  *
  * Soporta: encabezados (#, ##, ###), párrafos, **negrita**, `código inline`,
  * listas con viñetas y numeradas, blockquotes, links [texto](url) (solo
- * http/https) y fenced code blocks (```).
+ * http/https), fenced code blocks (```) y tablas GFM.
  */
 
 const INLINE_PATTERN = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g
@@ -60,13 +60,69 @@ const isBullet = (line: string) => /^[-*]\s+/.test(line)
 const isOrdered = (line: string) => /^\d+\.\s+/.test(line)
 const isQuote = (line: string) => line.startsWith('>')
 const isRule = (line: string) => /^(-{3,}|\*{3,}|_{3,})$/.test(line)
-const isBlockStart = (line: string) =>
+
+type TableAlign = 'left' | 'center' | 'right' | null
+
+function splitTableRow(line: string): string[] {
+    let trimmed = line.trim()
+    if (trimmed.startsWith('|')) trimmed = trimmed.slice(1)
+    if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) {
+        trimmed = trimmed.slice(0, -1)
+    }
+    const cells: string[] = []
+    let current = ''
+    for (let idx = 0; idx < trimmed.length; idx++) {
+        const ch = trimmed[idx]
+        if (ch === '\\' && trimmed[idx + 1] === '|') {
+            current += '|'
+            idx++
+            continue
+        }
+        if (ch === '|') {
+            cells.push(current.trim())
+            current = ''
+            continue
+        }
+        current += ch
+    }
+    cells.push(current.trim())
+    return cells
+}
+
+const isTableSeparatorCell = (cell: string) => /^:?-{3,}:?$/.test(cell)
+
+function parseTableAlignments(headerLine: string, separatorLine: string): TableAlign[] | null {
+    if (!headerLine.includes('|')) return null
+    const header = splitTableRow(headerLine)
+    const separator = splitTableRow(separatorLine)
+    if (separator.length === 0 || separator.length !== header.length) return null
+    if (!separator.every(isTableSeparatorCell)) return null
+    return separator.map((cell) => {
+        const left = cell.startsWith(':')
+        const right = cell.endsWith(':')
+        if (left && right) return 'center'
+        if (right) return 'right'
+        if (left) return 'left'
+        return null
+    })
+}
+
+const isTableStart = (line: string, nextLine = '') => parseTableAlignments(line, nextLine) !== null
+
+const alignClass = (align: TableAlign) => {
+    if (align === 'center') return 'text-center'
+    if (align === 'right') return 'text-right'
+    return 'text-left'
+}
+
+const isBlockStart = (line: string, nextLine = '') =>
     isHeading(line) ||
     isFence(line) ||
     isBullet(line) ||
     isOrdered(line) ||
     isQuote(line) ||
-    isRule(line)
+    isRule(line) ||
+    isTableStart(line, nextLine)
 
 export function renderMarkdown(markdown: string): ReactNode[] {
     const lines = markdown.replace(/\r\n/g, '\n').split('\n')
@@ -99,10 +155,76 @@ export function renderMarkdown(markdown: string): ReactNode[] {
             continue
         }
 
+        // Tabla GFM — cabecera + separador + filas de cuerpo.
+        const tableAlignments =
+            i < lines.length ? parseTableAlignments(line, lines[i].trim()) : null
+        if (tableAlignments) {
+            i++ // consume la línea separadora
+            const header = splitTableRow(line)
+            const rows: string[][] = []
+            while (i < lines.length) {
+                const rowLine = lines[i].trim()
+                if (
+                    rowLine === '' ||
+                    !rowLine.includes('|') ||
+                    isRule(rowLine) ||
+                    isHeading(rowLine) ||
+                    isFence(rowLine) ||
+                    isQuote(rowLine)
+                ) {
+                    break
+                }
+                const cells = splitTableRow(rowLine)
+                rows.push(tableAlignments.map((_, col) => cells[col] ?? ''))
+                i++
+            }
+            const tableKey = key++
+            blocks.push(
+                <div
+                    key={`table-${tableKey}`}
+                    className="my-bz-lg overflow-x-auto rounded-bz border border-bz-negro/15"
+                >
+                    <table className="w-full min-w-[640px] border-collapse bg-bz-beige">
+                        <thead>
+                            <tr className="bg-bz-crema border-b-2 border-bz-negro">
+                                {header.map((cell, col) => (
+                                    <th
+                                        key={`th-${tableKey}-${col}`}
+                                        scope="col"
+                                        className={`font-display uppercase text-bz-negro text-bz-xs px-bz-sm py-bz-xs align-top border-r border-bz-negro/15 last:border-r-0 ${alignClass(tableAlignments[col])}`}
+                                    >
+                                        {renderInline(cell, `th-${tableKey}-${col}`)}
+                                    </th>
+                                ))}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {rows.map((row, rowIdx) => (
+                                <tr key={`tr-${tableKey}-${rowIdx}`} className="even:bg-bz-crema">
+                                    {row.map((cell, col) => (
+                                        <td
+                                            key={`td-${tableKey}-${rowIdx}-${col}`}
+                                            className={`font-body text-bz-xs sm:text-bz-sm text-bz-grafito px-bz-sm py-bz-xs align-top leading-[1.5] border-b border-r border-bz-negro/15 last:border-r-0 ${alignClass(tableAlignments[col])}`}
+                                        >
+                                            {renderInline(cell, `td-${tableKey}-${rowIdx}-${col}`)}
+                                        </td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>,
+            )
+            continue
+        }
+
         // Regla horizontal
         if (isRule(line)) {
             blocks.push(
-                <hr key={`hr-${key++}`} className="border-0 border-t border-bz-negro/15 my-bz-lg" />,
+                <hr
+                    key={`hr-${key++}`}
+                    className="border-0 border-t border-bz-negro/15 my-bz-lg"
+                />,
             )
             continue
         }
@@ -209,7 +331,7 @@ export function renderMarkdown(markdown: string): ReactNode[] {
         const paragraph: string[] = [line]
         while (i < lines.length) {
             const next = lines[i].trim()
-            if (next === '' || isBlockStart(next)) break
+            if (next === '' || isBlockStart(next, lines[i + 1]?.trim() ?? '')) break
             paragraph.push(next)
             i++
         }

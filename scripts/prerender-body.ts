@@ -78,9 +78,9 @@
  *   `src/lib/analytics.ts` (solo tras consentimiento) y sus scripts vienen de
  *   `connect.facebook.net` y `googletagmanager.com`; sus píxeles de respaldo
  *   (`img-src`, `connect-src`) también están listados para que el navegador no
- *   bloquee el envío. `'unsafe-inline'` sigue en `script-src` por el JSON-LD
- *   inline que escribe el prerender (deuda: evaluar nonce/hash). Nunca se
- *   agrega `'unsafe-eval'`.
+ *   bloquee el envío. `script-src` no lleva `'unsafe-inline'`: el JSON-LD del
+ *   prerender es un bloque de datos `application/ld+json` (no ejecutable) y el
+ *   build no genera `<script>` inline ejecutables. Nunca se agrega `'unsafe-eval'`.
  * - `style-src 'self' 'unsafe-inline'`: el hero escribe `style` inline en SVG y
  *   custom properties; Google Fonts y Font Awesome se sirven como hojas
  *   externas, por eso sus orígenes están en la lista.

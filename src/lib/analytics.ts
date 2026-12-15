@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getConsent, hasConsent } from './consent'
 import { allContactServices, allServices, auditServices } from '@/data/serviceCatalog'
+import { isValidClickId, sanitizeUtmValue } from './utm'
 
 /**
  * Medición de conversión, gated por consentimiento.
@@ -246,6 +247,32 @@ export function sanitizeTrackingUrl(): string {
 
     for (const key of Array.from(url.searchParams.keys())) {
         if (!TRACKING_QUERY_ALLOWLIST.has(key)) {
+            url.searchParams.delete(key)
+            changed = true
+            continue
+        }
+
+        if (key.startsWith('utm_')) {
+            const values = url.searchParams.getAll(key)
+            const sanitized = values
+                .map((value) => sanitizeUtmValue(value))
+                .filter((value): value is string => value !== undefined)
+            if (
+                sanitized.length !== values.length ||
+                sanitized.some((value, index) => value !== values[index])
+            ) {
+                url.searchParams.delete(key)
+                for (const value of sanitized) url.searchParams.append(key, value)
+                changed = true
+            }
+        }
+    }
+
+    // Click IDs: se conservan solo si el valor original es válido y estricto
+    // (sin recortes); si un valor no cumple, se elimina el parámetro completo.
+    for (const key of ['fbclid', 'gclid', 'msclkid']) {
+        const values = url.searchParams.getAll(key)
+        if (values.some((value) => !isValidClickId(value))) {
             url.searchParams.delete(key)
             changed = true
         }
