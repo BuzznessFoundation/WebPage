@@ -16,6 +16,7 @@ import { dirname, join, resolve, sep } from 'node:path'
 import { NOT_FOUND_SEO, STATIC_SEO, SITE_URL, blogSeo } from '../src/data/seo.ts'
 import type { SeoEntry } from '../src/data/seo.ts'
 import { allBlogPosts } from '../src/data/blog.ts'
+import { homeFaq } from '../src/data/faq.ts'
 import { sanitizeLog } from '../src/data/sanitizeLog.ts'
 
 const DIST = 'dist'
@@ -160,6 +161,23 @@ const structuredData = {
  * en el HTML de esa ruta, para no repetir Offer/Service en todo el sitio.
  */
 const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
+    '/': {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'FAQPage',
+                '@id': `${BASE_URL}/#faq`,
+                mainEntity: homeFaq.map(({ question, answer }) => ({
+                    '@type': 'Question',
+                    name: question,
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: answer,
+                    },
+                })),
+            },
+        ],
+    },
     '/pagina-web': {
         '@context': 'https://schema.org',
         '@graph': [
