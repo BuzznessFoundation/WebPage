@@ -569,7 +569,7 @@ export default function CrmChatwootPage() {
                                 Servidor, dominio y proveedor de WhatsApp se pagan aparte, directo a
                                 tu proveedor. La infraestructura se conversa: free tier, versión
                                 cloud, VPS o NAS; no la revendemos, te decimos qué conviene.
-                                Continuidad opcional desde $60.000/mes (actualizaciones, revisión de
+                                Continuidad del CRM · $60.000/mes (actualizaciones, revisión de
                                 respaldo, soporte de lunes a viernes 10:00–18:00).
                             </p>
                             <p className="crm-price__frame">
@@ -655,7 +655,7 @@ export default function CrmChatwootPage() {
                                         <ArrowIcon />
                                     </a>
                                     <a
-                                        href="https://instagram.com/buzzness.cl"
+                                        href="https://www.instagram.com/buzzness.cl/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -663,7 +663,7 @@ export default function CrmChatwootPage() {
                                         <small>buzzness.cl</small>
                                     </a>
                                     <a
-                                        href="https://www.linkedin.com/in/crisalva1414"
+                                        href="https://www.linkedin.com/in/crisalva1414/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -680,6 +680,10 @@ export default function CrmChatwootPage() {
                                     </a>
                                     <Link to="/automatizacion">
                                         <span>Automatización para pymes</span>
+                                        <ArrowIcon dir="right" />
+                                    </Link>
+                                    <Link to="/infraestructura">
+                                        <span>Continuidad de infraestructura</span>
                                         <ArrowIcon dir="right" />
                                     </Link>
                                     <Link to="/pagina-web">

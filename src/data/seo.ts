@@ -62,7 +62,7 @@ export const STATIC_SEO: SeoEntry[] = [
         path: '/infraestructura',
         title: 'NAS, backups y monitoreo para pymes en Chile | Buzzness',
         description:
-            'Auditoría, setup y monitoreo para pymes en Chile. Desde $250.000 y $80.000/mes. Backups probados, inventario y accesos documentados. n=1.',
+            'Auditoría, setup y monitoreo para pymes en Chile. Desde $250.000 y continuidad de infraestructura desde $80.000/mes. Backups probados, inventario y accesos documentados. n=1.',
     },
     {
         path: '/proyectos',
@@ -72,9 +72,9 @@ export const STATIC_SEO: SeoEntry[] = [
     },
     {
         path: '/sobre-mi',
-        title: 'Sobre mí — Buzzness',
+        title: 'Sobre mí — Cristián Alvarado, desarrollador de software | Buzzness',
         description:
-            'Cristián Alvarado, ingeniero de software en Chile. Construyo sistemas propios: automatización, datos e infraestructura, sin depender de SaaS de terceros.',
+            'Cristián Alvarado, desarrollador de software; estudia Ingeniería Civil Industrial en la USACH. Buzzness, Santiago, Chile: automatización, web e infraestructura para pymes.',
     },
     {
         path: '/contacto',

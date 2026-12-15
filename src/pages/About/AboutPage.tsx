@@ -33,7 +33,7 @@ export default function AboutPage() {
                         <div>
                             <SectionLabel>Sobre mí</SectionLabel>
                             <h1 className="font-display uppercase text-bz-negro leading-[0.95] text-[10vw] sm:text-bz-xl md:text-[56px] tracking-[-1px] mb-bz-md">
-                                Ingeniero por formación.{' '}
+                                Desarrollador de software.{' '}
                                 <span className="text-bz-ambar">Curioso por decisión.</span>
                             </h1>
 
@@ -44,16 +44,17 @@ export default function AboutPage() {
                             </p>
 
                             <p className="font-body text-bz-base text-bz-grafito leading-[1.65] mb-bz-sm">
-                                Cada proyecto empieza igual: entendiendo tu problema. Sin asumir
-                                que sabés qué es una API o un contenedor. Mi trabajo es traducir
-                                lo que necesitás a lo que se puede construir, y después
-                                asegurarme de que funcione sin depender de mí.
+                                Cada proyecto empieza igual: entendiendo tu problema. Sin asumir que
+                                sabés qué es una API o un contenedor. Mi trabajo es traducir lo que
+                                necesitás a lo que se puede construir, y después asegurarme de que
+                                funcione sin depender de mí.
                             </p>
 
                             <p className="font-body text-bz-base text-bz-grafito leading-[1.65] mb-bz-lg">
-                                Estudio Ingeniería Informática en la USACH. Paso mis días entre
-                                Docker, Python y bases de datos. Pero cuando hablo con un
-                                cliente, hablo de su negocio — no de tecnología.
+                                Estudio Ingeniería Civil Industrial en la USACH y desarrollo
+                                software y automatizaciones. Paso mis días entre Docker, Python y
+                                bases de datos. Pero cuando hablo con un cliente, hablo de su
+                                negocio — no de tecnología.
                             </p>
 
                             {/* Micro-stats */}
@@ -76,9 +77,7 @@ export default function AboutPage() {
                                         key={stat.label}
                                         className="flex items-center gap-bz-xs border border-bz-negro/15 rounded-bz px-bz-sm py-bz-xs"
                                     >
-                                        <i
-                                            className={`${stat.icon} text-bz-ambar text-lg`}
-                                        />
+                                        <i className={`${stat.icon} text-bz-ambar text-lg`} />
                                         <span className="font-body text-bz-xs text-bz-grafito font-bold">
                                             {stat.label}
                                         </span>
@@ -170,13 +169,7 @@ export default function AboutPage() {
                                 title: 'Dobot Chess',
                                 hook: 'Un brazo robótico jugando ajedrez en una Raspberry Pi. Porque sí.',
                                 story: 'Dobot Magician + Stockfish + React + FastAPI + WebSockets. Cola de turnos multijugador, calibración cartesiana del tablero. Dockerizado. La parte más difícil fue mapear las 64 casillas a las coordenadas del brazo.',
-                                stack: [
-                                    'Python',
-                                    'FastAPI',
-                                    'React',
-                                    'WebSockets',
-                                    'Raspberry Pi',
-                                ],
+                                stack: ['Python', 'FastAPI', 'React', 'WebSockets', 'Raspberry Pi'],
                             },
                             {
                                 id: 'financebot',

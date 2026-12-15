@@ -52,9 +52,10 @@ const PRIMARY_LINES: LineCard[] = [
         tag: 'PROCESOS',
     },
     {
-        name: 'Continuidad',
+        name: 'Continuidad de infraestructura',
         price: 'desde $250.000 + $80.000/mes',
-        summary: 'Backups probados, monitoreo, accesos documentados y soporte de infraestructura.',
+        summary:
+            'Continuidad de infraestructura · $80.000/mes: backups probados, monitoreo y accesos documentados.',
         href: '/infraestructura',
         tag: 'INFRAESTRUCTURA',
     },

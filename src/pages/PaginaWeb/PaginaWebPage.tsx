@@ -536,7 +536,7 @@ export default function PaginaWebPage() {
             <LandingHeader
                 whatsappHref={WA}
                 whatsappSource="pagina-web-header"
-                serviceSlug="desarrollo-web"
+                serviceSlug="pagina-web"
             />
 
             <main id="contenido" tabIndex={-1}>
@@ -760,7 +760,7 @@ export default function PaginaWebPage() {
                                         <IconArrow />
                                     </a>
                                     <a
-                                        href="https://instagram.com/buzzness.cl"
+                                        href="https://www.instagram.com/buzzness.cl/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -768,7 +768,7 @@ export default function PaginaWebPage() {
                                         <small>buzzness.cl</small>
                                     </a>
                                     <a
-                                        href="https://www.linkedin.com/in/crisalva1414"
+                                        href="https://www.linkedin.com/in/crisalva1414/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -783,6 +783,14 @@ export default function PaginaWebPage() {
                                         <span>GitHub</span>
                                         <small>CrisAlva1414</small>
                                     </a>
+                                    <Link to="/automatizacion">
+                                        <span>Automatización para pymes</span>
+                                        <IconArrow dir="right" />
+                                    </Link>
+                                    <Link to="/crm-chatwoot">
+                                        <span>Chatwoot para ordenar conversaciones</span>
+                                        <IconArrow dir="right" />
+                                    </Link>
                                     <Link to="/servicios">
                                         <span>Ver servicios</span>
                                         <IconArrow dir="right" />
@@ -806,7 +814,7 @@ export default function PaginaWebPage() {
             <LandingFooter
                 whatsappHref={WA}
                 whatsappSource="pagina-web-footer"
-                serviceSlug="desarrollo-web"
+                serviceSlug="pagina-web"
             />
 
             <a

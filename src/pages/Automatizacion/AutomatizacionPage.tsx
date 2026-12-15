@@ -1108,7 +1108,7 @@ function LeadForm() {
             </p>
             <p className="auto-form-fallback">
                 ¿Preferís el formulario general?{' '}
-                <Link to="/contacto?servicio=automatizaciones">Ir a contacto</Link>
+                <Link to="/contacto?servicio=automatizacion">Ir a contacto</Link>
             </p>
         </>
     )
@@ -1157,6 +1157,11 @@ export default function AutomatizacionPage() {
                                 <p className="auto-contact__sub">
                                     Te respondo a la brevedad. Sin formularios eternos.
                                 </p>
+                                <p className="auto-micro">
+                                    No incluye: software a medida, pauta, licencias de terceros,
+                                    soporte fuera de horario (lunes a viernes 10:00–18:00), conexión
+                                    a un LLM (se cotiza aparte).
+                                </p>
                                 <LeadForm />
                             </div>
 
@@ -1182,7 +1187,7 @@ export default function AutomatizacionPage() {
                                         <ArrowIcon />
                                     </a>
                                     <a
-                                        href="https://instagram.com/buzzness.cl"
+                                        href="https://www.instagram.com/buzzness.cl/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -1190,7 +1195,7 @@ export default function AutomatizacionPage() {
                                         <small>buzzness.cl</small>
                                     </a>
                                     <a
-                                        href="https://www.linkedin.com/in/crisalva1414"
+                                        href="https://www.linkedin.com/in/crisalva1414/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -1205,6 +1210,14 @@ export default function AutomatizacionPage() {
                                         <span>GitHub</span>
                                         <small>CrisAlva1414</small>
                                     </a>
+                                    <Link to="/crm-chatwoot">
+                                        <span>Chatwoot para ordenar conversaciones</span>
+                                        <ArrowIcon dir="right" />
+                                    </Link>
+                                    <Link to="/ia-para-pymes">
+                                        <span>IA acotada para pymes</span>
+                                        <ArrowIcon dir="right" />
+                                    </Link>
                                     <Link to="/servicios">
                                         <span>Ver cómo trabajamos</span>
                                         <ArrowIcon dir="right" />

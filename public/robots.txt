@@ -25,4 +25,5 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
+LLMs-Txt: https://buzzness.cl/llms.txt
 Sitemap: https://buzzness.cl/sitemap.xml

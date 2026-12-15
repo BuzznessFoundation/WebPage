@@ -461,7 +461,7 @@ export default function InfraestructuraPage() {
                             </a>
                         </div>
                         <p className="infra-hero__price">
-                            Desde $250.000 · continuidad desde $80.000/mes
+                            Desde $250.000 · Continuidad de infraestructura · $80.000/mes
                         </p>
                         <p className="infra-hero__micro">
                             n=1 · infraestructura propia · precio y alcance por escrito
@@ -559,11 +559,11 @@ export default function InfraestructuraPage() {
 
                             <div className="infra-price__block">
                                 <p className="infra-price__headline">
-                                    Desde $250.000 CLP la auditoría + setup (pago único). Desde
-                                    $80.000 CLP/mes la continuidad (contrato mensual): revisión y
-                                    reporte. El valor final depende de cuántos equipos y servicios
-                                    tengas; se cotiza antes de empezar y no cambia sin tu
-                                    aprobación.
+                                    Desde $250.000 CLP la auditoría + setup (pago único).
+                                    Continuidad de infraestructura · $80.000 CLP/mes (contrato
+                                    mensual): revisión y reporte. El valor final depende de cuántos
+                                    equipos y servicios tengas; se cotiza antes de empezar y no
+                                    cambia sin tu aprobación.
                                 </p>
                                 <a
                                     className="infra-btn infra-btn--primary"
@@ -660,7 +660,7 @@ export default function InfraestructuraPage() {
                                         <ArrowIcon />
                                     </a>
                                     <a
-                                        href="https://instagram.com/buzzness.cl"
+                                        href="https://www.instagram.com/buzzness.cl/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -668,7 +668,7 @@ export default function InfraestructuraPage() {
                                         <small>buzzness.cl</small>
                                     </a>
                                     <a
-                                        href="https://www.linkedin.com/in/crisalva1414"
+                                        href="https://www.linkedin.com/in/crisalva1414/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -683,6 +683,10 @@ export default function InfraestructuraPage() {
                                         <span>GitHub</span>
                                         <small>CrisAlva1414</small>
                                     </a>
+                                    <Link to="/crm-chatwoot">
+                                        <span>Chatwoot para ordenar conversaciones</span>
+                                        <ArrowIcon dir="right" />
+                                    </Link>
                                     <Link to="/servicios">
                                         <span>Ver servicios</span>
                                         <ArrowIcon dir="right" />

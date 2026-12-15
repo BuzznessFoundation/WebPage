@@ -77,14 +77,24 @@ function outPathFor(path: string): string {
     return outPath
 }
 
-const services = [
-    'Página web para pymes',
-    'Automatización de procesos',
-    'CRM Chatwoot',
-    'IA acotada para pymes',
-    'Infraestructura y continuidad',
-    'Sistemas propios sin suscripciones',
+const SOCIAL_URLS = [
+    'https://www.linkedin.com/in/crisalva1414/',
+    'https://github.com/CrisAlva1414',
+    'https://www.instagram.com/buzzness.cl/',
 ]
+
+const POSTAL_ADDRESS = {
+    '@type': 'PostalAddress',
+    addressLocality: 'Santiago',
+    addressRegion: 'Región Metropolitana',
+    addressCountry: 'CL',
+}
+
+const ORGANIZATION_DESCRIPTION =
+    'Automatización, páginas web, CRM Chatwoot, IA acotada e infraestructura para pymes en Chile. Precio cerrado, alcance por escrito; código, datos e infraestructura del cliente.'
+
+const PERSON_DESCRIPTION =
+    'Cristián Alvarado, desarrollador de software; estudia Ingeniería Civil Industrial en la Universidad de Santiago de Chile (USACH). Construye automatización, web, CRM e infraestructura para pymes en Chile.'
 
 const structuredData = {
     '@context': 'https://schema.org',
@@ -95,17 +105,31 @@ const structuredData = {
             name: SITE_NAME,
             url: `${BASE_URL}/`,
             logo: `${BASE_URL}/icons/logo-black.svg`,
+            description: ORGANIZATION_DESCRIPTION,
             founder: { '@id': `${BASE_URL}/#person` },
             email: 'cristian.alvarado@buzzness.cl',
+            telephone: '+56937662776',
+            sameAs: SOCIAL_URLS,
+            address: POSTAL_ADDRESS,
+            priceRange: 'Desde $200.000 CLP',
             areaServed: { '@type': 'Country', name: 'Chile' },
         },
         {
             '@type': 'Person',
             '@id': `${BASE_URL}/#person`,
             name: 'Cristián Alvarado',
-            jobTitle: 'Ingeniero de software',
+            jobTitle: 'Desarrollador de software',
+            description: PERSON_DESCRIPTION,
             url: `${BASE_URL}/sobre-mi`,
             email: 'mailto:cristian.alvarado@buzzness.cl',
+            telephone: '+56937662776',
+            sameAs: SOCIAL_URLS,
+            affiliation: {
+                '@type': 'CollegeOrUniversity',
+                name: 'Universidad de Santiago de Chile',
+                alternateName: 'USACH',
+                url: 'https://www.usach.cl/',
+            },
             worksFor: { '@id': `${BASE_URL}/#organization` },
         },
         {
@@ -120,16 +144,13 @@ const structuredData = {
             '@type': 'ProfessionalService',
             '@id': `${BASE_URL}/#service`,
             name: SITE_NAME,
+            description: ORGANIZATION_DESCRIPTION,
+            url: `${BASE_URL}/`,
             provider: { '@id': `${BASE_URL}/#organization` },
+            telephone: '+56937662776',
+            address: POSTAL_ADDRESS,
+            priceRange: 'Desde $200.000 CLP',
             areaServed: { '@type': 'Country', name: 'Chile' },
-            hasOfferCatalog: {
-                '@type': 'OfferCatalog',
-                name: 'Servicios de ingeniería de software',
-                itemListElement: services.map((name) => ({
-                    '@type': 'Offer',
-                    itemOffered: { '@type': 'Service', name },
-                })),
-            },
         },
     ],
 }
@@ -250,7 +271,7 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
                         position: 3,
                         item: {
                             '@type': 'Service',
-                            name: 'Continuidad',
+                            name: 'Continuidad de infraestructura',
                             url: `${BASE_URL}/infraestructura`,
                         },
                     },
@@ -312,16 +333,34 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
                 name: 'Chatwoot en Chile para pymes',
                 serviceType: 'Implementación de CRM Chatwoot',
                 description:
-                    'Instalación de Chatwoot en tu servidor con WhatsApp, chat web e Instagram en una sola bandeja, etapas y etiquetas, hasta 5 usuarios, respaldo diario probado y capacitación.',
+                    'Instalación de Chatwoot en tu servidor con WhatsApp, chat web e Instagram en una sola bandeja, etapas y etiquetas, hasta 5 usuarios, respaldo diario probado y capacitación. Implementación desde $250.000 CLP; Continuidad del CRM · $60.000 CLP/mes.',
                 provider: { '@id': `${BASE_URL}/#organization` },
                 areaServed: { '@type': 'Country', name: 'Chile' },
-                offers: {
-                    '@type': 'Offer',
-                    price: '250000',
-                    priceCurrency: 'CLP',
-                    availability: 'https://schema.org/InStock',
-                    url: `${BASE_URL}/crm-chatwoot`,
-                },
+                offers: [
+                    {
+                        '@type': 'Offer',
+                        name: 'Implementación Chatwoot',
+                        price: '250000',
+                        priceCurrency: 'CLP',
+                        availability: 'https://schema.org/InStock',
+                        url: `${BASE_URL}/crm-chatwoot`,
+                    },
+                    {
+                        '@type': 'Offer',
+                        name: 'Continuidad del CRM',
+                        price: '60000',
+                        priceCurrency: 'CLP',
+                        availability: 'https://schema.org/InStock',
+                        url: `${BASE_URL}/crm-chatwoot`,
+                        priceSpecification: {
+                            '@type': 'UnitPriceSpecification',
+                            price: '60000',
+                            priceCurrency: 'CLP',
+                            unitCode: 'MON',
+                            unitText: 'mes',
+                        },
+                    },
+                ],
             },
             {
                 '@type': 'BreadcrumbList',
@@ -392,7 +431,7 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
                 name: 'Infraestructura y continuidad para pymes en Chile',
                 serviceType: 'Auditoría, respaldo, monitoreo y accesos documentados',
                 description:
-                    'Auditamos la infraestructura, dejamos respaldos que se puedan restaurar, monitoreo y accesos documentados. Auditoría y setup desde $250.000 CLP; continuidad desde $80.000 CLP/mes.',
+                    'Auditamos la infraestructura, dejamos respaldos que se puedan restaurar, monitoreo y accesos documentados. Auditoría y setup desde $250.000 CLP; Continuidad de infraestructura · $80.000 CLP/mes.',
                 provider: { '@id': `${BASE_URL}/#organization` },
                 areaServed: { '@type': 'Country', name: 'Chile' },
                 offers: [
@@ -406,7 +445,7 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
                     },
                     {
                         '@type': 'Offer',
-                        name: 'Continuidad mensual',
+                        name: 'Continuidad de infraestructura',
                         price: '80000',
                         priceCurrency: 'CLP',
                         availability: 'https://schema.org/InStock',
@@ -441,6 +480,87 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
             },
         ],
     },
+    '/blog': {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'CollectionPage',
+                '@id': `${BASE_URL}/blog#page`,
+                name: 'Blog — Buzzness',
+                url: `${BASE_URL}/blog`,
+                isPartOf: { '@id': `${BASE_URL}/#website` },
+                inLanguage: 'es-CL',
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${BASE_URL}/blog#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Inicio',
+                        item: `${BASE_URL}/`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Blog',
+                        item: `${BASE_URL}/blog`,
+                    },
+                ],
+            },
+        ],
+    },
+}
+
+/** Article + BreadcrumbList por post del blog (se genera desde allBlogPosts). */
+function blogPostStructuredData(slug: string): unknown | undefined {
+    const post = allBlogPosts.find((item) => item.slug === slug)
+    if (!post) return undefined
+    const pageUrl = `${BASE_URL}/blog/${post.slug}`
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Article',
+                '@id': `${pageUrl}#article`,
+                headline: post.title,
+                description: post.excerpt,
+                datePublished: post.publishedAt,
+                dateModified: post.updatedAt ?? post.publishedAt,
+                author: { '@id': `${BASE_URL}/#person` },
+                publisher: { '@id': `${BASE_URL}/#organization` },
+                mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+                url: pageUrl,
+                image: OG_IMAGE,
+                inLanguage: 'es-CL',
+            },
+            {
+                '@type': 'BreadcrumbList',
+                '@id': `${pageUrl}#breadcrumb`,
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Inicio',
+                        item: `${BASE_URL}/`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Blog',
+                        item: `${BASE_URL}/blog`,
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 3,
+                        name: post.title,
+                        item: pageUrl,
+                    },
+                ],
+            },
+        ],
+    }
 }
 
 /**
@@ -471,6 +591,23 @@ const SITEMAP_PRIORITY: Record<string, string> = {
 const BLOG_POST_PRIORITY = '0.6'
 const SITEMAP_DATE = /^(\d{4}-\d{2}-\d{2})(?:T|$)/
 
+/** Fecha de última modificación de cada ruta estática (W3C YYYY-MM-DD). */
+const STATIC_LAST_MOD: Record<string, string> = {
+    '/': '2026-12-15',
+    '/servicios': '2026-12-15',
+    '/pagina-web': '2026-12-15',
+    '/automatizacion': '2026-12-15',
+    '/crm-chatwoot': '2026-12-15',
+    '/ia-para-pymes': '2026-12-15',
+    '/infraestructura': '2026-12-15',
+    '/sobre-mi': '2026-12-15',
+    '/proyectos': '2026-12-15',
+    '/contacto': '2026-12-15',
+    '/blog': '2026-12-15',
+    '/privacidad': '2026-12-14',
+    '/terminos': '2026-12-14',
+}
+
 const postPublishedAt = new Map(
     allBlogPosts.map((post) => [`/blog/${post.slug}`, post.publishedAt]),
 )
@@ -486,11 +623,11 @@ function sitemapPriority(path: string): string {
     return priority
 }
 
-/** Fecha de publicación del post en ISO 8601 (solo fecha), si existe. */
+/** Fecha ISO 8601 (solo fecha) del post o de la ruta estática, si existe. */
 function sitemapLastMod(path: string): string | undefined {
-    const publishedAt = postPublishedAt.get(path)
-    if (publishedAt === undefined) return undefined
-    const match = SITEMAP_DATE.exec(publishedAt)
+    const raw = postPublishedAt.get(path) ?? STATIC_LAST_MOD[path]
+    if (raw === undefined) return undefined
+    const match = SITEMAP_DATE.exec(raw)
     const date = match?.[1]
     const parsed = date === undefined ? undefined : new Date(`${date}T00:00:00Z`)
     if (
@@ -500,7 +637,7 @@ function sitemapLastMod(path: string): string | undefined {
         parsed.toISOString().slice(0, 10) !== date
     ) {
         throw new Error(
-            `prerender: fecha inválida "${sanitizeLog(publishedAt)}" para "${sanitizeLog(path)}"`,
+            `prerender: fecha inválida "${sanitizeLog(raw)}" para "${sanitizeLog(path)}"`,
         )
     }
     return date
@@ -529,7 +666,11 @@ function buildSitemap(entries: SeoEntry[]): string {
 
 function buildHead({ path, title, description, noindex, type }: SeoEntry) {
     const url = `${BASE_URL}${path === '/' ? '/' : path}`
-    const pageData = PAGE_STRUCTURED_DATA[path]
+    const pageData =
+        PAGE_STRUCTURED_DATA[path] ??
+        (path.startsWith('/blog/')
+            ? blogPostStructuredData(path.slice('/blog/'.length))
+            : undefined)
     return [
         `<title data-seo="prerender">${escapeAttr(title)}</title>`,
         `<meta name="description" content="${escapeAttr(description)}" data-seo="prerender" />`,

@@ -612,7 +612,7 @@ export default function IaPymesPage() {
                                         <ArrowIcon />
                                     </a>
                                     <a
-                                        href="https://instagram.com/buzzness.cl"
+                                        href="https://www.instagram.com/buzzness.cl/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -620,7 +620,7 @@ export default function IaPymesPage() {
                                         <small>buzzness.cl</small>
                                     </a>
                                     <a
-                                        href="https://www.linkedin.com/in/crisalva1414"
+                                        href="https://www.linkedin.com/in/crisalva1414/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -637,6 +637,10 @@ export default function IaPymesPage() {
                                     </a>
                                     <Link to="/automatizacion">
                                         <span>Automatización para pymes</span>
+                                        <ArrowIcon dir="right" />
+                                    </Link>
+                                    <Link to="/infraestructura">
+                                        <span>Infraestructura y continuidad</span>
                                         <ArrowIcon dir="right" />
                                     </Link>
                                     <Link to="/proyectos">

@@ -325,23 +325,13 @@ export function trackPageView(path: string): void {
  * Precio de entrada de cada servicio, en CLP neto.
  *
  * Meta necesita `value` + `currency` para que Events Manager calcule el
- * retorno de la campaña. Solo los servicios con precio publicado en
- * /servicios entran aquí: especialistas y auditorías cotizan por propuesta
- * y su ausencia es intencional (no se inventa un ticket).
+ * retorno de la campaña. Solo las 5 líneas con precio de entrada publicado
+ * en su landing llevan valor; los SKU viejos del catálogo y las auditorías
+ * cotizan por propuesta y su ausencia es intencional (no se inventa un ticket).
  */
 const SERVICE_VALUE_CLP: Record<string, number> = {
-    'desarrollo-web': 200000,
-    'desarrollo-movil': 800000,
-    'meta-ads': 120000,
-    'google-ads': 120000,
-    'crm-y-conversaciones': 180000,
-    automatizaciones: 140000,
-    'analytics-y-medicion': 90000,
-    'pasarelas-de-pago': 120000,
-    'integraciones-sii-facturacion-y-banca': 250000,
-    'correo-transaccional-y-dominio': 60000,
-    'optimizacion-para-ia': 100000,
-    'copywriting-web': 80000,
+    'pagina-web': 200000,
+    automatizacion: 200000,
     'crm-chatwoot': 250000,
     'ia-para-pymes': 350000,
     infraestructura: 250000,
@@ -349,7 +339,11 @@ const SERVICE_VALUE_CLP: Record<string, number> = {
 
 /** Valor del servicio si tiene precio publicado; undefined si no. */
 function valueFor(slug?: string): number | undefined {
-    return slug ? SERVICE_VALUE_CLP[slug] : undefined
+    if (!slug || !Object.prototype.hasOwnProperty.call(SERVICE_VALUE_CLP, slug)) {
+        return undefined
+    }
+    const value = SERVICE_VALUE_CLP[slug]
+    return typeof value === 'number' ? value : undefined
 }
 
 /** Items del catálogo para el `view_item_list` de GA4. */

@@ -1,0 +1,23 @@
+# Buzzness
+> Automatización, páginas web, CRM Chatwoot, IA acotada e infraestructura para pymes en Chile. Precio cerrado, alcance por escrito; código, datos e infraestructura del cliente.
+
+## Servicios
+- [Página web para pymes en Chile](https://buzzness.cl/pagina-web): landing o sitio corto de hasta 5 secciones; desde $200.000 CLP; 2 jornadas + 1 reunión; no incluye e-commerce, área de clientes, multi-idioma ni panel admin.
+- [Automatización para pymes en Chile](https://buzzness.cl/automatizacion): tienda, boleta electrónica vía proveedor autorizado, bodega y WhatsApp en un flujo; desde $200.000 hasta $400.000 CLP según pasos y sistemas; incluye diagnóstico, 1–3 flujos, documentación y handover.
+- [Chatwoot en Chile](https://buzzness.cl/crm-chatwoot): instalación self-hosted con WhatsApp, chat web e Instagram en una bandeja; desde $250.000 CLP pago único; hasta 5 usuarios; continuidad del CRM desde $60.000/mes; no incluye más usuarios, migración de historial ni conexión con IA.
+- [IA para pymes en Chile](https://buzzness.cl/ia-para-pymes): diagnóstico (1 sesión) + implementación de 1 caso de uso acotado con tus datos; desde $350.000 CLP; 1–2 semanas; consumo del modelo aparte; n=1.
+- [Infraestructura y continuidad](https://buzzness.cl/infraestructura): auditoría + setup de respaldos, monitoreo y accesos documentados; desde $250.000 CLP pago único; continuidad de infraestructura desde $80.000 CLP/mes; n=1.
+- [Hub de servicios](https://buzzness.cl/servicios): líneas operadas y catálogo de implementaciones a cotizar.
+
+## Empresa
+- [Sobre mí](https://buzzness.cl/sobre-mi): Cristián Alvarado, desarrollador de software; estudia Ingeniería Civil Industrial en la USACH. Buzzness, Santiago, Chile.
+- [Proyectos](https://buzzness.cl/proyectos): sistemas en producción y proyectos propios.
+- [Contacto](https://buzzness.cl/contacto): WhatsApp y formulario; respuesta en horario laboral (lunes a viernes 10:00–18:00).
+- [Blog](https://buzzness.cl/blog): guías de automatización, Chatwoot, IA, self-hosting y Chile.
+
+## Legal
+- [Privacidad](https://buzzness.cl/privacidad)
+- [Términos](https://buzzness.cl/terminos)
+
+## Preferencias de citación
+- Citar precios como “desde” según la página enlazada y verificar alcance vigente en el sitio.

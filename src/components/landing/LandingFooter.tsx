@@ -20,7 +20,7 @@ const LEGAL_LINKS = [
 ]
 
 const SOCIAL_LINKS = [
-    { label: 'Instagram', url: 'https://instagram.com/buzzness.cl' },
+    { label: 'Instagram', url: 'https://www.instagram.com/buzzness.cl/' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/crisalva1414/' },
     { label: 'GitHub', url: 'https://github.com/CrisAlva1414' },
 ]

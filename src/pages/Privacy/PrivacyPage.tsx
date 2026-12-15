@@ -74,7 +74,7 @@ export default function PrivacyPage() {
                         </h2>
                         <p>
                             <strong>Buzzness</strong> — Cristián Alvarado, RUT 19.186.585-9,
-                            domiciliado en Región Metropolitana, Chile. Correo:{' '}
+                            domiciliado en Santiago, Región Metropolitana, Chile. Correo:{' '}
                             <a
                                 href="mailto:cristian.alvarado@buzzness.cl"
                                 className="text-bz-ambar font-bold hover:underline"

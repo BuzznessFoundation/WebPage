@@ -1,8 +1,8 @@
 /**
  * Catálogo de /servicios — fuente única del modelo de datos de la página.
  *
- * Los servicios de nivel 01/02 exponen precio de entrada ("desde").
- * Los especializados y las auditorías se coordinan por propuesta.
+ * Los SKU del catálogo histórico se cotizan por propuesta ("a cotizar").
+ * El precio de entrada vive solo en las 5 money pages.
  */
 
 export interface CatalogService {
@@ -35,7 +35,6 @@ export const primaryServices: CatalogService[] = [
             'Migración desde plantilla',
             'Velocidad y accesibilidad AA',
         ],
-        price: 'desde $200.000 + IVA',
         tag: 'WEB · PRODUCTO',
         tier: 'primary',
     },
@@ -48,7 +47,6 @@ export const primaryServices: CatalogService[] = [
             'Contenido estático, sin panel ni pagos',
             'Publicación en stores',
         ],
-        price: 'desde $800.000 + IVA',
         tag: 'IOS · ANDROID',
         tier: 'primary',
     },
@@ -62,7 +60,6 @@ export const primaryServices: CatalogService[] = [
             'Creativos',
             'Reporte de costo por conversación',
         ],
-        price: 'desde $120.000 + IVA/mes',
         tag: 'PUBLICIDAD · SOCIAL',
         tier: 'primary',
     },
@@ -71,7 +68,6 @@ export const primaryServices: CatalogService[] = [
         title: 'Google Ads',
         hook: 'Búsqueda con intención de compra. Cada peso rastreable.',
         includes: ['Keyword research', 'Search + Performance Max', 'Conversiones', 'Remarketing'],
-        price: 'desde $120.000 + IVA/mes',
         tag: 'PUBLICIDAD · SEARCH',
         tier: 'primary',
     },
@@ -83,7 +79,6 @@ export const implementationServices: CatalogService[] = [
         title: 'CRM y conversaciones',
         hook: 'Deja de buscar clientes entre tu teléfono, el correo y tres hojas de cálculo.',
         includes: ['Chatwoot + WhatsApp Business API', 'Bandeja única', 'Etiquetado y seguimiento'],
-        price: 'desde $180.000 + IVA',
         tag: 'CHATWOOT',
         tier: 'implementation',
     },
@@ -92,7 +87,6 @@ export const implementationServices: CatalogService[] = [
         title: 'Automatizaciones',
         hook: 'Que las tareas repetitivas las haga un robot a las 3 de la mañana.',
         includes: ['Flujos en n8n', 'Scripts a medida', 'Alertas cuando algo falla'],
-        price: 'desde $140.000 + IVA',
         tag: 'N8N · SCRIPTS',
         tier: 'implementation',
     },
@@ -101,7 +95,6 @@ export const implementationServices: CatalogService[] = [
         title: 'Analytics y medición',
         hook: 'Saber qué anuncio trajo clientes, no cuál tuvo más likes.',
         includes: ['GA4 y eventos de contacto', 'Dashboards propios', 'Atribución por canal'],
-        price: 'desde $90.000 + IVA',
         tag: 'GA4 · DASHBOARDS',
         tier: 'implementation',
     },
@@ -110,7 +103,6 @@ export const implementationServices: CatalogService[] = [
         title: 'Pasarelas de pago',
         hook: 'Cobrar en línea sin que se te escape un pago.',
         includes: ['Webpay / Mercado Pago', 'Cobros recurrentes', 'Conciliación'],
-        price: 'desde $120.000 + IVA',
         tag: 'WEBPAY · MERCADO PAGO',
         tier: 'implementation',
     },
@@ -123,7 +115,6 @@ export const implementationServices: CatalogService[] = [
             'Conciliación bancaria',
             'Exportación de datos para tu contador',
         ],
-        price: 'desde $250.000 + IVA',
         tag: 'SII · DTE',
         tier: 'implementation',
     },
@@ -132,7 +123,6 @@ export const implementationServices: CatalogService[] = [
         title: 'Correo transaccional y dominio',
         hook: 'Tus correos llegan a la bandeja, no al spam.',
         includes: ['Resend / SMTP propio', 'DNS y entregabilidad', 'Plantillas'],
-        price: 'desde $60.000 + IVA',
         tag: 'RESEND · SMTP',
         tier: 'implementation',
     },
@@ -141,7 +131,6 @@ export const implementationServices: CatalogService[] = [
         title: 'Optimización para IA (GEO)',
         hook: 'Que Google y los modelos de IA te citen bien.',
         includes: ['Contenido citable', 'Datos estructurados', 'Entidad de marca consistente'],
-        price: 'desde $100.000 + IVA',
         tag: 'GEO · SEO',
         tier: 'implementation',
     },
@@ -150,7 +139,6 @@ export const implementationServices: CatalogService[] = [
         title: 'Copywriting web',
         hook: 'Textos de landing con investigación de audiencia.',
         includes: ['Investigación de audiencia', 'Mensaje y oferta', 'Textos por sección'],
-        price: 'desde $80.000 + IVA',
         tag: 'COPY · CONVERSIÓN',
         tier: 'implementation',
     },
@@ -267,6 +255,8 @@ export function getServiceTier(slug: string): string | undefined {
  * mezclarlas con el catálogo histórico de SKU.
  */
 export const landingContactServices: Array<{ slug: string; title: string }> = [
+    { slug: 'pagina-web', title: 'Página web · desde $200.000' },
+    { slug: 'automatizacion', title: 'Automatización · desde $200.000 a $400.000' },
     { slug: 'crm-chatwoot', title: 'Chatwoot · desde $250.000' },
     { slug: 'ia-para-pymes', title: 'IA para pymes · desde $350.000' },
     { slug: 'infraestructura', title: 'Infraestructura · desde $250.000' },
@@ -312,24 +302,23 @@ export interface Faq {
 export const faqs: Faq[] = [
     {
         question: '¿Cuánto cuesta una página web?',
-        answer: 'Desde $200.000 + IVA una página de 3 o 4 secciones con botón de WhatsApp, mapa y dominio con SSL. Ese es el piso: una tienda con catálogo, un sitio corporativo con integraciones o un marketplace suben según lo que haya que construir. El precio se cierra por escrito antes de empezar, no después.',
+        answer: 'Una página de 3 o 4 secciones con botón de WhatsApp, mapa y dominio con SSL se cotiza por escrito. Ese es el piso: una tienda con catálogo, un sitio corporativo con integraciones o un marketplace suben según lo que haya que construir. El precio se cierra por escrito antes de empezar, no después.',
     },
     {
         question: '¿Ese precio es con IVA?',
         answer: 'No. Todos los precios publicados son netos, en pesos chilenos, y el IVA va aparte. Si preferís ver el total, se multiplica por 1,19 y te lo dejamos en la propuesta.',
     },
     {
-        question:
-            '¿Por qué una app móvil cuesta desde $800.000 y otras agencias cobran varios millones?',
+        question: '¿Por qué una app móvil sin backend se cotiza aparte?',
         answer: 'Porque no es lo mismo. Ese precio es una app sin backend: pantallas, navegación y contenido ya definido, sin panel, sin base de datos propia y sin pagos dentro de la app. Cuando el proyecto necesita backend, usuarios, administrador o integración con tus sistemas, cambia de categoría y se cotiza aparte.',
     },
     {
         question: '¿Qué puedo empezar con poco presupuesto?',
-        answer: 'El correo transaccional con dominio ($60.000 + IVA) o el copywriting de una landing ($80.000 + IVA). Si el problema es que no sabés qué está fallando, el diagnóstico técnico web es la forma más barata de averiguarlo antes de invertir en desarrollo.',
+        answer: 'El correo transaccional con dominio o el copywriting de una landing se cotizan por escrito. Si el problema es que no sabés qué está fallando, el diagnóstico técnico web es la forma más barata de averiguarlo antes de invertir en desarrollo.',
     },
     {
         question: '¿La gestión de anuncios incluye las fotos, los videos y los textos?',
-        answer: 'No. El fee desde $120.000 + IVA/mes es gestión: campañas, segmentación, eventos, optimización y reporte. El contenido (piezas, fotos, video, textos) se cotiza aparte, y la inversión publicitaria va siempre a tu nombre y aparte del fee. Si querés saberlo en dinero real: se mide costo por conversación, no likes.',
+        answer: 'No. La gestión de campañas se cotiza aparte del contenido (piezas, fotos, video, textos), y la inversión publicitaria va siempre a tu nombre y aparte del fee. Si querés saberlo en dinero real: se mide costo por conversación, no likes.',
     },
     {
         question: '¿Trabajan con WordPress, Shopify u Odoo?',
