@@ -1,12 +1,4 @@
-import {
-    useCallback,
-    useEffect,
-    useRef,
-    useState,
-    type FormEvent,
-    type ReactNode,
-    type Ref,
-} from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent, type Ref } from 'react'
 import { Link } from 'react-router-dom'
 import { ConsentBanner } from '@/components/ui/ConsentBanner'
 import { SeoMeta } from '@/components/ui/SeoMeta'
@@ -96,30 +88,6 @@ const ACTS: Act[] = [
     },
 ]
 
-const TIME_CARDS = [
-    { icon: 'person', text: 'Atender al cliente que sí está frente a vos.' },
-    { icon: 'sell', text: 'Salir a vender en vez de armar planillas.' },
-    { icon: 'clock', text: 'Cerrar el local a horario.' },
-    { icon: 'next', text: 'Emprender lo próximo.' },
-] as const
-
-const INCLUDES = [
-    'Diagnóstico del proceso actual.',
-    'De 1 a 3 flujos automatizados.',
-    'Integración con los sistemas que ya usás (tienda, boleta, bodega, WhatsApp, CRM).',
-    'Documentación, entrega y handover.',
-    '1 ronda de ajustes.',
-]
-
-const EXCLUDES = [
-    'Software a medida ni SaaS.',
-    'Soporte fuera de horario.',
-    'Pauta o publicidad.',
-    'Licencias de terceros.',
-    'Desarrollo ilimitado.',
-    'Conexión a un LLM (se cotiza aparte).',
-]
-
 /* ---------- utils / hooks ---------- */
 
 function canUseVideoScrub(): boolean {
@@ -149,54 +117,6 @@ function useVideoScrubMode() {
     }, [])
 
     return scrub
-}
-
-/* ---------- icons ---------- */
-
-const CARD_ICON_PATHS: Record<(typeof TIME_CARDS)[number]['icon'], ReactNode> = {
-    person: (
-        <>
-            <circle cx="12" cy="8" r="4" />
-            <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6" />
-        </>
-    ),
-    sell: (
-        <>
-            <path d="M4 9h16l-2-5H6L4 9Z" />
-            <path d="M6 9v10h12V9M9 13h6" />
-        </>
-    ),
-    clock: (
-        <>
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" />
-        </>
-    ),
-    next: (
-        <>
-            <path d="M12 3v4M12 17v4M4.9 6.3l2.8 2.8M16.3 14.9l2.8 2.8" />
-            <path d="M3 12h4M17 12h4M4.9 17.7l2.8-2.8M16.3 9.1l2.8-2.8" />
-            <circle cx="12" cy="12" r="3" />
-        </>
-    ),
-}
-
-function CardIcon({ name }: { name: (typeof TIME_CARDS)[number]['icon'] }) {
-    return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="square"
-            focusable="false"
-        >
-            {CARD_ICON_PATHS[name]}
-        </svg>
-    )
 }
 
 /* ---------- story: portada + overlay + static + scrub ---------- */
@@ -1184,7 +1104,7 @@ function LeadForm() {
             </p>
             <p className="auto-form-fallback">
                 ¿Preferís el formulario general?{' '}
-                <Link to="/contacto?servicio=automatizacion">Ir a contacto</Link>
+                <Link to="/contacto?servicio=automatizaciones">Ir a contacto</Link>
             </p>
         </>
     )
@@ -1215,215 +1135,21 @@ export default function AutomatizacionPage() {
                 <StorySection />
 
                 <section
-                    id="antes-despues"
-                    className="auto-section auto-compare"
-                    aria-labelledby="auto-compare-title"
-                >
-                    <div className="auto-wrap">
-                        <p className="auto-eyebrow">02 · ANTES / DESPUÉS</p>
-                        <h2 id="auto-compare-title" className="auto-h2">
-                            La misma compra, dos formas de resolverla.
-                        </h2>
-
-                        <div className="auto-compare__grid">
-                            <article className="auto-compare__col offset">
-                                <h3 className="auto-compare__label">Antes · a mano</h3>
-                                <ul className="auto-compare__list">
-                                    <li>Copiar el pedido a una planilla.</li>
-                                    <li>Entrar al sistema de boletas y tipear de nuevo.</li>
-                                    <li>Avisar a bodega por WhatsApp.</li>
-                                    <li>Acordarte de descontar el stock.</li>
-                                    <li>Reenviar el comprobante.</li>
-                                </ul>
-                                <p className="auto-compare__quote">
-                                    Cinco tareas. Cero ventas nuevas.
-                                </p>
-                            </article>
-
-                            <article className="auto-compare__col auto-compare__col--after">
-                                <h3 className="auto-compare__label">Después · con el flujo</h3>
-                                <ul className="auto-compare__list">
-                                    <li>La compra entra una vez.</li>
-                                    <li>La boleta, el stock y el aviso salen solos.</li>
-                                    <li>Vos recibís el resumen.</li>
-                                </ul>
-                                <p className="auto-compare__quote">
-                                    Cinco pasos. Una sola compra que ya estaba hecha.
-                                </p>
-                                <p className="auto-compare__line">
-                                    No es magia: es que tus sistemas se hablan entre sí.
-                                </p>
-                            </article>
-                        </div>
-                    </div>
-                </section>
-
-                <section
-                    id="como-funciona"
-                    className="auto-section auto-how"
-                    aria-labelledby="auto-how-title"
-                >
-                    <div className="auto-wrap">
-                        <p className="auto-eyebrow">03 · CÓMO FUNCIONA</p>
-                        <h2 id="auto-how-title" className="auto-h2">
-                            Un flujo simple entre sistemas que ya usás.
-                        </h2>
-
-                        <div className="auto-flow">
-                            <div className="auto-flow__diagram">
-                                <span className="auto-node auto-node--input">
-                                    Tienda · Formulario · WhatsApp
-                                </span>
-                                <span className="auto-flow__arrow" aria-hidden="true">
-                                    <span className="auto-flow__arrow-h">→</span>
-                                    <span className="auto-flow__arrow-v">↓</span>
-                                </span>
-                                <span className="auto-node auto-node--hub">
-                                    n8n · el que ordena
-                                </span>
-                                <span className="auto-flow__arrow" aria-hidden="true">
-                                    <span className="auto-flow__arrow-h">→</span>
-                                    <span className="auto-flow__arrow-v">↓</span>
-                                </span>
-                                <span className="auto-flow__outputs">
-                                    <span className="auto-node">Boleta</span>
-                                    <span className="auto-node">Bodega</span>
-                                    <span className="auto-node">WhatsApp</span>
-                                    <span className="auto-node">CRM</span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <ul className="auto-how__rules">
-                            {[
-                                'Cada paso queda registrado. Si uno falla, se reintenta y te avisa.',
-                                'Sin suscripciones nuevas: usamos lo que ya tenés o software open source.',
-                                'No hace falta cambiar tus sistemas: se conectan.',
-                            ].map((rule, index) => (
-                                <li key={rule} className="auto-rule">
-                                    <span className="auto-rule__num" aria-hidden="true">
-                                        {String(index + 1).padStart(2, '0')}
-                                    </span>
-                                    <p>{rule}</p>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </section>
-
-                <section
-                    id="tiempo"
-                    className="auto-section auto-time"
-                    aria-labelledby="auto-time-title"
-                >
-                    <div className="auto-wrap">
-                        <p className="auto-eyebrow">04 · LO QUE PODÉS HACER CON ESE TIEMPO</p>
-                        <h2 id="auto-time-title" className="auto-h2">
-                            Lo que podés hacer con ese tiempo.
-                        </h2>
-
-                        <div className="auto-time__grid">
-                            {TIME_CARDS.map((card) => (
-                                <article key={card.text} className="auto-time__card">
-                                    <span className="auto-time__icon" aria-hidden="true">
-                                        <CardIcon name={card.icon} />
-                                    </span>
-                                    <p>{card.text}</p>
-                                </article>
-                            ))}
-                        </div>
-
-                        <p className="auto-time__closing">
-                            El sistema hace el copiar-y-pegar.{' '}
-                            <span>Vos hacés lo que importa.</span>
-                        </p>
-                    </div>
-                </section>
-
-                <section
-                    id="precio"
-                    className="auto-section auto-scope"
-                    aria-labelledby="auto-scope-title"
-                >
-                    <div className="auto-wrap">
-                        <p className="auto-eyebrow">05 · QUÉ INCLUYE, QUÉ NO Y PRECIO</p>
-                        <h2 id="auto-scope-title" className="auto-h2">
-                            Alcance claro, precio por escrito.
-                        </h2>
-
-                        <div className="auto-scope__grid">
-                            <article className="auto-scope__col offset">
-                                <h3>Incluye</h3>
-                                <ul className="auto-scope__list">
-                                    {INCLUDES.map((item) => (
-                                        <li key={item}>
-                                            <span
-                                                className="auto-mark auto-mark--yes"
-                                                aria-hidden="true"
-                                            >
-                                                ✓
-                                            </span>
-                                            <span>{item}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </article>
-
-                            <article className="auto-scope__col offset">
-                                <h3>No incluye</h3>
-                                <ul className="auto-scope__list">
-                                    {EXCLUDES.map((item) => (
-                                        <li key={item}>
-                                            <span
-                                                className="auto-mark auto-mark--no"
-                                                aria-hidden="true"
-                                            >
-                                                ×
-                                            </span>
-                                            <span>{item}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </article>
-                        </div>
-
-                        <div className="auto-price">
-                            <p className="auto-price__label">Precio</p>
-                            <p className="auto-price__line">
-                                Desde $200.000 CLP · hasta $400.000 según pasos y sistemas · alcance
-                                por escrito.
-                            </p>
-                        </div>
-
-                        <div className="auto-scope__bottom">
-                            <div className="auto-no-do">
-                                <p className="auto-no-do__label">Qué no hago</p>
-                                <ul>
-                                    <li>No vendo IA por vender.</li>
-                                    <li>No armo chatbots que después nadie mantiene.</li>
-                                    <li>No te cambio los sistemas si no hace falta.</li>
-                                </ul>
-                            </div>
-                            <p className="auto-note">
-                                Ejemplo ilustrativo: cada integración depende de los sistemas que ya
-                                usás y se define en el diagnóstico.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <section
                     id="contacto"
                     className="auto-section auto-contact"
                     aria-labelledby="auto-contact-title"
                 >
                     <div className="auto-wrap">
-                        <p className="auto-eyebrow">06 · CIERRE</p>
+                        <p className="auto-eyebrow">CIERRE</p>
                         <div className="auto-contact__grid">
                             <div className="auto-contact__form offset">
                                 <h2 id="auto-contact-title">
                                     Contame qué proceso querés automatizar.
                                 </h2>
+                                <p className="auto-contact__price">
+                                    Desde $200.000 CLP · hasta $400.000 según pasos y sistemas ·
+                                    alcance por escrito.
+                                </p>
                                 <p className="auto-contact__sub">
                                     Te respondo a la brevedad. Sin formularios eternos.
                                 </p>
