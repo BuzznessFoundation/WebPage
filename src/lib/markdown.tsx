@@ -9,13 +9,26 @@ import { Fragment, type ReactNode } from 'react'
  * que permitiría inyectar nodos desde un CMS externo.
  *
  * Soporta: encabezados (#, ##, ###), párrafos, **negrita**, `código inline`,
- * listas con viñetas y numeradas, blockquotes, links [texto](url) (solo
- * http/https), fenced code blocks (```) y tablas GFM.
+ * listas con viñetas y numeradas, blockquotes, links [texto](url) (http/https
+ * externos, o internos relativos que empiezan con un único `/`), fenced code
+ * blocks (```) y tablas GFM.
  */
 
 const INLINE_PATTERN = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g
 
 const SAFE_URL = /^https?:\/\//
+// Un único `/` inicial (excluye `//host`); se rechazan además `\` y
+// caracteres de control para evitar variantes tipo `/\host`.
+const SAFE_INTERNAL = /^\/(?!\/)/
+
+function isSafeInternalUrl(url: string): boolean {
+    if (!SAFE_INTERNAL.test(url)) return false
+    for (let idx = 0; idx < url.length; idx++) {
+        const code = url.charCodeAt(idx)
+        if (url[idx] === '\\' || code <= 0x1f || code === 0x7f) return false
+    }
+    return true
+}
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
     return text.split(INLINE_PATTERN).map((part, i) => {
@@ -27,6 +40,17 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
                     href={link[2]}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="underline underline-offset-2 text-bz-ambar hover:text-bz-negro transition-colors"
+                >
+                    {renderInline(link[1], `${keyPrefix}-a-${i}`)}
+                </a>
+            )
+        }
+        if (link && isSafeInternalUrl(link[2])) {
+            return (
+                <a
+                    key={`${keyPrefix}-a-${i}`}
+                    href={link[2]}
                     className="underline underline-offset-2 text-bz-ambar hover:text-bz-negro transition-colors"
                 >
                     {renderInline(link[1], `${keyPrefix}-a-${i}`)}
