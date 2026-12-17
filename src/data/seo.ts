@@ -36,33 +36,33 @@ export const STATIC_SEO: SeoEntry[] = [
     },
     {
         path: '/pagina-web',
-        title: 'Página web para pymes en Chile | $200.000, 2 jornadas | Buzzness',
+        title: 'Página web en Chile para pymes: $200.000, 2 jornadas | Buzzness',
         description:
-            'Landing de una página o sitio corto de hasta 5 secciones. $200.000, 2 jornadas + 1 reunión. Medición, WhatsApp y el código en tus manos. Sin suscripciones.',
+            'Página web en Chile para pymes con precio cerrado: landing o sitio corto de hasta 5 secciones por $200.000. Medición, WhatsApp y el código en tus manos.',
     },
     {
         path: '/automatizacion',
-        title: 'Automatización para pymes en Chile | desde $200.000 | Buzzness',
+        title: 'Automatización para empresas y pymes en Chile | Buzzness',
         description:
-            'Conectamos Shopify, boleta, bodega y WhatsApp en un solo flujo. Desde $200.000, alcance por escrito. Ejemplo ilustrativo paso a paso.',
+            'Automatización de procesos para pymes en Chile: conectamos Shopify, boleta, bodega y WhatsApp en un solo flujo. Desde $200.000, alcance por escrito. Ejemplo ilustrativo.',
     },
     {
         path: '/crm-chatwoot',
-        title: 'Chatwoot en Chile para pymes | desde $250.000 | Buzzness',
+        title: 'CRM Chatwoot en Chile para pymes | desde $250.000 | Buzzness',
         description:
-            'Instalamos Chatwoot en tu servidor: WhatsApp, chat web e Instagram en una bandeja, con etapas y respaldo. Desde $250.000 CLP, hasta 5 usuarios. n=1.',
+            'CRM open source para pymes en Chile: instalamos Chatwoot en tu servidor con WhatsApp, chat web e Instagram en una bandeja. Desde $250.000, hasta 5 usuarios. n=1.',
     },
     {
         path: '/ia-para-pymes',
-        title: 'IA para pymes en Chile: desde $350.000 | Buzzness',
+        title: 'Implementar IA en tu pyme en Chile | desde $350.000 | Buzzness',
         description:
-            'Diagnóstico + un caso de IA acotado con tus datos. Desde $350.000 CLP, 1–2 semanas y alcance por escrito. Qué incluye, qué no y cómo se mide.',
+            'Cómo implementar IA en una pyme chilena: diagnóstico + un caso de uso acotado con tus datos. Desde $350.000 CLP, 1–2 semanas y alcance por escrito.',
     },
     {
         path: '/infraestructura',
-        title: 'NAS, backups y monitoreo para pymes en Chile | Buzzness',
+        title: 'Respaldo, NAS y monitoreo para pymes en Chile | Buzzness',
         description:
-            'Auditoría, setup y monitoreo para pymes en Chile. Desde $250.000 y continuidad de infraestructura desde $80.000/mes. Backups probados, inventario y accesos documentados. n=1.',
+            'Respaldo y monitoreo para pymes en Chile: auditoría, setup de NAS y backups probados. Desde $250.000 y continuidad de infraestructura desde $80.000/mes. Accesos documentados. n=1.',
     },
     {
         path: '/proyectos',

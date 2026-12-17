@@ -192,11 +192,13 @@ function CoverPanel({
             </div>
             <p className="auto-cover__eyebrow">AUTOMATIZACIÓN · PYME CHILENA</p>
             <h1 id="auto-cover-title" className="auto-cover__title">
-                Automatización para pymes en Chile: <mark>tu próxima compra se resuelve sola.</mark>
+                Automatización para pymes y empresas en Chile:{' '}
+                <mark>tu próxima compra se resuelve sola.</mark>
             </h1>
             <p className="auto-cover__lead">
-                Conectamos los sistemas que ya usás —tienda, boleta, bodega, WhatsApp— en un solo
-                flujo. Desde $200.000, precio cerrado por escrito.
+                Automatización de procesos pyme: conectamos los sistemas que ya usás —tienda,
+                boleta, bodega, WhatsApp— en un solo flujo. Desde $200.000, precio cerrado por
+                escrito.
             </p>
             <p className="auto-cover__price">Desde $200.000 · precio cerrado por escrito</p>
             <div className="auto-cover__actions">

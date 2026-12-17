@@ -184,7 +184,7 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
             {
                 '@type': 'Service',
                 '@id': `${BASE_URL}/pagina-web#service`,
-                name: 'Página web para pymes en Chile',
+                name: 'Página web en Chile para pymes',
                 serviceType: 'Diseño y desarrollo de página web',
                 description:
                     'Landing de una página o sitio corto de hasta 5 secciones (Inicio, Nosotros, Servicios, Blog, Contacto), responsive, con SEO on-page, medición, CTA de WhatsApp y formulario.',
@@ -224,7 +224,7 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
             {
                 '@type': 'Service',
                 '@id': `${BASE_URL}/automatizacion#service`,
-                name: 'Automatización para pymes en Chile',
+                name: 'Automatización para empresas y pymes en Chile',
                 serviceType: 'Automatización de procesos para pymes',
                 description:
                     'Conectamos tienda, boleta electrónica vía proveedor autorizado, bodega y WhatsApp en un solo flujo. Diagnóstico, 1 a 3 flujos, integración con los sistemas actuales, documentación y handover.',
@@ -348,7 +348,7 @@ const PAGE_STRUCTURED_DATA: Record<string, unknown> = {
             {
                 '@type': 'Service',
                 '@id': `${BASE_URL}/crm-chatwoot#service`,
-                name: 'Chatwoot en Chile para pymes',
+                name: 'CRM Chatwoot open source para pymes en Chile',
                 serviceType: 'Implementación de CRM Chatwoot',
                 description:
                     'Instalación de Chatwoot en tu servidor con WhatsApp, chat web e Instagram en una sola bandeja, etapas y etiquetas, hasta 5 usuarios, respaldo diario probado y capacitación. Implementación desde $250.000 CLP; Continuidad del CRM · $60.000 CLP/mes.',

@@ -41,12 +41,13 @@ export function HeroSection({ whatsappHref, active }: HeroSectionProps) {
                 <div className="pw-hero__copy">
                     <p className="bz-eyebrow">PÁGINA WEB · PYME CHILENA</p>
                     <h1 id="pw-hero-title" className="pw-hero__title">
-                        Página web para pymes en Chile: tu próxima web{' '}
+                        Página web en Chile para pymes: tu próxima web{' '}
                         <mark>no es una plantilla.</mark>
                     </h1>
                     <p className="pw-hero__lead">
-                        Landing de una página o sitio corto de hasta 5 secciones. La construimos en
-                        2 jornadas + 1 reunión. Con medición, WhatsApp y el código en tus manos.
+                        Si buscás una página web en Chile con precio claro: landing o sitio corto de
+                        hasta 5 secciones. La construimos en 2 jornadas + 1 reunión. Con medición,
+                        WhatsApp y el código en tus manos.
                     </p>
                     <div className="pw-hero__actions">
                         <Button

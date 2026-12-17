@@ -457,12 +457,16 @@ export default function CrmChatwootPage() {
                             </p>
                             <h1 id="crm-hero-title" className="crm-hero__title">
                                 Chatwoot en Chile:{' '}
-                                <mark>tu WhatsApp y el chat de tu web en una sola bandeja.</mark>
+                                <mark>
+                                    un CRM open source con tu WhatsApp, chat web e Instagram en una
+                                    sola bandeja.
+                                </mark>
                             </h1>
                             <p className="crm-hero__lead">
-                                Lo instalo en tu servidor, conecto WhatsApp, chat web e Instagram, y
-                                dejo cada conversación con etapa y responsable. Hasta 5 usuarios.
-                                Desde $250.000 CLP, alcance por escrito.
+                                CRM para pymes en Chile: lo instalo en tu servidor, conecto
+                                WhatsApp, chat web e Instagram, y dejo cada conversación con etapa y
+                                responsable. Hasta 5 usuarios. Desde $250.000 CLP, alcance por
+                                escrito.
                             </p>
                             <p className="crm-hero__price">
                                 Desde $250.000 · pago único · hasta 5 usuarios · Instagram incluido

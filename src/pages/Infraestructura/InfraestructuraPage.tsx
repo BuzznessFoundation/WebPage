@@ -438,13 +438,13 @@ export default function InfraestructuraPage() {
                     <div className="infra-wrap infra-hero__inner">
                         <p className="infra-hero__eyebrow">NAS · BACKUPS · MONITOREO · ACCESOS</p>
                         <h1 id="infra-hero-title" className="infra-hero__title">
-                            Infraestructura y continuidad para pymes en Chile: orden, respaldo y
-                            alguien que mira.
+                            Infraestructura y continuidad para pymes en Chile: orden, respaldo
+                            probado y alguien que mira.
                         </h1>
                         <p className="infra-hero__sub">
-                            Auditamos tu infraestructura, dejamos respaldos que se puedan restaurar,
-                            monitoreo y accesos documentados. Desde $250.000 CLP, alcance por
-                            escrito.
+                            Auditamos tu infraestructura (NAS, correo, backups), dejamos respaldos
+                            que se puedan restaurar, monitoreo y accesos documentados. Desde
+                            $250.000 CLP, alcance por escrito.
                         </p>
                         <div className="infra-hero__actions">
                             <a
