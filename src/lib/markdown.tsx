@@ -8,13 +8,13 @@ import { Fragment, type ReactNode } from 'react'
  * renderiza como texto literal. Por eso no se usa `dangerouslySetInnerHTML`,
  * que permitiría inyectar nodos desde un CMS externo.
  *
- * Soporta: encabezados (#, ##, ###), párrafos, **negrita**, `código inline`,
- * listas con viñetas y numeradas, blockquotes, links [texto](url) (http/https
- * externos, o internos relativos que empiezan con un único `/`), fenced code
- * blocks (```) y tablas GFM.
+ * Soporta: encabezados (#, ##, ###), párrafos, **negrita**, *énfasis*,
+ * `código inline`, listas con viñetas y numeradas, blockquotes, links
+ * [texto](url) (http/https externos, o internos relativos que empiezan con un
+ * único `/`), fenced code blocks (```) y tablas GFM.
  */
 
-const INLINE_PATTERN = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g
+const INLINE_PATTERN = /(\*\*[^*]+\*\*|\*[^*\s](?:[^*]*[^*\s])?\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g
 
 const SAFE_URL = /^https?:\/\//
 // Un único `/` inicial (excluye `//host`); se rechazan además `\` y
@@ -62,6 +62,21 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
                 <strong key={`${keyPrefix}-b-${i}`} className="font-bold text-bz-negro">
                     {part.slice(2, -2)}
                 </strong>
+            )
+        }
+        if (
+            part.startsWith('*') &&
+            !part.startsWith('**') &&
+            part.endsWith('*') &&
+            part.length > 2 &&
+            !/\s/.test(part[1]) &&
+            !/\s/.test(part[part.length - 2]) &&
+            !part.slice(1, -1).includes('*')
+        ) {
+            return (
+                <em key={`${keyPrefix}-em-${i}`} className="italic">
+                    {renderInline(part.slice(1, -1), `${keyPrefix}-em-${i}`)}
+                </em>
             )
         }
         if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {

@@ -2,9 +2,11 @@
  * Pull Contentful entries → generate src/data/*.ts
  * Run: npx tsx scripts/contentful-pull.ts
  * Requiere: CONTENTFUL_DELIVERY_ACCESS_TOKEN en .env.local
+ * Después del pull, Prettier formatea los archivos generados (si falla, el pull falla).
  */
 import { createClient } from 'contentful'
 import { config } from 'dotenv'
+import { execFileSync } from 'node:child_process'
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'fs'
 import { resolve } from 'path'
 
@@ -266,6 +268,16 @@ async function main() {
         pullBlogPosts(),
     ])
 
+    const writtenFiles = results.filter((r) => r.written).map((r) => r.fileName)
+    if (writtenFiles.length > 0) {
+        // Después del pull, Prettier: si falla, el pull falla (no se commitea
+        // un archivo generado sin formatear).
+        execFileSync('npx', ['prettier', '--write', ...writtenFiles.map((f) => `src/data/${f}`)], {
+            stdio: 'inherit',
+        })
+        console.log(`  ✓ prettier (${writtenFiles.length} file(s))`)
+    }
+
     const protectedFiles = results.filter((r) => !r.written)
     if (protectedFiles.length > 0) {
         console.error('\n⚠️  Guard anti-drift: archivos protegidos (NO se escribieron):')
@@ -275,14 +287,14 @@ async function main() {
             } else {
                 console.error(
                     `  • src/data/${r.fileName}: commiteado=${r.existing}, ` +
-                        `Contentful=${r.incoming}, se perderían=${r.existing - r.incoming}.`
+                        `Contentful=${r.incoming}, se perderían=${r.existing - r.incoming}.`,
                 )
             }
             console.error(`    ${r.reason}`)
         }
         console.error(
             `\n${protectedFiles.length} archivo(s) quedaron intactos. ` +
-                `Decidí a mano: sincronizar (actualizar Contentful/el archivo) o congelar.`
+                `Decidí a mano: sincronizar (actualizar Contentful/el archivo) o congelar.`,
         )
         process.exitCode = 1
         return

@@ -16,7 +16,7 @@ export const localBlogPosts: BlogPost[] = [
         excerpt:
             'Así pasé de perseguir clientes en hojas de cálculo a construir un tablero Kanban integrado con Chatwoot que etiqueta contactos automáticamente según su etapa de venta.',
         publishedAt: '2026-07-01T00:00:00.000Z',
-        tags: ['CRM', 'Chatwoot', 'Automatización', 'Python & FastAPI'],
+        tags: ['crm', 'chatwoot', 'automatizacion', 'python', 'fastapi'],
         body: [
             'La mayoría de las pequeñas empresas chilenas manejan sus clientes igual: WhatsApp para hablar, Excel para anotar y la memoria para no olvidar a quién llamar mañana. Funciona cuando tienes diez clientes. Cuando tienes cincuenta, se te empiezan a caer.',
             'El problema no es la herramienta. Es que ninguna de esas tres cosas habla con las otras. Lo que escribiste en Excel no le avisa a WhatsApp que ese cliente ya te pagó. Y tu memoria no te dice que hace tres semanas no hablas con alguien que estaba a punto de comprar.',
