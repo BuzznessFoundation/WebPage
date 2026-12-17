@@ -7,6 +7,7 @@
         "dev": "vite",
         "build": "tsc -b && vite build && tsx scripts/prerender-meta.ts && tsx scripts/prerender-body.ts",
         "lint": "eslint .",
+        "test": "tsx --tsconfig tsconfig.test.json --test tests/*.test.ts",
         "preview": "vite preview",
         "contentful:pull": "tsx scripts/contentful-pull.ts",
         "contentful:setup": "tsx scripts/contentful-setup.ts",
