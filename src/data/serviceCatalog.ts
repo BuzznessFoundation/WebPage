@@ -3,6 +3,9 @@
  *
  * Los SKU del catálogo histórico se cotizan por propuesta ("a cotizar").
  * El precio de entrada vive solo en las 5 money pages.
+ *
+ * `slug` es un identificador interno/estable del catálogo (keys y filtros),
+ * no una ruta ni URL pública; los nombres legacy se conservan a propósito.
  */
 
 export interface CatalogService {

@@ -185,9 +185,7 @@ calls.length = 0
 const anonymized = await runCleanup(client, cfg, cutoff, { apply: true, remove: false })
 assert.equal(anonymized.processed, 1)
 
-const updateCall = calls.find(
-    (call) => call.entityType === 'Entry' && call.action === 'update',
-)
+const updateCall = calls.find((call) => call.entityType === 'Entry' && call.action === 'update')
 assert.ok(updateCall)
 const updateFields = (updateCall.payload as EntryProps).fields
 assert.deepEqual(updateFields.nombre, { 'en-US': '[eliminado por retención]' })

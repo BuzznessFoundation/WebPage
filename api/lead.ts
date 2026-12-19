@@ -437,7 +437,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
         const value = process.env[name]?.trim()
         return value ? value : undefined
     }
-    const token = (readEnv('LEADS_CONTENTFUL_MANAGEMENT_TOKEN') ?? readEnv('CONTENTFUL_MANAGEMENT_TOKEN') ?? '').trim()
+    const token = (
+        readEnv('LEADS_CONTENTFUL_MANAGEMENT_TOKEN') ??
+        readEnv('CONTENTFUL_MANAGEMENT_TOKEN') ??
+        ''
+    ).trim()
     const spaceId = readEnv('LEADS_CONTENTFUL_SPACE_ID') ?? DEFAULT_SPACE_ID
     const environment = readEnv('LEADS_CONTENTFUL_ENVIRONMENT') ?? DEFAULT_ENVIRONMENT
     const contentType = readEnv('LEADS_CONTENTFUL_CONTENT_TYPE') ?? DEFAULT_CONTENT_TYPE

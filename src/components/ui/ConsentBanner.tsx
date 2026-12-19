@@ -58,10 +58,9 @@ export function ConsentBanner() {
         >
             <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-bz-sm px-bz-md py-bz-md md:flex-row md:items-center md:justify-between">
                 <p className="max-w-[720px] font-body text-bz-xs leading-[1.6] text-bz-beige/80">
-                    Usamos cookies y almacenamiento local, y cookies de terceros (Meta, Google)
-                    para medir tráfico y conversiones. Podés aceptar solo la medición
-                    (analytics) sin publicidad, aceptar todas o quedarte solo con las
-                    necesarias. Más detalles en la{' '}
+                    Usamos cookies y almacenamiento local, y cookies de terceros (Meta, Google) para
+                    medir tráfico y conversiones. Podés aceptar solo la medición (analytics) sin
+                    publicidad, aceptar todas o quedarte solo con las necesarias. Más detalles en la{' '}
                     <Link
                         to="/privacidad"
                         className="font-bold text-bz-ambar underline-offset-2 hover:underline"
