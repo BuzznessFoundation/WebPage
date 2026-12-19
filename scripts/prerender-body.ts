@@ -104,6 +104,7 @@ import { STATIC_SEO, blogSeo } from '../src/data/seo.ts'
 import type { SeoEntry } from '../src/data/seo.ts'
 import { allBlogPosts } from '../src/data/blog.ts'
 import { sanitizeLog } from '../src/data/sanitizeLog.ts'
+import { findSnapshotViolations } from './snapshot-violations.ts'
 
 const DIST = resolve('dist')
 const DIST_ROOT = DIST + sep
@@ -167,9 +168,7 @@ const contentTypeFor = (filePath: string): string =>
 function startServer(): Promise<Server> {
     const server = createServer((req, res) => {
         try {
-            const pathname = decodeURIComponent(
-                new URL(req.url ?? '/', `http://${HOST}`).pathname,
-            )
+            const pathname = decodeURIComponent(new URL(req.url ?? '/', `http://${HOST}`).pathname)
             const requested = resolve(DIST, '.' + pathname)
             const withinDist = requested === DIST || requested.startsWith(DIST_ROOT)
 
@@ -207,33 +206,9 @@ function startServer(): Promise<Server> {
     })
 }
 
-interface SnapshotViolation {
-    label: string
-    pattern: RegExp
-}
-
-/**
- * Patrones prohibidos dentro del `#root` renderizado.
- *
- * Se detectan, no se corrigen: limpiar con regex da falsa sensación de control
- * (no cubre `on*`, `javascript:`, `<iframe>`, `<object>`, `srcdoc`, etc.). Si
- * algo de esto aparece, el render cambió y hay que revisarlo en el origen.
- */
-const SNAPSHOT_VIOLATIONS: SnapshotViolation[] = [
-    { label: '<script>', pattern: /<script\b/i },
-    { label: 'atributo de evento inline (on*="")', pattern: /\son[a-z]+\s*=/i },
-    {
-        label: 'javascript: en href/src',
-        pattern: /\b(?:href|src)\s*=\s*(?:"[^"]*javascript:|'[^']*javascript:|[^\s>]*javascript:)/i,
-    },
-    { label: 'data-seo= (head filtrado al body)', pattern: /data-seo\s*=/i },
-]
-
 /** Falla si el snapshot contiene HTML que no debería llegar al HTML estático. */
 function assertSnapshotSafe(routePath: string, body: string): void {
-    const found = SNAPSHOT_VIOLATIONS.filter(({ pattern }) => pattern.test(body)).map(
-        ({ label }) => label,
-    )
+    const found = findSnapshotViolations(body)
     if (found.length === 0) return
     throw new Error(
         `prerender-body: la ruta "${sanitizeLog(routePath)}" contiene HTML no permitido en #root: ` +
@@ -342,8 +317,7 @@ function injectRoot(html: string, body: string): string {
     throw new Error('prerender-body: <div id="root"> sin cierre en el HTML')
 }
 
-const countMatches = (value: string, pattern: RegExp): number =>
-    (value.match(pattern) ?? []).length
+const countMatches = (value: string, pattern: RegExp): number => (value.match(pattern) ?? []).length
 
 const textWords = (body: string): string[] =>
     body
@@ -597,9 +571,7 @@ async function main(): Promise<void> {
                     }),
             )
 
-            const raw = await page.evaluate(
-                () => document.getElementById('root')?.innerHTML ?? '',
-            )
+            const raw = await page.evaluate(() => document.getElementById('root')?.innerHTML ?? '')
             if (raw.trim() === '') {
                 throw new Error('el #root renderizado quedó vacío')
             }

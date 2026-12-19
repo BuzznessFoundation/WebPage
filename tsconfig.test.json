@@ -21,5 +21,11 @@
         "erasableSyntaxOnly": true,
         "noFallthroughCasesInSwitch": true
     },
-    "include": ["tests", "src/lib/markdown.tsx", "src/lib/utm.ts"]
+    "include": [
+        "tests",
+        "src/lib/markdown.tsx",
+        "src/lib/utm.ts",
+        "scripts/snapshot-violations.ts",
+        "scripts/safe-child-env.ts"
+    ]
 }
