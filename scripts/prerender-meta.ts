@@ -590,61 +590,38 @@ const serializeJsonLd = (value: unknown): string => JSON.stringify(value).replac
 const escapeAttr = (value: string): string =>
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-/** Prioridad de cada ruta estática en el sitemap. */
-const SITEMAP_PRIORITY: Record<string, string> = {
-    '/': '1.0',
-    '/servicios': '0.9',
-    '/pagina-web': '0.9',
-    '/automatizacion': '0.9',
-    '/crm-chatwoot': '0.9',
-    '/ia-para-pymes': '0.9',
-    '/infraestructura': '0.9',
-    '/proyectos': '0.8',
-    '/sobre-mi': '0.8',
-    '/contacto': '0.8',
-    '/blog': '0.7',
-    '/privacidad': '0.3',
-    '/terminos': '0.3',
+interface StaticSitemapMeta {
+    priority: string
+    lastmod: string
+}
+
+/**
+ * Prioridad y fecha de última modificación de cada ruta estática en el
+ * sitemap. Ambas son obligatorias: una ruta nueva sin metadata rompe el build.
+ */
+const STATIC_SITEMAP_META: Record<string, StaticSitemapMeta> = {
+    '/': { priority: '1.0', lastmod: '2026-12-15' },
+    '/servicios': { priority: '0.9', lastmod: '2026-12-15' },
+    '/pagina-web': { priority: '0.9', lastmod: '2026-12-15' },
+    '/automatizacion': { priority: '0.9', lastmod: '2026-12-15' },
+    '/crm-chatwoot': { priority: '0.9', lastmod: '2026-12-15' },
+    '/ia-para-pymes': { priority: '0.9', lastmod: '2026-12-15' },
+    '/infraestructura': { priority: '0.9', lastmod: '2026-12-15' },
+    '/proyectos': { priority: '0.8', lastmod: '2026-12-15' },
+    '/sobre-mi': { priority: '0.8', lastmod: '2026-12-15' },
+    '/contacto': { priority: '0.8', lastmod: '2026-12-15' },
+    '/blog': { priority: '0.7', lastmod: '2026-12-15' },
+    '/privacidad': { priority: '0.3', lastmod: '2026-12-14' },
+    '/terminos': { priority: '0.3', lastmod: '2026-12-14' },
 }
 const BLOG_POST_PRIORITY = '0.6'
 const SITEMAP_DATE = /^(\d{4}-\d{2}-\d{2})(?:T|$)/
-
-/** Fecha de última modificación de cada ruta estática (W3C YYYY-MM-DD). */
-const STATIC_LAST_MOD: Record<string, string> = {
-    '/': '2026-12-15',
-    '/servicios': '2026-12-15',
-    '/pagina-web': '2026-12-15',
-    '/automatizacion': '2026-12-15',
-    '/crm-chatwoot': '2026-12-15',
-    '/ia-para-pymes': '2026-12-15',
-    '/infraestructura': '2026-12-15',
-    '/sobre-mi': '2026-12-15',
-    '/proyectos': '2026-12-15',
-    '/contacto': '2026-12-15',
-    '/blog': '2026-12-15',
-    '/privacidad': '2026-12-14',
-    '/terminos': '2026-12-14',
-}
 
 const postPublishedAt = new Map(
     allBlogPosts.map((post) => [`/blog/${post.slug}`, post.publishedAt]),
 )
 
-function sitemapPriority(path: string): string {
-    if (path.startsWith('/blog/')) return BLOG_POST_PRIORITY
-    const priority = SITEMAP_PRIORITY[path]
-    // Una ruta estática nueva sin prioridad explícita debe romper el build en
-    // vez de publicarse con un valor inventado.
-    if (priority === undefined) {
-        throw new Error(`prerender: falta prioridad de sitemap para "${sanitizeLog(path)}"`)
-    }
-    return priority
-}
-
-/** Fecha ISO 8601 (solo fecha) del post o de la ruta estática, si existe. */
-function sitemapLastMod(path: string): string | undefined {
-    const raw = postPublishedAt.get(path) ?? STATIC_LAST_MOD[path]
-    if (raw === undefined) return undefined
+function parseSitemapDate(path: string, raw: string): string {
     const match = SITEMAP_DATE.exec(raw)
     const date = match?.[1]
     const parsed = date === undefined ? undefined : new Date(`${date}T00:00:00Z`)
@@ -661,15 +638,36 @@ function sitemapLastMod(path: string): string | undefined {
     return date
 }
 
+function sitemapMetaFor(path: string): StaticSitemapMeta {
+    if (path.startsWith('/blog/')) {
+        const raw = postPublishedAt.get(path)
+        if (raw === undefined) {
+            throw new Error(`prerender: falta lastmod de sitemap para "${sanitizeLog(path)}"`)
+        }
+        return { priority: BLOG_POST_PRIORITY, lastmod: parseSitemapDate(path, raw) }
+    }
+
+    const meta = STATIC_SITEMAP_META[path]
+    // Una ruta estática nueva sin prioridad o sin lastmod explícitos debe romper
+    // el build en vez de publicarse con metadata incompleta.
+    if (meta === undefined || meta.priority === undefined) {
+        throw new Error(`prerender: falta prioridad de sitemap para "${sanitizeLog(path)}"`)
+    }
+    if (meta.lastmod === undefined) {
+        throw new Error(`prerender: falta lastmod de sitemap para "${sanitizeLog(path)}"`)
+    }
+    return { priority: meta.priority, lastmod: parseSitemapDate(path, meta.lastmod) }
+}
+
 function buildSitemap(entries: SeoEntry[]): string {
     const urls = entries.map(({ path }) => {
         const loc = `${BASE_URL}${path === '/' ? '/' : path}`
-        const lastmod = sitemapLastMod(path)
+        const { priority, lastmod } = sitemapMetaFor(path)
         return [
             '  <url>',
             `    <loc>${escapeAttr(loc)}</loc>`,
-            ...(lastmod === undefined ? [] : [`    <lastmod>${lastmod}</lastmod>`]),
-            `    <priority>${sitemapPriority(path)}</priority>`,
+            `    <lastmod>${lastmod}</lastmod>`,
+            `    <priority>${priority}</priority>`,
             '  </url>',
         ].join('\n')
     })

@@ -14,12 +14,13 @@ import { Fragment, type ReactNode } from 'react'
  * único `/`), fenced code blocks (```) y tablas GFM.
  */
 
-const INLINE_PATTERN = /(\*\*[^*]+\*\*|\*[^*\s](?:[^*]*[^*\s])?\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g
-
 const SAFE_URL = /^https?:\/\//
 // Un único `/` inicial (excluye `//host`); se rechazan además `\` y
 // caracteres de control para evitar variantes tipo `/\host`.
 const SAFE_INTERNAL = /^\/(?!\/)/
+
+const MAX_EMPHASIS_DEPTH = 16
+const MAX_EMPHASIS_MATCHES = 2000
 
 function isSafeInternalUrl(url: string): boolean {
     if (!SAFE_INTERNAL.test(url)) return false
@@ -30,67 +31,352 @@ function isSafeInternalUrl(url: string): boolean {
     return true
 }
 
+interface InlineText {
+    type: 'text'
+    value: string
+}
+
+interface InlineCode {
+    type: 'code'
+    value: string
+}
+
+interface InlineLink {
+    type: 'link'
+    label: string
+    url: string
+    external: boolean
+}
+
+interface InlineDelimiter {
+    type: 'delimiter'
+    length: number
+    originalLength: number
+    canOpen: boolean
+    canClose: boolean
+}
+
+type InlineToken = InlineText | InlineCode | InlineLink | InlineDelimiter
+
+interface InlineMatch {
+    openIdx: number
+    closeIdx: number
+    type: 'em' | 'strong'
+}
+
+/**
+ * Tokeniza el texto inline. Los runs de `*` de 1–3 forman delimitadores
+ * potenciales; los de 4 o más quedan literales (`****` no abre énfasis).
+ * Código inline y links se tratan como atómicos.
+ */
+function tokenizeInline(text: string): InlineToken[] {
+    const tokens: InlineToken[] = []
+    let buffer = ''
+    let i = 0
+    let skipLinkSearchUntil = 0
+    let nextStop: number[] | null = null
+
+    const flush = () => {
+        if (buffer !== '') {
+            tokens.push({ type: 'text', value: buffer })
+            buffer = ''
+        }
+    }
+
+    // Próximo `)` o whitespace desde cada posición, precomputado una sola vez
+    // para que cada intento de link sea O(1) amortizado (sin escanear a EOF).
+    const getNextStop = (start: number): number => {
+        if (nextStop === null) {
+            nextStop = new Array<number>(text.length + 1)
+            nextStop[text.length] = text.length
+            for (let j = text.length - 1; j >= 0; j -= 1) {
+                const ch = text[j]
+                nextStop[j] = ch === ')' || /\s/.test(ch) ? j : nextStop[j + 1]
+            }
+        }
+        return nextStop[start]
+    }
+
+    while (i < text.length) {
+        const char = text[i]
+
+        if (char === '`') {
+            const end = text.indexOf('`', i + 1)
+            if (end > i + 1) {
+                flush()
+                tokens.push({ type: 'code', value: text.slice(i + 1, end) })
+                i = end + 1
+                continue
+            }
+        }
+
+        if (char === '[' && i >= skipLinkSearchUntil) {
+            const closeLabel = text.indexOf(']', i + 1)
+            if (closeLabel === -1) {
+                // No hay `]` en el resto: ningún `[` posterior puede formar link.
+                skipLinkSearchUntil = text.length + 1
+            } else if (closeLabel > i + 1 && text[closeLabel + 1] === '(') {
+                const urlStart = closeLabel + 2
+                const stop = getNextStop(urlStart)
+                if (stop > urlStart && text[stop] === ')') {
+                    flush()
+                    const label = text.slice(i + 1, closeLabel)
+                    const url = text.slice(urlStart, stop)
+                    if (SAFE_URL.test(url)) {
+                        tokens.push({ type: 'link', label, url, external: true })
+                    } else if (isSafeInternalUrl(url)) {
+                        tokens.push({ type: 'link', label, url, external: false })
+                    } else {
+                        tokens.push({ type: 'text', value: text.slice(i, stop + 1) })
+                    }
+                    i = stop + 1
+                    continue
+                }
+                skipLinkSearchUntil = stop === text.length ? text.length + 1 : closeLabel + 1
+            } else {
+                skipLinkSearchUntil = closeLabel + 1
+            }
+        }
+
+        if (char === '*') {
+            let end = i
+            while (end < text.length && text[end] === '*') end += 1
+            const length = end - i
+            flush()
+            if (length > 3) {
+                tokens.push({ type: 'text', value: text.slice(i, end) })
+            } else {
+                const prev = i > 0 ? text[i - 1] : ''
+                const next = end < text.length ? text[end] : ''
+                tokens.push({
+                    type: 'delimiter',
+                    length,
+                    originalLength: length,
+                    canOpen: next !== '' && !/\s/.test(next),
+                    canClose: prev !== '' && !/\s/.test(prev),
+                })
+            }
+            i = end
+            continue
+        }
+
+        buffer += char
+        i += 1
+    }
+
+    flush()
+    return tokens
+}
+
+function canMatchEmphasis(opener: InlineDelimiter, closer: InlineDelimiter): boolean {
+    // Regla de 3 de CommonMark: si alguno de los runs puede abrir y cerrar a
+    // la vez, no se emparejan longitudes cuya suma sea múltiplo de 3 salvo que
+    // ambas sean múltiplos de 3. Evita que un cierre de 1 parta un opener de 2.
+    if (!opener.canClose && !closer.canOpen) return true
+    const sum = opener.length + closer.length
+    if (sum % 3 !== 0) return true
+    return opener.length % 3 === 0 && closer.length % 3 === 0
+}
+
+function fenwickQuery(tree: Int32Array, index: number): number {
+    let max = 0
+    for (let i = index; i > 0; i -= i & -i) {
+        if (tree[i] > max) max = tree[i]
+    }
+    return max
+}
+
+function fenwickUpdate(tree: Int32Array, index: number, value: number): void {
+    for (let i = index; i < tree.length; i += i & -i) {
+        if (value > tree[i]) tree[i] = value
+    }
+}
+
+/**
+ * Empareja runs de `*` con una pila estricta (LIFO): solo el opener más
+ * reciente puede cerrarse; si es incompatible, el closer queda literal para no
+ * cruzar matches. Un run puede cerrar parte de su longitud y seguir disponible
+ * para el mismo opener. La profundidad real de anidamiento y la cantidad de
+ * matches se acotan para que entradas hostiles no generen árboles gigantes.
+ */
+function matchEmphasis(tokens: InlineToken[]): InlineMatch[] {
+    const matches: InlineMatch[] = []
+    const openers: number[] = []
+    const depthTree = new Int32Array(tokens.length + 1)
+
+    for (let idx = 0; idx < tokens.length; idx += 1) {
+        if (matches.length >= MAX_EMPHASIS_MATCHES) break
+        const token = tokens[idx]
+        if (token.type !== 'delimiter') continue
+
+        if (token.canClose) {
+            while (token.length > 0 && matches.length < MAX_EMPHASIS_MATCHES) {
+                const openerIdx = openers.length > 0 ? openers[openers.length - 1] : -1
+                if (openerIdx === -1) break
+                const opener = tokens[openerIdx] as InlineDelimiter
+                if (!canMatchEmphasis(opener, token)) break
+
+                const depthIndex = tokens.length - openerIdx
+                const depth = fenwickQuery(depthTree, depthIndex) + 1
+                if (depth > MAX_EMPHASIS_DEPTH) break
+
+                const useDelims = opener.length >= 2 && token.length >= 2 ? 2 : 1
+                matches.push({
+                    openIdx: openerIdx,
+                    closeIdx: idx,
+                    type: useDelims === 2 ? 'strong' : 'em',
+                })
+                fenwickUpdate(depthTree, depthIndex, depth)
+                opener.length -= useDelims
+                token.length -= useDelims
+                if (opener.length === 0) openers.pop()
+            }
+        }
+
+        if (token.canOpen && token.length > 0 && matches.length < MAX_EMPHASIS_MATCHES) {
+            openers.push(idx)
+        }
+    }
+
+    return matches
+}
+
+function matchesAreWellNested(tokens: InlineToken[], matches: InlineMatch[]): boolean {
+    const opensByToken = new Map<number, number[]>()
+    const closesByToken = new Map<number, number[]>()
+    matches.forEach((match, matchId) => {
+        const opens = opensByToken.get(match.openIdx) ?? []
+        opens.push(matchId)
+        opensByToken.set(match.openIdx, opens)
+        const closes = closesByToken.get(match.closeIdx) ?? []
+        closes.push(matchId)
+        closesByToken.set(match.closeIdx, closes)
+    })
+
+    const stack: number[] = []
+    for (let idx = 0; idx < tokens.length; idx += 1) {
+        for (const matchId of [...(closesByToken.get(idx) ?? [])].sort((a, b) => a - b)) {
+            if (stack.pop() !== matchId) return false
+        }
+        for (const matchId of [...(opensByToken.get(idx) ?? [])].sort((a, b) => b - a)) {
+            stack.push(matchId)
+        }
+    }
+    return stack.length === 0
+}
+
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
-    return text.split(INLINE_PATTERN).map((part, i) => {
-        const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
-        if (link && SAFE_URL.test(link[2])) {
-            return (
+    const tokens = tokenizeInline(text)
+    let matches = matchEmphasis(tokens)
+    if (!matchesAreWellNested(tokens, matches)) {
+        // Red de seguridad: si un emparejamiento inválido escapara, renderizar
+        // todo el énfasis como literal en vez de romper el build.
+        for (const token of tokens) {
+            if (token.type === 'delimiter') token.length = token.originalLength
+        }
+        matches = []
+    }
+
+    const opensByToken = new Map<number, number[]>()
+    const closesByToken = new Map<number, number[]>()
+    matches.forEach((match, matchId) => {
+        const opens = opensByToken.get(match.openIdx) ?? []
+        opens.push(matchId)
+        opensByToken.set(match.openIdx, opens)
+        const closes = closesByToken.get(match.closeIdx) ?? []
+        closes.push(matchId)
+        closesByToken.set(match.closeIdx, closes)
+    })
+
+    const root: ReactNode[] = []
+    const stack: Array<{
+        matchId: number
+        type: 'em' | 'strong'
+        children: ReactNode[]
+    }> = []
+    const currentChildren = () => (stack.length > 0 ? stack[stack.length - 1].children : root)
+
+    for (let idx = 0; idx < tokens.length; idx += 1) {
+        const token = tokens[idx]
+
+        // Cierres: el interno (creado antes) cierra primero.
+        const closing = [...(closesByToken.get(idx) ?? [])].sort((a, b) => a - b)
+        for (const matchId of closing) {
+            const frame = stack.pop()
+            if (frame === undefined || frame.matchId !== matchId) continue
+            const children = frame.children
+            currentChildren().push(
+                frame.type === 'strong' ? (
+                    <strong key={`${keyPrefix}-b-${matchId}`} className="font-bold text-bz-negro">
+                        {children}
+                    </strong>
+                ) : (
+                    <em key={`${keyPrefix}-em-${matchId}`} className="italic">
+                        {children}
+                    </em>
+                ),
+            )
+        }
+
+        if (token.type === 'delimiter') {
+            if (token.length > 0) {
+                currentChildren().push(
+                    <Fragment key={`${keyPrefix}-d-${idx}`}>{'*'.repeat(token.length)}</Fragment>,
+                )
+            }
+            // Aperturas: la más externa (creada después) abre primero.
+            const opening = [...(opensByToken.get(idx) ?? [])].sort((a, b) => b - a)
+            for (const matchId of opening) {
+                const match = matches[matchId]
+                stack.push({ matchId, type: match.type, children: [] })
+            }
+            continue
+        }
+
+        if (token.type === 'text') {
+            currentChildren().push(<Fragment key={`${keyPrefix}-t-${idx}`}>{token.value}</Fragment>)
+            continue
+        }
+
+        if (token.type === 'code') {
+            currentChildren().push(
+                <code
+                    key={`${keyPrefix}-c-${idx}`}
+                    className="font-mono text-[0.9em] text-bz-negro bg-bz-negro/5 border border-bz-negro/15 rounded-[4px] px-[5px] py-[1px]"
+                >
+                    {token.value}
+                </code>,
+            )
+            continue
+        }
+
+        const linkChildren = renderInline(token.label, `${keyPrefix}-a-${idx}`)
+        if (token.external) {
+            currentChildren().push(
                 <a
-                    key={`${keyPrefix}-a-${i}`}
-                    href={link[2]}
+                    key={`${keyPrefix}-a-${idx}`}
+                    href={token.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline underline-offset-2 text-bz-ambar hover:text-bz-negro transition-colors"
                 >
-                    {renderInline(link[1], `${keyPrefix}-a-${i}`)}
-                </a>
+                    {linkChildren}
+                </a>,
             )
-        }
-        if (link && isSafeInternalUrl(link[2])) {
-            return (
+        } else {
+            currentChildren().push(
                 <a
-                    key={`${keyPrefix}-a-${i}`}
-                    href={link[2]}
+                    key={`${keyPrefix}-a-${idx}`}
+                    href={token.url}
                     className="underline underline-offset-2 text-bz-ambar hover:text-bz-negro transition-colors"
                 >
-                    {renderInline(link[1], `${keyPrefix}-a-${i}`)}
-                </a>
+                    {linkChildren}
+                </a>,
             )
         }
-        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-            return (
-                <strong key={`${keyPrefix}-b-${i}`} className="font-bold text-bz-negro">
-                    {part.slice(2, -2)}
-                </strong>
-            )
-        }
-        if (
-            part.startsWith('*') &&
-            !part.startsWith('**') &&
-            part.endsWith('*') &&
-            part.length > 2 &&
-            !/\s/.test(part[1]) &&
-            !/\s/.test(part[part.length - 2]) &&
-            !part.slice(1, -1).includes('*')
-        ) {
-            return (
-                <em key={`${keyPrefix}-em-${i}`} className="italic">
-                    {renderInline(part.slice(1, -1), `${keyPrefix}-em-${i}`)}
-                </em>
-            )
-        }
-        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
-            return (
-                <code
-                    key={`${keyPrefix}-c-${i}`}
-                    className="font-mono text-[0.9em] text-bz-negro bg-bz-negro/5 border border-bz-negro/15 rounded-[4px] px-[5px] py-[1px]"
-                >
-                    {part.slice(1, -1)}
-                </code>
-            )
-        }
-        return <Fragment key={`${keyPrefix}-t-${i}`}>{part}</Fragment>
-    })
+    }
+
+    return root
 }
 
 const isHeading = (line: string) => /^#{1,3}\s+/.test(line)
