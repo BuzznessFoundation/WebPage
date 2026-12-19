@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { getConsent, setConsent } from '@/lib/consent'
 import { initAnalytics, trackPageView } from '@/lib/analytics'
@@ -30,6 +30,7 @@ const buttonBase =
 export function ConsentBanner() {
     const [mounted, setMounted] = useState(false)
     const [visible, setVisible] = useState(() => getConsent() === null)
+    const bannerRef = useRef<HTMLDivElement>(null)
     const { pathname } = useLocation()
 
     useEffect(() => {
@@ -39,6 +40,34 @@ export function ConsentBanner() {
         const frame = requestAnimationFrame(() => setMounted(true))
         return () => cancelAnimationFrame(frame)
     }, [])
+
+    // Expone la altura real del banner (incluye wrapping/responsive) para que
+    // las páginas con CTA fijo abajo reserven espacio mientras esté visible.
+    // useLayoutEffect evita un frame con el hueco viejo al montar/desmontar.
+    useLayoutEffect(() => {
+        if (!mounted || !visible || window.__bzPrerender) return
+        const banner = bannerRef.current
+        if (!banner) return
+        const root = document.documentElement
+        const apply = () => {
+            const height = Math.ceil(banner.getBoundingClientRect().height)
+            root.style.setProperty('--consent-banner-height', `${height}px`)
+            root.setAttribute('data-consent-banner', 'visible')
+        }
+        apply()
+        let observer: ResizeObserver | undefined
+        if (typeof ResizeObserver !== 'undefined') {
+            observer = new ResizeObserver(apply)
+            observer.observe(banner)
+        }
+        window.addEventListener('resize', apply)
+        return () => {
+            observer?.disconnect()
+            window.removeEventListener('resize', apply)
+            root.style.removeProperty('--consent-banner-height')
+            root.removeAttribute('data-consent-banner')
+        }
+    }, [mounted, visible])
 
     if (!mounted) return null
     if (!visible) return null
@@ -52,6 +81,7 @@ export function ConsentBanner() {
 
     return (
         <div
+            ref={bannerRef}
             role="dialog"
             aria-label="Preferencias de cookies"
             className="fixed bottom-0 left-0 right-0 z-[100] border-t border-bz-ambar bg-bz-negro text-bz-beige"
