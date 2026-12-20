@@ -1,0 +1,6 @@
+/* Fallback sin JS para /pagina-web: evita contenido con opacity 0. */
+.pagina-web [data-reveal],
+.pagina-web [data-chapter] > .chapter-inner {
+    opacity: 1 !important;
+    transform: none !important;
+}

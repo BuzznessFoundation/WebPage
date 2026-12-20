@@ -81,16 +81,19 @@
  *   bloquee el envío. `script-src` no lleva `'unsafe-inline'`: el JSON-LD del
  *   prerender es un bloque de datos `application/ld+json` (no ejecutable) y el
  *   build no genera `<script>` inline ejecutables. Nunca se agrega `'unsafe-eval'`.
- * - `style-src 'self' 'unsafe-inline'`: el hero escribe `style` inline en SVG y
- *   custom properties; Google Fonts y Font Awesome se sirven como hojas
- *   externas, por eso sus orígenes están en la lista.
- * - `font-src` incluye `fonts.gstatic.com` (archivos de Google Fonts) y
- *   `cdnjs.cloudflare.com` (webfonts de Font Awesome), más `data:` por si una
- *   fuente viaja embebida.
+ * - `style-src 'self' https://cdnjs.cloudflare.com` y `style-src-elem` igual:
+ *   hojas externas propias y de Font Awesome, sin `'unsafe-inline'`. Los
+ *   atributos `style` de React (hero SVG, custom properties, animaciones) se
+ *   habilitan acotados con `style-src-attr 'unsafe-inline'`; no hay `<style>`
+ *   inline en el build (el fallback no-JS es `/nojs.css`).
+ * - `font-src 'self' data: https://cdnjs.cloudflare.com`: las fuentes
+ *   (Anton, Darker Grotesque, Dela Gothic One, JetBrains Mono) son self-hosted
+ *   y Font Awesome sirve sus webfonts desde cdnjs; `data:` queda por si una
+ *   fuente viaja embebida. No se usa Google Fonts.
  * - `img-src 'self' data: blob:`: las texturas procedurales del hero son data
  *   URIs generadas en runtime; `blob:` queda por si se agrega un asset creado
  *   con `URL.createObjectURL`.
- * - `form-action 'self' mailto:`: el único formulario es el de contacto y no
+ * - `form-action 'self'`: el único formulario es el de contacto y no
  *   debe poder postear a un origen ajeno.
  * - `upgrade-insecure-requests` no tiene efecto en local (HTTP) y en Vercel
  *   fuerza HTTPS. HSTS va sin `preload` a propósito: entrar a la lista de
